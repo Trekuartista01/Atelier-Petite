@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { PiHeartLight, PiInstagramLogoLight, PiUserLight, PiXLight } from "react-icons/pi";
+import { sq } from "@/content/sq";
+import { routes } from "@/lib/routes";
+import { shopConfig } from "@/lib/config";
+import { useDialog } from "@/hooks/useDialog";
+import { LogoHorizontal } from "@/components/brand/Logo";
+import { isActive, mobileNav } from "./navigation";
+
+interface MobileMenuProps {
+  open: boolean;
+  onClose: () => void;
+  pathname: string | null;
+}
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialog(open, onClose, ref);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          ref={ref}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={sq.header.menu}
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-brand-cream xl:hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45, ease }}
+        >
+          <div className="container-site grid h-[var(--header-h)] shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-brand-burgundy/15">
+            <button
+              type="button"
+              onClick={onClose}
+              data-autofocus
+              className="-ml-2 inline-flex h-10 w-10 items-center justify-center justify-self-start"
+              aria-label={sq.header.closeMenu}
+            >
+              <PiXLight className="h-6 w-6" aria-hidden />
+            </button>
+            <Link href={routes.home} onNavigate={onClose} aria-label={sq.header.homeLink}>
+              <LogoHorizontal className="h-[1.6rem] w-auto" bowClassName="fill-brand-rose" textClassName="fill-brand-burgundy" title={sq.site.name} />
+            </Link>
+            <span />
+          </div>
+
+          <nav aria-label={sq.header.menu} className="container-site flex-1 py-10">
+            <ul className="space-y-1">
+              {mobileNav.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease, delay: 0.08 + i * 0.05 }}
+                >
+                  <Link
+                    href={link.href}
+                    onNavigate={onClose}
+                    aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                    className="block py-2 text-[2rem] leading-tight aria-[current=page]:italic aria-[current=page]:text-brand-mauve"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+
+            <motion.div
+              className="mt-10 space-y-1 border-t border-brand-burgundy/15 pt-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+            >
+              <Link href={routes.account} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
+                <PiUserLight className="h-5 w-5" aria-hidden />
+                {sq.header.account}
+              </Link>
+              <Link href={routes.wishlist} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
+                <PiHeartLight className="h-5 w-5" aria-hidden />
+                {sq.header.wishlist}
+              </Link>
+            </motion.div>
+          </nav>
+
+          <div className="container-site shrink-0 space-y-2 border-t border-brand-burgundy/15 py-6 text-sm text-brand-mauve">
+            <a href={`mailto:${shopConfig.contact.email}`} className="block">
+              {shopConfig.contact.email}
+            </a>
+            <a
+              href={shopConfig.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2"
+              aria-label={sq.footer.instagramLabel}
+            >
+              <PiInstagramLogoLight className="h-5 w-5" aria-hidden />@{shopConfig.contact.instagram}
+            </a>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

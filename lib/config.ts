@@ -1,0 +1,19 @@
+/**
+ * Static shop constants. Shipping fee, currency, countries and the Apple Pay flag
+ * live in the shop settings (lib/data/settings.ts).
+ */
+export const shopConfig = {
+  maxQuantityPerLine: 10,
+  /** Show "Vetëm X të mbetura" at or below this stock. */
+  lowStockThreshold: 3,
+  // TODO(client): confirm business details.
+  contact: {
+    email: "info@atelierpetite.com",
+    phone: "+383 44 000 000",
+    address: "Prishtinë, Kosovë",
+    instagram: "atelierpetite",
+    instagramUrl: "https://www.instagram.com/atelierpetite",
+    /** Embedded map query for the Kontakt page. */
+    mapQuery: "Prishtinë, Kosovë",
+  },
+} as const;

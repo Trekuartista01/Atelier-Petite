@@ -1,0 +1,52 @@
+import type { Review } from "@/types/shop";
+
+// TODO(client): demo reviews. Delete before launch; real reviews come from customers.
+export const mockReviews: Review[] = [
+  {
+    id: "rev-1",
+    productId: "prod-01",
+    userId: "user-1",
+    authorName: "Arta K.",
+    rating: 5,
+    title: "E mrekullueshme për festat",
+    body: "Tweed-i është i butë dhe fjongot janë qepur shumë mirë. Vajza ime 4 vjeçe e veshi gjithë natën pa u ankuar. Madhësia përputhet me udhëzuesin.",
+    verifiedPurchase: true,
+    status: "aprovuar",
+    reply: "Faleminderit shumë, Arta! Na gëzon që i pëlqeu.",
+    createdAt: "2025-11-09T10:12:00Z",
+  },
+  {
+    id: "rev-2",
+    productId: "prod-01",
+    userId: "user-2",
+    authorName: "Blerta H.",
+    rating: 4,
+    body: "Shumë elegant. Del pak i madh, kështu që për 3 vjeç do të merrja madhësinë e saktë, jo një më të madhe.",
+    verifiedPurchase: true,
+    status: "aprovuar",
+    createdAt: "2025-11-15T18:40:00Z",
+  },
+  {
+    id: "rev-3",
+    productId: "prod-14",
+    userId: "user-3",
+    authorName: "Dona M.",
+    rating: 5,
+    title: "Komplet i përsosur për foto",
+    body: "Fundi i tylit është shumë i fryrë dhe bluza kareto duket edhe më bukur në realitet.",
+    verifiedPurchase: false,
+    status: "ne_pritje",
+    createdAt: "2025-11-23T16:05:00Z",
+  },
+  {
+    id: "rev-4",
+    productId: "prod-06",
+    userId: "user-1",
+    authorName: "Arta K.",
+    rating: 5,
+    body: "I butë dhe nuk kruan. Shkon me çdo bluzë.",
+    verifiedPurchase: true,
+    status: "aprovuar",
+    createdAt: "2025-11-24T08:30:00Z",
+  },
+];

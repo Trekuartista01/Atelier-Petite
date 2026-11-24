@@ -1,0 +1,36 @@
+import { sq } from "@/content/sq";
+import { Bow } from "@/components/brand/Logo";
+import { Reveal } from "@/components/ui/Reveal";
+
+const t = sq.home.welcome;
+
+/** "Mirë se vini" brand statement on burgundy. */
+export function Welcome({ id }: { id: string }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[var(--header-h)] bg-brand-burgundy text-brand-cream">
+      <div className="container-site flex flex-col items-center pb-20 text-center lg:pb-28">
+        {/* Continues the hero's scroll-cue line */}
+        <span aria-hidden className="hidden h-[4.5rem] w-px bg-brand-rose/70 lg:block" />
+
+        <Reveal className="flex flex-col items-center pt-16 lg:pt-10">
+          <Bow className="h-10 w-auto fill-brand-cream lg:h-12" />
+          <p className="eyebrow mt-8 text-[0.8125rem] font-normal text-brand-pink lg:mt-12">{t.eyebrow}</p>
+          <h2 id={`${id}-title`} className="mt-6 max-w-[46rem] text-[1.75rem] leading-[1.3] sm:text-4xl lg:mt-8 lg:text-[2.75rem] lg:leading-[1.25]">
+            {t.titleStart} <em className="text-brand-pink">{t.titleAccent}</em>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[0.9375rem] tracking-[0.08em] text-brand-cream/90 lg:mt-14 lg:text-[1.0625rem]">
+            {t.values.map((v, i) => (
+              <li key={v} className="flex items-center gap-6">
+                {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-brand-cream/80" />}
+                {v}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
