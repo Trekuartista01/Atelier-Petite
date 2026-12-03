@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { PiInstagramLogoLight } from "react-icons/pi";
+import { PiInstagramLogoLight, PiFacebookLogoLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { shopConfig } from "@/lib/config";
@@ -66,6 +66,17 @@ export function Footer() {
                   >
                     <PiInstagramLogoLight className="h-5 w-5" aria-hidden />
                     <span className="link-underline">@{shopConfig.contact.instagram}</span>
+                  </a>
+                  <br />
+                  <a
+                    href={shopConfig.contact.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Facebook ${shopConfig.contact.facebook} profile`}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <PiFacebookLogoLight className="h-5 w-5" aria-hidden />
+                    <span className="link-underline">@{shopConfig.contact.facebook}</span>
                   </a>
                 </li>
               </ul>

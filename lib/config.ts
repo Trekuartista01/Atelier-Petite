@@ -11,8 +11,10 @@ export const shopConfig = {
     email: "info@atelierpetite.com",
     phone: "+383 44 000 000",
     address: "Prishtinë, Kosovë",
+    facebook: "atelierpetite",
+    facebookUrl: "https://www.facebook.com/atelierpetiteks",
     instagram: "atelierpetite",
-    instagramUrl: "https://www.instagram.com/atelierpetite",
+    instagramUrl: "https://www.instagram.com/atelierpetite.ks/",
     /** Embedded map query for the Kontakt page. */
     mapQuery: "Prishtinë, Kosovë",
   },

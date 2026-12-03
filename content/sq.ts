@@ -211,27 +211,25 @@ export const sq = {
     },
     details: {
       eyebrow: "Cilësia & mjeshtëria",
-      title: "Bukuria qëndron te detajet",
+      title: "Bukuria qëndron te",
+      titleAccent: "detajet",
       body: "Çdo pjesë zgjidhet një nga një — për ndjesinë e pëlhurës, për rehatinë dhe për mënyrën si është përfunduar.",
+      // TODO(client): detail-gold-button.jpg and detail-green-tulle.jpg are low-res crops from the design mockup; replace with the original photos.
       items: [
-        { title: "Materiale të zgjedhura", body: "Tweed, kadife, triko e butë dhe tyl — pëlhura që ndihen mirë në lëkurë.", image: "/images/detail-red-tweed.jpg", alt: "Tweed i kuq me fjongo kadifeje" },
-        { title: "Rehati në çdo lëvizje", body: "Prerje që i lënë fëmijët të lëvizin, të luajnë dhe të festojnë lirshëm.", image: "/images/detail-blush-knit.jpg", alt: "Triko rozë me lule të punuara me grep" },
-        { title: "Përfundim i kujdesshëm", body: "Kopsa perlash, fjongo kadifeje dhe qepje të pastra deri në detajin e fundit.", image: "/images/detail-black-tweed.jpg", alt: "Tweed bardhezi me kopsa perlash" },
-        { title: "Elegancë e përjetshme", body: "Modele klasike që mbeten të bukura sezon pas sezoni.", image: "/images/detail-red-plaid.jpg", alt: "Xhaketë kareto me fund tyli bordo" },
+        { title: "Tweed me fjongo kadifeje", body: "Tweed i butë i zbukuruar me fjongo kadifeje që i japin veshjes një prekje elegante.", image: "/images/detail-red-tweed.jpg", alt: "Tweed i kuq me fjongo kadifeje" },
+        { title: "Triko me volan delikate", body: "Triko i butë me volane të holla dhe një lule të vogël, i këndshëm në lëkurë.", image: "/images/detail-blush-knit.jpg", alt: "Triko rozë me volan dhe lule të punuar me grep" },
+        { title: "Kopsa të arta", body: "Kopsa të bukura mbi material, një detaj i vogël që i jep karakter veshjes.", image: "/images/detail-gold-button.jpg", alt: "Kopsë e artë mbi triko të kuqe" },
+        { title: "Kadife dhe tyl me shkëlqim", body: "Kadife e gjelbër e thellë me tyl që shkëlqen lehtë, e përkryer për ditët e festave.", image: "/images/detail-green-tulle.jpg", alt: "Fustan kadifeje i gjelbër me fund tyli me shkëlqim" },
       ],
     },
   },
 
-  /* Homepage teaser for /rreth-nesh (not in design v3; required by the brief). */
-  homeAbout: {
-    eyebrow: "Rreth nesh",
-    title: "Eleganca nuk njeh moshë",
-    // Condensed from the client's About text.
-    body: "Çdo krijim i Atelier Petite është një ndërthurje e kujdesshme e estetikës, cilësisë dhe vëmendjes ndaj detajeve — veshje që tërheqin vëmendjen natyrshëm, përmes finesës, harmonisë dhe klasit që përcjellin.",
-    accent: "Fait avec amour",
-    cta: "Njihuni me ne",
-    image: "/images/model-blush-knit.jpg",
-    alt: "Vajzë me kardigan të thurur rozë",
+  /* Homepage closing CTA (after "Cilësia & mjeshtëria", right above the footer). */
+  homeCta: {
+    eyebrow: "Për vogëlushet që meritojnë të ndihen të veçanta.",
+    title: "Zbuloni koleksionin",
+    primary: "Bli tani",
+    secondary: "Na kontaktoni",
   },
 
   /* ---------------------------------------------------------------- */
@@ -721,7 +719,7 @@ export const sq = {
   /* ---------------------------------------------------------------- */
   /* Rreth nesh */
   /* ---------------------------------------------------------------- */
-  // Single source for /rreth-nesh (AboutPage) and the homepage teaser (`homeAbout` above, AboutUsOnHomePage).
+  // Single source for /rreth-nesh (AboutPage).
   // Body text is the client's own (received 2026-11-24). Headings/eyebrows are ours.
   // Paste the client's final About text here; the components contain no copy of their own.
   about: {

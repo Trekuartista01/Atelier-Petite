@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const t = sq.about;
 
-/** /rreth-nesh: full brand story (the homepage has the short AboutUsOnHomePage teaser). */
+/** /rreth-nesh: full brand story. */
 export function AboutPage() {
   return (
     <>

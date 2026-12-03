@@ -1,25 +1,32 @@
 import Image from "next/image";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
+import { Bow } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Collection } from "@/types/shop";
 
-/** "The Winter Edit": copy left, 2×2 detail grid right. */
+/**
+ * "The Winter Edit" on a rose band with scalloped top and bottom edges:
+ * copy left, a 2×2 detail grid with large rounded corners right, the bow sitting on its centre.
+ */
 export function FeaturedCollection({ collection, productCount }: { collection: Collection; productCount: number }) {
   const images = collection.gallery.slice(0, 4);
 
   return (
-    <section aria-labelledby="featured-title" className="py-20 lg:py-[7.5rem]">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+    <section aria-labelledby="featured-title" className="relative bg-brand-rose py-24 lg:py-[9.75rem]">
+      <span aria-hidden className="scallop-down absolute inset-x-0 top-0 [--scallop-color:var(--color-brand-cream)]" />
+      <span aria-hidden className="scallop-up absolute inset-x-0 bottom-0 [--scallop-color:var(--color-brand-cream)]" />
+
+      <div className="container-site grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,43.25rem)] lg:gap-16 lg:pl-[6.3rem] lg:pr-[5.5rem]">
         <Reveal>
-          {collection.eyebrow && <p className="eyebrow text-brand-mauve">{collection.eyebrow}</p>}
-          <h2 id="featured-title" className="mt-5 text-[2.75rem] leading-[1.05] lg:text-[3.75rem]">
+          {collection.eyebrow && <p className="eyebrow text-[0.625rem] text-brand-cream">{collection.eyebrow}</p>}
+          <h2 id="featured-title" className="mt-4 text-[2.75rem] leading-[1.08] lg:text-[3.625rem]">
             {collection.name}
-            {collection.nameAccent && <em className="block text-brand-mauve">{collection.nameAccent}</em>}
+            {collection.nameAccent && <em className="block text-brand-pink">{collection.nameAccent}</em>}
           </h2>
-          <p className="mt-7 max-w-[32rem] text-[0.9375rem] leading-[1.8]">{collection.description}</p>
-          <p className="mt-8 text-[0.6875rem] tracking-[0.2em] text-brand-mauve uppercase">
+          <p className="mt-7 max-w-[23rem] text-[0.875rem] leading-[1.9] text-brand-cream">{collection.description}</p>
+          <p className="mt-11 text-[0.625rem] tracking-[0.2em] text-brand-blush/80 uppercase">
             {sq.common.models(productCount)}
             {collection.season && (
               <>
@@ -33,18 +40,15 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
           </ButtonLink>
         </Reveal>
 
-        <Reveal delay={0.15} className="grid grid-cols-2">
-          {images.map((img) => (
-            <div key={img.src} className="relative aspect-[4/3] overflow-hidden">
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(min-width: 1024px) 33vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
+        <Reveal delay={0.15} className="relative">
+          <div className="grid grid-cols-2 overflow-hidden rounded-[3.5rem] lg:rounded-[7rem]">
+            {images.map((img) => (
+              <div key={img.src} className="relative aspect-[346/255]">
+                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 346px, 50vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+          <Bow className="absolute top-1/2 left-1/2 h-auto w-[20%] max-w-[8.75rem] -translate-x-1/2 -translate-y-1/2 fill-white drop-shadow-[0_2px_6px_rgba(59,7,16,0.25)]" />
         </Reveal>
       </div>
     </section>
