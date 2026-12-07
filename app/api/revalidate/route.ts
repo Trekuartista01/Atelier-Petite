@@ -9,7 +9,7 @@ import { rateLimit } from "@/lib/server/rate-limit";
  * within minutes (products) or an hour (collections, banners).
  *
  * Call it from her admin after a save, or from Supabase → Database → Webhooks on the catalogue
- * tables (products, product_variants, product_collections, collections, categories, banners, reviews):
+ * tables (products, product_variants, product_collections, collections, categories, banners, reviews, settings):
  *   POST https://<domain>/api/revalidate   header  x-webhook-secret: <REVALIDATE_SECRET>
  */
 export async function POST(request: Request) {
