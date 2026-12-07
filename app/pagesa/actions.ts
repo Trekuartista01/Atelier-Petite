@@ -23,7 +23,8 @@ import type { Order } from "@/types/shop";
  *   https://zana-shop.example/porosia/{order_id}       ← placeholders replaced
  *   https://zana-shop.example/checkout                 ← ?order_id=…&order_number=… appended
  * Her shop must load the order from the database by id and never trust the URL for amounts.
- * Without ZANA_SHOP_ORDER_URL the customer lands on this site's /pagesa/sukses instead.
+ * Without ZANA_SHOP_ORDER_URL, and always for cash on delivery, the customer lands on this site's
+ * /pagesa/sukses instead.
  */
 
 const placeOrderSchema = z.object({
@@ -56,7 +57,8 @@ function mapError(message: string): PlaceOrderError {
 
 function handoffUrl(order: Order): string | null {
   const template = process.env.ZANA_SHOP_ORDER_URL;
-  if (!template) return null;
+  // Only card payments are taken on her checkout; cash on delivery needs nothing more from the customer.
+  if (!template || order.paymentMethod === "para_ne_dore") return null;
   const filled = template
     .replaceAll("{order_id}", encodeURIComponent(order.id))
     .replaceAll("{order_number}", encodeURIComponent(order.orderNumber));
