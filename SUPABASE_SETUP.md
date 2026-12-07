@@ -64,10 +64,8 @@ without it.
 - Google: on, with the Client ID and Secret from Google Cloud Console. In Google, the authorised
   redirect URI is `https://<project-ref>.supabase.co/auth/v1/callback`.
 
-**Authentication → Emails → SMTP Settings**
-- Connect your own sender (Resend: `smtp.resend.com`, port 465, user `resend`, password = Resend API
-  key, sender `porosi@atelierpetit.shop`). Supabase's built-in sender only allows about 2 emails an
-  hour, which is not enough for sign-ups and password resets.
+**Authentication → Emails**: see [Emails](#emails) below. Required before launch: without your own
+sender, customers never receive the sign-up confirmation and can't log in.
 
 **Authentication → Rate Limits** (sign-in, sign-up and reset emails are limited here, not in the site:
 the browser talks to Supabase directly)
@@ -101,6 +99,47 @@ Settings → API:
   and the order email.
 
 The full list of variables is in `.env.example`.
+
+## Emails
+
+The shop sends two kinds of email, both through **Resend** (resend.com) from `atelierpetit.shop`:
+
+| Email | Sent by | Needs |
+|---|---|---|
+| Sign-up confirmation, password reset, email change | Supabase Auth | SMTP settings + templates (step 3, 4) |
+| Order confirmation to the customer, "Porosi e re" to the shop | the storefront (`/api/webhooks/order-created`) | Vercel keys + webhook (step 5) |
+
+1. **Resend account** → Domains → Add `atelierpetit.shop`. Resend shows DNS records (SPF, DKIM, and
+   optionally DMARC). Add them where the domain's DNS is managed (the registrar, or Vercel → Domains if
+   the domain uses Vercel's nameservers). Wait until Resend says **Verified**.
+2. **Resend → API Keys** → create a key with "Sending access". It is shown once: put it straight into
+   step 3 and Vercel (step 5); don't paste it in chat or commit it.
+3. **Supabase → Authentication → Emails → SMTP Settings** → Enable custom SMTP:
+   - Host `smtp.resend.com`, port `465`, username `resend`, password = the Resend API key
+   - Sender email `porosi@atelierpetit.shop`, sender name `Atelier Petite`
+   - Then **Authentication → Rate Limits**: emails sent ≈ 30 per hour.
+4. **Supabase → Authentication → Emails → Templates**: for each one, set the subject and paste the
+   whole file from `supabase/templates/` into the message body:
+
+   | Template | File | Subject |
+   |---|---|---|
+   | Confirm signup | `confirmation.html` | Konfirmoni emailin tuaj · Atelier Petite |
+   | Reset password | `recovery.html` | Rivendosni fjalëkalimin · Atelier Petite |
+   | Change email address | `email_change.html` | Konfirmoni emailin e ri · Atelier Petite |
+   | Magic link | `magic_link.html` | Lidhja juaj për hyrje · Atelier Petite |
+   | Reauthentication | `reauthentication.html` | Kodi i verifikimit · Atelier Petite |
+   | Invite user | `invite.html` | Ftesë për Atelier Petite |
+
+5. **Order emails**, in Vercel (server-only variables), then redeploy:
+   - `RESEND_API_KEY` = the Resend key
+   - `EMAIL_FROM` = `Atelier Petite <porosi@atelierpetit.shop>`
+   - `ADMIN_NOTIFY_EMAIL` = the inbox that gets "Porosi e re" (the shop owner)
+   - `ORDER_WEBHOOK_SECRET` = a long random value (e.g. from a password generator)
+   - `SUPABASE_SERVICE_ROLE_KEY` (already needed for other things)
+
+   Then the **order-created** webhook from section 6, with the same `ORDER_WEBHOOK_SECRET` in its header.
+6. **Test**: sign up with a new address → the Albanian confirmation email arrives; "Forgot password" →
+   the reset email arrives; place an order → the customer and the shop both get an email.
 
 ## Check it worked
 

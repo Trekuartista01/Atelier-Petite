@@ -9,6 +9,7 @@ Next.js 16 (App Router) + Supabase, hosted on Vercel.
 |---|---|
 | [`ZANA.md`](ZANA.md) | Building the admin on the shared Supabase project |
 | [`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) | Setting up the Supabase project (migrations, seed, auth, webhooks) |
+| [`supabase/add-product.sql`](supabase/add-product.sql) | Adding a product by hand (SQL Editor) until the admin is ready |
 | [`.env.example`](.env.example) | Every environment variable |
 
 ## Run locally
