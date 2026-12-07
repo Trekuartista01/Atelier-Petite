@@ -1,24 +1,55 @@
 import "server-only";
 import { getPublicSupabase } from "@/lib/supabase/public";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { mockProducts } from "@/lib/mock/products";
 import { mockCollections } from "@/lib/mock/collections";
 import { mockCategories } from "@/lib/mock/categories";
 import { mockBanners } from "@/lib/mock/banners";
 import { mockReviews } from "@/lib/mock/reviews";
-import type { AgeGroup, Banner, BannerPlacement, Category, Collection, Product, Review, SizeLabel } from "@/types/shop";
+import { mockSettings } from "@/lib/mock/settings";
+import type {
+  AgeGroup,
+  Banner,
+  BannerPlacement,
+  Category,
+  Collection,
+  CountryCode,
+  Product,
+  Review,
+  ShopSettings,
+  SizeLabel,
+} from "@/types/shop";
 
 /*
  * The ONE place that knows the catalogue's table and column names (the shared Supabase project,
  * managed from Zana's admin). If her tables or her API differ, only this file changes: every
  * function returns the app types from types/shop.ts.
  *
- * Without Supabase configured (local dev without .env.local keys) it falls back to the mock
- * catalogue so the site still renders. Production always has the keys, so it never sees mocks.
+ * Data source, decided once (withoutDatabase):
+ *  - Supabase configured: the database only. Nothing here reads lib/mock then, in any environment.
+ *  - `next dev` without keys: the mock catalogue, so the site can be worked on without a project.
+ *  - production without keys (a misconfigured deploy): an EMPTY catalogue and a logged error, never
+ *    mock products. The pages show their empty states.
  *
  * Callers (lib/data/*) wrap these in "use cache" with the CATALOGUE_TAG; /api/revalidate clears it.
  */
 
 export const CATALOGUE_TAG = "catalogue";
+
+/** Mock data is a `next dev` convenience only; production never shows it. */
+const devMocks = !isSupabaseConfigured && process.env.NODE_ENV !== "production";
+
+let warnedMissing = false;
+
+/** No database to read: mock data in `next dev`, the empty value (and one logged error) in production. */
+function withoutDatabase<T>(mock: () => T, empty: T): T {
+  if (devMocks) return mock();
+  if (!warnedMissing) {
+    warnedMissing = true;
+    console.error("catalogue: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY are not set, showing an empty shop");
+  }
+  return empty;
+}
 
 /** A read failed: throw so the cached function doesn't store an empty catalogue. */
 function fail(what: string, error: { message: string }): never {
@@ -80,7 +111,7 @@ const toProduct = (r: ProductRow): Product => ({
 /** Every PUBLISHED product with its sizes and stock (RLS hides unpublished ones from anon anyway). */
 export async function fetchProducts(): Promise<Product[]> {
   const supabase = getPublicSupabase();
-  if (!supabase) return mockProducts.filter((p) => p.isPublished);
+  if (!supabase) return withoutDatabase(() => mockProducts.filter((p) => p.isPublished), []);
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_COLUMNS)
@@ -109,7 +140,7 @@ interface CollectionRow {
 
 export async function fetchCollections(): Promise<Collection[]> {
   const supabase = getPublicSupabase();
-  if (!supabase) return mockCollections;
+  if (!supabase) return withoutDatabase(() => mockCollections, []);
   const { data, error } = await supabase
     .from("collections")
     .select("id, slug, name, name_accent, eyebrow, description, season, cover_image, gallery, is_featured, sort_order")
@@ -133,7 +164,7 @@ export async function fetchCollections(): Promise<Collection[]> {
 
 export async function fetchCategories(): Promise<Category[]> {
   const supabase = getPublicSupabase();
-  if (!supabase) return mockCategories;
+  if (!supabase) return withoutDatabase(() => mockCategories, []);
   const { data, error } = await supabase
     .from("categories")
     .select("id, slug, name, sort_order")
@@ -161,7 +192,7 @@ interface BannerRow {
 /** Active banners (table: public.banners, see supabase/migrations/…_banners.sql). */
 export async function fetchBanners(): Promise<Banner[]> {
   const supabase = getPublicSupabase();
-  if (!supabase) return mockBanners.filter((b) => b.isActive);
+  if (!supabase) return withoutDatabase(() => mockBanners.filter((b) => b.isActive), []);
   const { data, error } = await supabase
     .from("banners")
     .select("id, placement, eyebrow, title, title_accent, body, cta_label, cta_href, image, image_alt, is_active, sort_order")
@@ -202,7 +233,7 @@ interface ReviewRow {
 /** APPROVED reviews of one product (anon RLS only returns approved ones; the filter makes it explicit). */
 export async function fetchApprovedReviews(productId: string): Promise<Review[]> {
   const supabase = getPublicSupabase();
-  if (!supabase) return mockReviews.filter((r) => r.productId === productId && r.status === "aprovuar");
+  if (!supabase) return withoutDatabase(() => mockReviews.filter((r) => r.productId === productId && r.status === "aprovuar"), []);
   const { data, error } = await supabase
     .from("reviews")
     .select("id, product_id, user_id, author_name, rating, title, body, verified_purchase, status, reply, created_at")
@@ -224,4 +255,53 @@ export async function fetchApprovedReviews(productId: string): Promise<Review[]>
     reply: r.reply ?? undefined,
     createdAt: r.created_at,
   }));
+}
+
+/* ---------------------------------- Settings --------------------------------- */
+
+/**
+ * When the settings row can't be read (no database in production, row missing, read failed), so the site
+ * stays up: cash on delivery, Kosovo, fee 0. Checkout can't complete then anyway: place_order() raises
+ * settings_missing without the row. An error is logged each time.
+ */
+const NO_DATABASE_SETTINGS: ShopSettings = {
+  shippingFee: 0,
+  currency: "EUR",
+  countries: ["XK"],
+  cardPaymentsEnabled: false,
+  applePayEnabled: false,
+};
+
+interface SettingsRow {
+  shipping_fee: number;
+  currency: "EUR";
+  countries: CountryCode[];
+  card_payments_enabled: boolean;
+  apple_pay_enabled: boolean;
+}
+
+/**
+ * The single settings row (public.settings, edited in Zana's admin, created by supabase/seed.sql).
+ * Missing or unreadable: logged and NO_DATABASE_SETTINGS, rather than taking every page down (the root
+ * layout reads this). The row is created by supabase/seed.sql.
+ */
+export async function fetchSettings(): Promise<ShopSettings> {
+  const supabase = getPublicSupabase();
+  if (!supabase) return withoutDatabase(() => mockSettings, NO_DATABASE_SETTINGS);
+  const { data, error } = await supabase
+    .from("settings")
+    .select("shipping_fee, currency, countries, card_payments_enabled, apple_pay_enabled")
+    .maybeSingle<SettingsRow>();
+  if (error || !data) {
+    console.error(`settings: ${error ? error.message : "no row in public.settings (run supabase/seed.sql)"}`);
+    return NO_DATABASE_SETTINGS;
+  }
+  return {
+    shippingFee: data.shipping_fee,
+    currency: data.currency,
+    countries: data.countries,
+    cardPaymentsEnabled: data.card_payments_enabled,
+    // Apple Pay is a card payment: never offered while card payments are off.
+    applePayEnabled: data.card_payments_enabled && data.apple_pay_enabled,
+  };
 }

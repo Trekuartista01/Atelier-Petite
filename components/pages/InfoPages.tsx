@@ -1,7 +1,7 @@
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import Link from "next/link";
-import { shopSettings } from "@/lib/data/settings";
+import { getShopSettings } from "@/lib/data/settings";
 import { formatPrice } from "@/lib/format";
 import { InfoPageLayout, InfoSections } from "@/components/info/InfoPageLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -28,7 +28,8 @@ export function SizeGuidePage() {
 }
 
 /** /dergesa: the fee reads the shop settings so it always matches cart and checkout. */
-export function ShippingPage() {
+export async function ShippingPage() {
+  const shopSettings = await getShopSettings();
   const s = t.shipping;
   const columns = [s.columns.courier, s.columns.area, s.columns.fee, s.columns.time];
   return (

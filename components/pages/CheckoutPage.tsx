@@ -9,9 +9,9 @@ import { PiCaretDownLight, PiCheckLight, PiLockSimpleLight, PiPlusLight, PiTruck
 import { SiApplepay } from "react-icons/si";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { shopSettings } from "@/lib/data/settings";
+import { useShopSettings } from "@/components/providers/ShopSettings";
 import { formatPrice } from "@/lib/format";
-import { shippingFee } from "@/lib/cart";
+import { availablePaymentMethods, shippingFee } from "@/lib/cart";
 import { pixelPayload, trackPixel, type PixelItem } from "@/lib/analytics/meta-pixel";
 import { checkoutContactSchema, type CheckoutContactInput } from "@/lib/validation/checkout";
 import { useAuth } from "@/hooks/useAuth";
@@ -22,7 +22,6 @@ import { useCheckoutStore } from "@/store/checkout";
 import { placeOrderAction, type PlaceOrderError } from "@/app/pagesa/actions";
 import type { Address, CartItem, PaymentMethod, UserProfile } from "@/types/shop";
 import { AddressForm } from "@/components/account/AddressForm";
-import { CheckoutAuthGate } from "@/components/checkout/CheckoutAuthGate";
 import { CardMarks } from "@/components/checkout/PaymentMarks";
 import { OrderSummary, type SummaryLine } from "@/components/checkout/OrderSummary";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -33,13 +32,11 @@ const t = sq.checkout;
 const STEPS = ["contact", "address", "delivery", "payment", "review"] as const;
 type Step = (typeof STEPS)[number];
 
-/** Payment options in display order. Apple Pay only when enabled in settings. No installments. */
-const PAYMENT_METHODS: PaymentMethod[] = shopSettings.applePayEnabled ? ["kartele", "apple_pay", "para_ne_dore"] : ["kartele", "para_ne_dore"];
-
-/** ?menyra=para-ne-dore (from the failed-payment page) preselects cash on delivery. */
-function initialPaymentMethod(): PaymentMethod {
-  if (typeof window === "undefined") return "kartele";
-  return new URLSearchParams(window.location.search).get("menyra") === "para-ne-dore" ? "para_ne_dore" : "kartele";
+/** The first offered method; ?menyra=para-ne-dore (from the failed-payment page) preselects cash on delivery. */
+function initialPaymentMethod(methods: PaymentMethod[]): PaymentMethod {
+  const first = methods[0];
+  if (typeof window === "undefined") return first;
+  return new URLSearchParams(window.location.search).get("menyra") === "para-ne-dore" ? "para_ne_dore" : first;
 }
 
 const paysOnline = (m: PaymentMethod) => m !== "para_ne_dore";
@@ -74,7 +71,7 @@ function StepSection({
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className="scroll-mt-[calc(var(--header-h)+1.5rem)] border-b border-brand-burgundy/15 py-7 first:pt-0 lg:py-9">
+    <section aria-labelledby={headingId} className="scroll-mt-[calc(var(--header-h)+1.5rem)] border-b border-brand-burgundy/15 py-9 first:pt-2 lg:py-11">
       <div className="flex items-center gap-4">
         <span
           aria-hidden
@@ -101,7 +98,7 @@ function StepSection({
         )}
       </div>
       {state === "done" && summary && <div className="mt-4 pl-12 text-[0.875rem] leading-relaxed text-brand-burgundy/80">{summary}</div>}
-      {state === "active" && <div className="mt-6 sm:pl-12">{children}</div>}
+      {state === "active" && <div className="mt-7 sm:pl-12">{children}</div>}
     </section>
   );
 }
@@ -125,7 +122,7 @@ function ContinueButton({ disabled, onClick }: { disabled?: boolean; onClick: ()
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="label mt-7 h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
+      className="press label mt-7 h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
     >
       {t.continue}
     </button>
@@ -283,7 +280,18 @@ function DeliveryStep({ fee, onDone }: { fee: number; onDone: () => void }) {
   );
 }
 
-function PaymentStep({ method, onChange, onDone }: { method: PaymentMethod; onChange: (m: PaymentMethod) => void; onDone: () => void }) {
+function PaymentStep({
+  methods,
+  method,
+  onChange,
+  onDone,
+}: {
+  /** Cash on delivery only while card payments are off (settings.card_payments_enabled). No installments. */
+  methods: PaymentMethod[];
+  method: PaymentMethod;
+  onChange: (m: PaymentMethod) => void;
+  onDone: () => void;
+}) {
   const copy: Record<PaymentMethod, { label: string; note: string; extra?: React.ReactNode }> = {
     kartele: {
       label: t.payment.card,
@@ -303,7 +311,7 @@ function PaymentStep({ method, onChange, onDone }: { method: PaymentMethod; onCh
     <fieldset>
       <legend className="mb-5 text-[0.9375rem] text-brand-mauve">{t.payment.choose}</legend>
       <div className="grid gap-3">
-        {PAYMENT_METHODS.map((m) => (
+        {methods.map((m) => (
           <RadioCard key={m} name="checkout-payment" checked={method === m} onChange={() => onChange(m)}>
             <span className="block text-[0.9375rem]">{copy[m].label}</span>
             {copy[m].extra}
@@ -325,11 +333,13 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
   const addresses = useAuthStore((s) => s.addresses);
   const placeOrder = useCheckoutStore((s) => s.placeOrder);
   const rootRef = useRef<HTMLDivElement>(null);
+  const settings = useShopSettings();
+  const methods = availablePaymentMethods(settings);
 
   const [step, setStep] = useState<Step>("contact");
   const [contact, setContact] = useState<CheckoutContactInput>({ email: user.email, phone: user.phone ?? "" });
   const [addressId, setAddressId] = useState<string | null>(() => (addresses.find((a) => a.isDefault) ?? addresses[0])?.id ?? null);
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(initialPaymentMethod);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() => initialPaymentMethod(methods));
   const [terms, setTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -339,7 +349,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
 
   // A removed address can't stay selected.
   const address = addresses.find((a) => a.id === addressId) ?? null;
-  const fee = shippingFee(subtotal);
+  const fee = shippingFee(subtotal, settings);
   const online = paysOnline(paymentMethod);
 
   // Meta Pixel: checkout started (once per checkout run; no-op without marketing consent).
@@ -457,6 +467,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
         summary={sq.payment.methods[paymentMethod]}
       >
         <PaymentStep
+          methods={methods}
           method={paymentMethod}
           onChange={setPaymentMethod}
           onDone={() => {
@@ -525,7 +536,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
           onClick={pay}
           disabled={paying}
           aria-busy={paying || undefined}
-          className="label mt-7 flex h-14 w-full items-center justify-center gap-3 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-wait disabled:opacity-70"
+          className="press label mt-7 flex h-14 w-full items-center justify-center gap-3 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-wait disabled:opacity-70"
         >
           {online && <PiLockSimpleLight className="h-4 w-4" aria-hidden />}
           {paying ? (online ? t.processing : t.placing) : online ? t.pay : t.placeOrder}
@@ -575,7 +586,7 @@ function CheckoutLayout({ items, subtotal, fee, children }: { items: CartItem[];
           </span>
           <span className="text-[1.0625rem]">{formatPrice(total)}</span>
         </button>
-        <div id={panelId} hidden={!open} className="pb-6">
+        <div id={panelId} hidden={!open} className="pt-2 pb-7">
           {summary}
         </div>
       </div>
@@ -607,9 +618,18 @@ export function CheckoutPage() {
   const subtotal = useCartStore(selectCartSubtotal);
   const completed = useCheckoutStore((s) => s.completed);
   const pendingClear = useCheckoutStore((s) => s.pendingClear);
+  const router = useRouter();
+  const signedOut = hydrated && status !== "loading" && !user;
 
-  let body: React.ReactNode;
-  if (!hydrated || status === "loading") {
+  // Accounts are required. proxy.ts already sends logged-out visitors to /hyr before this page loads;
+  // this covers a session that ends while the page is open. The cart (localStorage) is kept, and the
+  // login page returns here (?kthehu=, checked by safeReturnPath).
+  useEffect(() => {
+    if (signedOut) router.replace(`${routes.login}?kthehu=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+  }, [signedOut, router]);
+
+  let body: React.ReactNode = null;
+  if (!hydrated || status === "loading" || signedOut) {
     body = (
       <div aria-hidden className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem]">
         <div className="h-96 animate-pulse bg-brand-blush/40" />
@@ -626,19 +646,13 @@ export function CheckoutPage() {
         </ButtonLink>
       </div>
     );
-  } else if (!user) {
-    body = (
-      <CheckoutLayout items={items} subtotal={subtotal} fee={shippingFee(subtotal)}>
-        <CheckoutAuthGate onSuccess={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
-      </CheckoutLayout>
-    );
-  } else {
+  } else if (user) {
     // Keyed by completed orders: after a purchase the next checkout starts from step 1.
     body = <CheckoutSteps key={`${user.id}-${completed}`} user={user} items={items} subtotal={subtotal} />;
   }
 
   return (
-    <div className="container-site pt-8 pb-20 lg:pt-14 lg:pb-28">
+    <div className="intro container-site pt-8 pb-20 max-md:px-6 sm:max-md:px-10 lg:pt-14 lg:pb-28">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 lg:mb-12">
         <h1 className="text-[2.25rem] leading-[1.1] lg:text-[3rem]">{t.title}</h1>
         <div className="flex items-center gap-5 text-[0.8125rem]">
@@ -646,7 +660,7 @@ export function CheckoutPage() {
             <PiLockSimpleLight className="h-4 w-4" aria-hidden />
             {t.secure}
           </span>
-          <Link href={routes.cart} className="label link-underline text-[0.6875rem]">
+          <Link href={routes.cart} className="tap-target label link-underline text-[0.6875rem]">
             {t.backToCart}
           </Link>
         </div>

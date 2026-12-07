@@ -39,7 +39,7 @@ export async function CollectionPage({ slug }: { slug: string }) {
         </Reveal>
       </section>
 
-      <section aria-labelledby="collection-products" className="container-site pb-20 lg:pb-28">
+      <section aria-labelledby="collection-products" className="rise-on-view container-site pb-20 lg:pb-28">
         <div className="mb-8 flex items-end justify-between border-b border-brand-burgundy/15 pb-4 lg:mb-10">
           <h2 id="collection-products" className="text-2xl lg:text-[1.75rem]">
             {sq.collections.productsIn}
@@ -54,7 +54,7 @@ export async function CollectionPage({ slug }: { slug: string }) {
       </section>
 
       {others.length > 0 && (
-        <section aria-labelledby="other-collections" className="bg-brand-blush py-16 lg:py-24">
+        <section aria-labelledby="other-collections" className="rise-on-view bg-brand-blush py-16 lg:py-24">
           <div className="container-site">
             <h2 id="other-collections" className="text-[1.875rem] lg:text-[2.625rem]">
               {sq.collections.otherCollections}

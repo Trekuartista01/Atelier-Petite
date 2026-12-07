@@ -12,6 +12,7 @@ export async function CollectionsPage() {
     <>
       <PageHeader eyebrow={sq.collections.eyebrow} title={sq.collections.title} intro={sq.collections.intro} />
       <div className="container-site pb-20 lg:pb-28">
+        {collections.length === 0 && <p className="py-16 text-center text-brand-mauve">{sq.collections.noneYet}</p>}
         <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
           {collections.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 0.1}>

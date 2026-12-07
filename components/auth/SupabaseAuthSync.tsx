@@ -67,8 +67,13 @@ export function SupabaseAuthSync() {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return;
     let loadedFor: string | null = null;
+    // The account load in progress (or finished) for `loadedFor`. SIGNED_IN and INITIAL_SESSION often
+    // fire together on page load; the second call must wait for the first load instead of returning
+    // at once, or the session is marked checked while the user is still null and the account guard
+    // bounces a freshly signed-in user back to /hyr.
+    let pending: Promise<void> | null = null;
 
-    const apply = async (user: User | null, reload: boolean) => {
+    const apply = (user: User | null, reload: boolean): Promise<void> => {
       const store = useAuthStore.getState();
       if (!user) {
         if (loadedFor || store.user) {
@@ -76,13 +81,17 @@ export function SupabaseAuthSync() {
           useWishlistStore.getState().detachAccount();
         }
         loadedFor = null;
-        return;
+        pending = null;
+        return Promise.resolve();
       }
-      if (loadedFor === user.id && !reload) return;
+      if (loadedFor === user.id && !reload && pending) return pending;
       const firstLoad = loadedFor !== user.id;
       loadedFor = user.id;
-      await loadAccount(supabase, user);
-      if (firstLoad) await mergeWishlist(supabase, user.id);
+      pending = (async () => {
+        await loadAccount(supabase, user);
+        if (firstLoad) await mergeWishlist(supabase, user.id);
+      })();
+      return pending;
     };
 
     // INITIAL_SESSION on subscribe, then SIGNED_IN / SIGNED_OUT / TOKEN_REFRESHED / USER_UPDATED.

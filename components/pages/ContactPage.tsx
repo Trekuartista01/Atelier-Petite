@@ -65,7 +65,7 @@ export function ContactPage() {
         </div>
       </div>
 
-      <section aria-label={t.map.heading} className="pb-20 lg:px-14 lg:pb-28">
+      <section aria-label={t.map.heading} className="rise-on-view pb-20 lg:px-14 lg:pb-28">
         <Map />
       </section>
     </>

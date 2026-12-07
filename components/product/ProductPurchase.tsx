@@ -5,7 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { PiRulerLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { shopConfig } from "@/lib/config";
-import { shopSettings } from "@/lib/data/settings";
+import { useShopSettings } from "@/components/providers/ShopSettings";
 import { pixelPayload, trackPixel } from "@/lib/analytics/meta-pixel";
 import { routes } from "@/lib/routes";
 import { effectivePrice, formatPrice } from "@/lib/format";
@@ -18,13 +18,13 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Price } from "./Price";
 import { WishlistButton } from "./WishlistButton";
 import { SizeGuideDrawer } from "./SizeGuideDrawer";
-import { StarRating } from "@/components/reviews/StarRating";
 
 const stockText = (state: StockState, stock: number) =>
   state === "out" ? sq.product.stock.out : state === "low" ? sq.product.stock.low(stock) : sq.product.stock.inStock;
 
 /** Name, price, size/quantity, add to cart, wishlist, accordions. */
-export function ProductPurchase({ product, rating }: { product: Product; rating?: { average: number; count: number } }) {
+export function ProductPurchase({ product }: { product: Product }) {
+  const shopSettings = useShopSettings();
   const [variantId, setVariantId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -83,12 +83,6 @@ export function ProductPurchase({ product, rating }: { product: Product; rating?
         <WishlistButton productId={product.id} productName={product.name} className="mt-1 h-10 w-10 shrink-0 -mr-2" iconClassName="h-6 w-6" />
       </div>
       <Price price={product.price} salePrice={product.salePrice} className="mt-3 text-lg lg:text-xl" />
-      {rating && (
-        <a href="#vleresimet" className="mt-3 inline-flex items-center gap-2 text-[0.8125rem] text-brand-mauve hover:text-brand-burgundy">
-          <StarRating rating={rating.average} className="h-3.5 w-3.5" />
-          <span className="underline underline-offset-4">{sq.reviews.countLink(rating.count)}</span>
-        </a>
-      )}
 
       {/* Size selector */}
       <fieldset className="mt-8 lg:mt-10" aria-describedby={`${groupId}-status`}>
@@ -101,7 +95,7 @@ export function ProductPurchase({ product, rating }: { product: Product; rating?
             type="button"
             onClick={() => setGuideOpen(true)}
             aria-haspopup="dialog"
-            className="inline-flex items-center gap-2 text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
+            className="tap-target inline-flex items-center gap-2 text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
           >
             <PiRulerLight className="h-4 w-4" aria-hidden />
             {sq.product.sizeGuide}
@@ -165,7 +159,7 @@ export function ProductPurchase({ product, rating }: { product: Product; rating?
           type="button"
           onClick={addToCart}
           disabled={!variant || allInCart}
-          className="label h-12 min-w-0 flex-1 bg-brand-burgundy px-4 leading-tight font-semibold text-brand-cream min-[360px]:whitespace-nowrap transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:bg-brand-burgundy/40 disabled:hover:bg-brand-burgundy/40"
+          className="press label h-12 min-w-0 flex-1 bg-brand-burgundy px-4 leading-tight font-semibold text-brand-cream min-[360px]:whitespace-nowrap transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:bg-brand-burgundy/40 disabled:hover:bg-brand-burgundy/40"
         >
           {variant ? sq.product.addToCart : sq.product.selectSize}
         </button>

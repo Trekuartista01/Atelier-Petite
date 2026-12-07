@@ -4,6 +4,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatPrice } from "@/lib/format";
 import { shippingFee } from "@/lib/cart";
+import { useShopSettings } from "@/components/providers/ShopSettings";
 import { useHydrated } from "@/hooks/useHydrated";
 import { selectCartCount, selectCartSubtotal, useCartStore } from "@/store/cart";
 import { Drawer } from "@/components/ui/Drawer";
@@ -18,7 +19,7 @@ export function CartDrawer() {
   const items = useCartStore((s) => s.items);
   const count = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
-  const shipping = shippingFee(subtotal);
+  const shipping = shippingFee(subtotal, useShopSettings());
 
   const open = hydrated && isOpen;
   const empty = items.length === 0;

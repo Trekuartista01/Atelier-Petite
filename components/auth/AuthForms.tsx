@@ -82,7 +82,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
       <TextField label={t.fields.email} type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
       <PasswordField label={t.fields.password} autoComplete="current-password" error={errors.password?.message} {...register("password")} />
       <div className="flex justify-end">
-        <Link href={routes.forgotPassword} className="text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
+        <Link href={routes.forgotPassword} className="tap-target text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
           {t.login.forgot}
         </Link>
       </div>

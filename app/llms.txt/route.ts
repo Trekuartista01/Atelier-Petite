@@ -25,7 +25,9 @@ export async function GET() {
     "- Audience: girls aged 2–10 (sizes 2 vjeç to 10 vjeç). No baby or boys' clothing.",
     `- Categories: ${categories.map((c) => c.name).join(", ")}. "Komplete" are curated skirt + top sets sold as one product.`,
     `- Delivery: Kosovo only, by the courier Express. Flat shipping fee ${formatPrice(settings.shippingFee)} on every order, no free-shipping threshold.`,
-    `- Payment: card (Visa / Mastercard, debit or credit, entered on the bank's secure page)${settings.applePayEnabled ? ", Apple Pay" : ""}, or cash on delivery. No instalments.`,
+    settings.cardPaymentsEnabled
+      ? `- Payment: card (Visa / Mastercard, debit or credit, entered on the bank's secure page)${settings.applePayEnabled ? ", Apple Pay" : ""}, or cash on delivery. No instalments.`
+      : "- Payment: cash on delivery only (card payment coming soon). No instalments.",
     "- Exchanges: within 48 hours of receiving the order, if the item is unused, undamaged, with original tags and in the condition delivered. Exchanges only, no refunds except where consumer-protection law requires one; legal rights are not limited.",
     `- Based in ${shopConfig.contact.address}. Contact: ${shopConfig.contact.email}, ${shopConfig.contact.phone}, Instagram @${shopConfig.contact.instagram}.`,
     "- Prices are in euro and include VAT. Site language: Albanian (sq).",

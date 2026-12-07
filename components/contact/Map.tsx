@@ -43,7 +43,7 @@ export function Map() {
             >
               {t.load}
             </button>
-            <a href={openUrl} target="_blank" rel="noopener noreferrer" className="link-underline text-[0.875rem]">
+            <a href={openUrl} target="_blank" rel="noopener noreferrer" className="tap-target link-underline text-[0.875rem]">
               {t.open}
             </a>
           </div>

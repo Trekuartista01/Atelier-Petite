@@ -1,16 +1,16 @@
-import { mockSettings } from "@/lib/mock/settings";
+import { cacheLife, cacheTag } from "next/cache";
+import { CATALOGUE_TAG, fetchSettings } from "./source";
 import type { ShopSettings } from "@/types/shop";
 
 /*
- * Shop settings (shipping fee, countries, Apple Pay flag).
- *
- * Exposed synchronously because client components (cart drawer, cart, checkout) need them,
- * and `@/lib/data` (index) pulls in server-only cached reads. Client components import from
- * "@/lib/data/settings" directly. Milestone 2: load the Supabase row in the root layout and
- * provide it to the client; keep this shape.
+ * Shop settings (shipping fee, countries, card / Apple Pay flags): the public.settings row, edited in
+ * Zana's admin. Server components call getShopSettings(); client components read the same value through
+ * useShopSettings() (components/providers/ShopSettings.tsx), filled in by the root layout.
+ * Cached like the catalogue; POST /api/revalidate clears it.
  */
-export const shopSettings: ShopSettings = mockSettings;
-
 export async function getShopSettings(): Promise<ShopSettings> {
-  return shopSettings;
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  cacheLife("minutes");
+  return fetchSettings();
 }

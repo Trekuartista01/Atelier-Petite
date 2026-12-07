@@ -20,12 +20,14 @@ import { FilterPanel, type FilterOptions } from "./FilterPanel";
 
 interface ShopViewProps {
   products: Product[];
+  /** Nothing published at all (not just nothing matching the filters). */
+  catalogueEmpty: boolean;
   state: ShopFilterState;
   categories: Pick<Category, "slug" | "name">[];
   options: FilterOptions;
 }
 
-export function ShopView({ products, state, categories, options }: ShopViewProps) {
+export function ShopView({ products, catalogueEmpty, state, categories, options }: ShopViewProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [optimistic, setOptimistic] = useOptimistic(state);
@@ -65,7 +67,7 @@ export function ShopView({ products, state, categories, options }: ShopViewProps
   ];
 
   return (
-    <div className="container-site pb-20 lg:pb-28">
+    <div className="intro container-site pb-20 lg:pb-28">
       {/* Category chips: Të gjitha · Fustane · Funde · Bluza · Komplete (synced to ?kategoria=). Scrolls sideways on mobile. */}
       <nav aria-label={sq.shop.categoriesLabel} className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-8 md:px-8 lg:mx-0 lg:px-0">
         <ul className="flex w-max gap-2 lg:w-auto lg:flex-wrap lg:justify-center">
@@ -161,6 +163,11 @@ export function ShopView({ products, state, categories, options }: ShopViewProps
           <div className={`transition-opacity duration-500 ${isPending ? "opacity-50" : "opacity-100"}`}>
             {products.length > 0 ? (
               <ProductGrid products={products} layout="with-sidebar" />
+            ) : catalogueEmpty ? (
+              <div className="py-20 text-center">
+                <h2 className="text-2xl">{sq.shop.comingSoon.title}</h2>
+                <p className="mt-3 text-[0.9375rem] text-brand-mauve">{sq.shop.comingSoon.body}</p>
+              </div>
             ) : (
               <div className="py-20 text-center">
                 <h2 className="text-2xl">{sq.shop.empty.title}</h2>

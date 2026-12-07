@@ -16,7 +16,9 @@ function CountBadge({ count }: { count: number }) {
   return (
     <span
       aria-hidden
-      className="absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-burgundy px-1 font-sans text-[0.625rem] leading-none text-brand-cream lg:top-1.5 lg:right-1"
+      // Re-mounts when the count changes, so the badge bounces each time something is added.
+      key={count}
+      className="pop absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-burgundy px-1 font-sans text-[0.625rem] leading-none text-brand-cream lg:top-1.5 lg:right-1"
     >
       {count > 99 ? "99+" : count}
     </span>

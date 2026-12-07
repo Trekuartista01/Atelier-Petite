@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { routes } from "@/lib/routes";
 import { safeReturnPath } from "@/lib/auth-redirect";
+import { externalAdminUrl, isAdminPath, localAdminEnabled } from "@/lib/admin/retired";
 import { PATHNAME_HEADER } from "@/lib/auth/constants";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/config";
 
@@ -12,13 +13,25 @@ type CookieToSet = { name: string; value: string; options: Parameters<NextRespon
  *  1. Refreshes the Supabase session (getUser) and writes the refreshed cookies to both the
  *     request (so Server Components see them) and the response (so the browser stores them).
  *  2. Passes the current path to server code (PATHNAME_HEADER) for "come back after login" links.
- *  3. Convenience only: a logged-out visitor on /llogaria gets a real 307 to /hyr.
+ *  3. A logged-out visitor on /llogaria or /pagesa (checkout needs an account) gets a real 307 to
+ *     /hyr?kthehu=<this page>, and comes back here after signing in (password, Google or email link).
+ *
+ *  4. Production: /admin is retired (lib/admin/retired.ts). Redirect to Zana's admin
+ *     (NEXT_PUBLIC_ADMIN_URL), or 404 when it isn't set.
  *
  * This is NOT the security check. The account and admin layouts verify the user again on the
  * server (lib/auth/server.ts); everything must stay safe even if this proxy is bypassed.
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  if (!localAdminEnabled && isAdminPath(pathname)) {
+    const target = externalAdminUrl();
+    // 307, not permanent: browsers would cache a 308 and the admin URL may still change.
+    if (target) return NextResponse.redirect(target, 307);
+    // No page lives at this path, so the app answers with its not-found page and a 404 status.
+    return NextResponse.rewrite(new URL("/_admin-retired", request.url));
+  }
   const currentPath = pathname + search;
 
   let cookiesToSet: CookieToSet[] = [];
@@ -42,9 +55,11 @@ export async function proxy(request: NextRequest) {
   }
 
   const isAccount = pathname === routes.account || pathname.startsWith(`${routes.account}/`);
+  // Only the checkout itself: /pagesa/sukses and /pagesa/deshtoi stay reachable.
+  const isCheckout = pathname === routes.checkout;
 
   let response: NextResponse;
-  if (isAccount && !hasUser) {
+  if ((isAccount || isCheckout) && !hasUser) {
     const back = safeReturnPath(currentPath, routes.account);
     response = NextResponse.redirect(new URL(`${routes.login}?kthehu=${encodeURIComponent(back)}`, request.url));
   } else {

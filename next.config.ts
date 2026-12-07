@@ -68,6 +68,10 @@ const nextConfig: NextConfig = {
     // Product, collection and banner photos uploaded in the admin (Supabase Storage, public bucket).
     remotePatterns: supabaseUrl ? [new URL(`${supabaseUrl}/storage/v1/object/public/**`)] : [],
   },
+  async redirects() {
+    // The shop page was renamed from Vajza to Modelet; old links and search results keep working.
+    return [{ source: "/vajza", destination: "/modelet", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

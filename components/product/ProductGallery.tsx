@@ -95,7 +95,9 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
           ))}
         </ul>
 
-        <div className="group relative aspect-[3/4] overflow-hidden bg-brand-blush/40">
+        {/* As tall as the screen allows below the announcement bar, header and breadcrumb (width follows from 3:4), so the
+            whole photo is visible without scrolling. */}
+        <div className="group relative aspect-[3/4] w-full max-w-[calc((100svh-var(--header-h)-10rem)*0.75)] overflow-hidden bg-brand-blush/40">
           <AnimatePresence initial={false}>
             <motion.div
               key={images[active]}

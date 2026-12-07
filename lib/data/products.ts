@@ -83,6 +83,8 @@ export async function getRelatedProducts(productId: string, limit = 4): Promise<
 
 /** Options for the shop filter UI, derived from the published catalogue. */
 export async function getProductFilterOptions(): Promise<{
+  /** Published products in the whole catalogue (0 = nothing in the shop yet). */
+  count: number;
   sizes: SizeLabel[];
   minPrice: number;
   maxPrice: number;
@@ -91,6 +93,7 @@ export async function getProductFilterOptions(): Promise<{
   const present = new Set(published.flatMap((p) => p.variants.map((v) => v.sizeLabel)));
   const prices = published.map(effectivePrice);
   return {
+    count: published.length,
     sizes: SIZE_LABELS.filter((s) => present.has(s)),
     minPrice: prices.length ? Math.min(...prices) : 0,
     maxPrice: prices.length ? Math.max(...prices) : 0,

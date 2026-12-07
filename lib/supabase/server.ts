@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "./config";
@@ -15,6 +16,9 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
   // Read cookies first, even when Supabase isn't configured: it marks every caller as
   // request-time, so an auth result can never be prerendered at build time.
   const cookieStore = await cookies();
+  // supabase-js reads the clock (Date.now) to check token expiry. With cacheComponents that is
+  // only allowed after connection(), which marks the caller as rendered per request.
+  await connection();
   if (!isSupabaseConfigured) return null;
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {

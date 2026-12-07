@@ -30,7 +30,7 @@ export function WishlistButton({ productId, productName, className = "", iconCla
       aria-label={active ? sq.product.removeFromWishlistNamed(productName) : sq.product.addToWishlistNamed(productName)}
       className={`inline-flex items-center justify-center text-brand-burgundy transition-transform duration-300 ease-[var(--ease-soft)] active:scale-90 ${className}`}
     >
-      {active ? <PiHeartFill className={iconClassName} aria-hidden /> : <PiHeartLight className={iconClassName} aria-hidden />}
+      {active ? <PiHeartFill key="on" className={`pop ${iconClassName}`} aria-hidden /> : <PiHeartLight key="off" className={iconClassName} aria-hidden />}
     </button>
   );
 }

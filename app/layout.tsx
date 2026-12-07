@@ -14,6 +14,8 @@ import { SupabaseAuthSync } from "@/components/auth/SupabaseAuthSync";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { ShopChrome } from "@/components/layout/ShopChrome";
+import { ShopSettingsProvider } from "@/components/providers/ShopSettingsProvider";
+import { getShopSettings } from "@/lib/data/settings";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -47,38 +49,46 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="sq" className={`${baskerville.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-brand-cream text-brand-burgundy">
         <MotionProvider>
-          <a
-            href="#main"
-            className="label sr-only z-50 bg-brand-burgundy px-4 py-3 text-brand-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-          >
-            {sq.header.skipToContent}
-          </a>
-          {/* Suspense: ShopChrome reads the pathname, which dynamic routes only know at request time. */}
-          <Suspense>
-            <ShopChrome>
-              <AnnouncementBar />
-              <Header />
-            </ShopChrome>
-          </Suspense>
-          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-            {children}
-          </main>
-          <Suspense>
-            <ShopChrome>
-              <Footer />
-              <CartDrawer />
-              <WishlistDrawer />
-              <ScrollToTop />
-              <CookieBanner />
-            </ShopChrome>
-          </Suspense>
-          <SupabaseAuthSync />
-          <Suspense>
-            <MetaPixel />
-          </Suspense>
-          <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+          <ShopSettingsProvider>
+            <a
+              href="#main"
+              className="label sr-only z-50 bg-brand-burgundy px-4 py-3 text-brand-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            >
+              {sq.header.skipToContent}
+            </a>
+            {/* Suspense: ShopChrome reads the pathname, which dynamic routes only know at request time. */}
+            <Suspense>
+              <ShopChrome>
+                <AnnouncementBar />
+                <Header />
+              </ShopChrome>
+            </Suspense>
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Suspense>
+              <ShopChrome>
+                <Footer />
+                <CartDrawer />
+                <WishlistDrawer />
+                <ScrollToTop />
+                <CookieBanner />
+              </ShopChrome>
+            </Suspense>
+            <SupabaseAuthSync />
+            <Suspense>
+              <MetaPixel />
+            </Suspense>
+            <SiteJsonLd />
+          </ShopSettingsProvider>
         </MotionProvider>
       </body>
     </html>
   );
+}
+
+/** Store + website structured data; the store part lists the payment methods and countries from settings. */
+async function SiteJsonLd() {
+  const settings = await getShopSettings();
+  return <JsonLd data={[organizationJsonLd(settings), websiteJsonLd()]} />;
 }

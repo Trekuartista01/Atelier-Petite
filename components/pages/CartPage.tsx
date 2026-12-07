@@ -4,6 +4,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatPrice } from "@/lib/format";
 import { shippingFee } from "@/lib/cart";
+import { useShopSettings } from "@/components/providers/ShopSettings";
 import { useHydrated } from "@/hooks/useHydrated";
 import { selectCartCount, selectCartSubtotal, useCartStore } from "@/store/cart";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -17,13 +18,13 @@ export function CartPage() {
   const count = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
   // Flat fee (Express) on every order.
-  const shipping = shippingFee(subtotal);
+  const shipping = shippingFee(subtotal, useShopSettings());
   const total = subtotal + shipping;
 
   return (
     <>
       <PageHeader title={sq.cart.title} intro={hydrated && count > 0 ? sq.cart.items(count) : undefined} />
-      <div className="container-site pb-20 lg:pb-28">
+      <div style={{ "--intro-delay": "0.1s" } as React.CSSProperties} className="intro container-site pb-20 lg:pb-28">
         {!hydrated ? (
           <div aria-hidden className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
             <div className="h-64 animate-pulse bg-brand-blush/40" />

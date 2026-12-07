@@ -29,7 +29,7 @@ export function ProductCard({
   return (
     <article className="group relative">
       <Link href={routes.product(product.slug)} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden bg-brand-blush/40">
+        <div className="relative aspect-[3/4] overflow-hidden bg-brand-blush/40 [&_img]:transition-transform [&_img]:duration-[1400ms] [&_img]:ease-[var(--ease-soft)] [@media(hover:hover)]:group-hover:[&_img]:scale-[1.04]">
           <ProductImage src={primary} alt={product.name} sizes={sizes} priority={priority} />
           {secondary && (
             <div className="absolute inset-0 opacity-0 transition-opacity duration-700 ease-[var(--ease-soft)] [@media(hover:hover)]:group-hover:opacity-100">

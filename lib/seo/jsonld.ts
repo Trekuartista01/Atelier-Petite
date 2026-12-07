@@ -1,11 +1,10 @@
 import { sq } from "@/content/sq";
 import { shopConfig } from "@/lib/config";
-import { shopSettings } from "@/lib/data/settings";
 import { effectivePrice } from "@/lib/format";
 import { isPlaceholderImage, isSoldOut } from "@/lib/product";
 import { routes } from "@/lib/routes";
 import { absoluteUrl, siteUrl } from "@/lib/site";
-import type { Product } from "@/types/shop";
+import type { Product, ShopSettings } from "@/types/shop";
 
 /*
  * schema.org structured data. Serves classic SEO (rich results: price, stock, shipping, returns,
@@ -15,7 +14,7 @@ import type { Product } from "@/types/shop";
 const ORG_ID = `${siteUrl}/#organization`;
 const euros = (cents: number) => (cents / 100).toFixed(2);
 
-export function organizationJsonLd() {
+export function organizationJsonLd(shopSettings: ShopSettings) {
   return {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
@@ -31,7 +30,10 @@ export function organizationJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: "Prishtinë", addressCountry: "XK" },
     areaServed: shopSettings.countries.map((c) => ({ "@type": "Country", name: c === "XK" ? "Kosovë" : c })),
     currenciesAccepted: shopSettings.currency,
-    paymentAccepted: ["Visa", "Mastercard", ...(shopSettings.applePayEnabled ? ["Apple Pay"] : []), "Para në dorë"].join(", "),
+    paymentAccepted: [
+      ...(shopSettings.cardPaymentsEnabled ? ["Visa", "Mastercard", ...(shopSettings.applePayEnabled ? ["Apple Pay"] : [])] : []),
+      "Para në dorë",
+    ].join(", "),
     sameAs: [shopConfig.contact.instagramUrl],
   };
 }
@@ -53,7 +55,7 @@ export function websiteJsonLd() {
 }
 
 /** Flat Express fee to Kosovo; 48h exchange-only policy (refunds only where the law requires). */
-function offerPolicies() {
+function offerPolicies(shopSettings: ShopSettings) {
   return {
     shippingDetails: {
       "@type": "OfferShippingDetails",
@@ -78,7 +80,7 @@ function offerPolicies() {
   };
 }
 
-export function productJsonLd(product: Product, rating?: { average: number; count: number }) {
+export function productJsonLd(product: Product, shopSettings: ShopSettings, rating?: { average: number; count: number }) {
   const sizes = product.variants.map((v) => v.sizeLabel);
   return {
     "@context": "https://schema.org",
@@ -104,7 +106,7 @@ export function productJsonLd(product: Product, rating?: { average: number; coun
       itemCondition: "https://schema.org/NewCondition",
       availability: isSoldOut(product) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       seller: { "@id": ORG_ID },
-      ...offerPolicies(),
+      ...offerPolicies(shopSettings),
     },
   };
 }

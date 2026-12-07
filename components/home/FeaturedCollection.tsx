@@ -20,13 +20,13 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
 
       <div className="container-site grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,43.25rem)] lg:gap-16 lg:pl-[6.3rem] lg:pr-[5.5rem]">
         <Reveal>
-          {collection.eyebrow && <p className="eyebrow text-[0.625rem] text-brand-cream">{collection.eyebrow}</p>}
-          <h2 id="featured-title" className="mt-4 text-[2.75rem] leading-[1.08] lg:text-[3.625rem]">
+          {collection.eyebrow && <p className="eyebrow text-[0.75rem] text-brand-cream lg:text-[0.8125rem]">{collection.eyebrow}</p>}
+          <h2 id="featured-title" className="mt-4 text-[3.25rem] leading-[1.05] sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5rem]">
             {collection.name}
             {collection.nameAccent && <em className="block text-brand-pink">{collection.nameAccent}</em>}
           </h2>
-          <p className="mt-7 max-w-[23rem] text-[0.875rem] leading-[1.9] text-brand-cream">{collection.description}</p>
-          <p className="mt-11 text-[0.625rem] tracking-[0.2em] text-brand-blush/80 uppercase">
+          <p className="mt-7 max-w-[28rem] text-[1rem] leading-[1.85] text-brand-cream lg:text-[1.125rem]">{collection.description}</p>
+          <p className="mt-11 text-[0.75rem] tracking-[0.2em] text-brand-blush/80 uppercase">
             {sq.common.models(productCount)}
             {collection.season && (
               <>

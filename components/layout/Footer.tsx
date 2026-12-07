@@ -4,7 +4,7 @@ import { PiInstagramLogoLight, PiFacebookLogoLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { shopConfig } from "@/lib/config";
-import { shopSettings } from "@/lib/data/settings";
+import { getShopSettings } from "@/lib/data/settings";
 import { LogoStacked } from "@/components/brand/Logo";
 import { AcceptedPayments } from "@/components/checkout/PaymentMarks";
 import { CookieSettingsButton } from "./CookieSettingsButton";
@@ -33,12 +33,13 @@ function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const shopSettings = await getShopSettings();
   return (
     <footer>
       <div className="bg-brand-burgundy text-brand-cream">
         {/* Bottom padding keeps the last row clear of the floating scroll-to-top button. */}
-        <div className="container-site pt-16 pb-20 lg:pt-20 lg:pb-24">
+        <div className="rise-on-view container-site pt-16 pb-20 lg:pt-20 lg:pb-24">
           <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
             <div className="max-w-sm">
               <Link href={routes.home} aria-label={sq.header.homeLink} className="inline-block">
@@ -89,7 +90,7 @@ export function Footer() {
             </nav>
           </div>
 
-          <AcceptedPayments applePay={shopSettings.applePayEnabled} className="mt-14 text-[0.8125rem] text-brand-cream/75 lg:mt-16" />
+          <AcceptedPayments card={shopSettings.cardPaymentsEnabled} applePay={shopSettings.applePayEnabled} className="mt-14 text-[0.8125rem] text-brand-cream/75 lg:mt-16" />
 
           <div className="mt-6 flex flex-col gap-4 border-t border-brand-cream/40 pt-6 text-[0.8125rem] sm:flex-row sm:items-center sm:justify-between">
             <p>
@@ -104,7 +105,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <CookieSettingsButton className="link-underline" />
+                <CookieSettingsButton className="tap-target link-underline" />
               </li>
             </ul>
           </div>

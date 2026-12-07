@@ -9,14 +9,17 @@ import { checkoutContactSchema } from "@/lib/validation/checkout";
 import type { Order } from "@/types/shop";
 
 /*
- * Places the order in the shared Supabase orders table, then hands the customer to Zana's shop.
+ * Places the order in the shared Supabase orders table.
+ *
+ * Launch: cash on delivery only. settings.card_payments_enabled (false) switches card on later; this
+ * action checks it first for a clear error, and place_order() enforces it in the database regardless.
  *
  * place_order() (supabase/migrations/…_init.sql) is the only way an order is created: it runs as
  * the signed-in user, re-reads prices, the shipping fee and stock from the database (never from
  * the browser), reserves the stock and snapshots the address. The order row therefore already
  * carries everything her shop needs: user_id, contact e-mail/phone, address, items, totals.
  *
- * Handoff: ZANA_SHOP_ORDER_URL (server env), e.g.
+ * Card payment handoff (off at launch: leave ZANA_SHOP_ORDER_URL empty). ZANA_SHOP_ORDER_URL, e.g.
  *   https://zana-shop.example/porosia/{order_id}       ← placeholders replaced
  *   https://zana-shop.example/checkout                 ← ?order_id=…&order_number=… appended
  * Her shop must load the order from the database by id and never trust the URL for amounts.
@@ -35,7 +38,7 @@ const placeOrderSchema = z.object({
 
 export type PlaceOrderInput = z.input<typeof placeOrderSchema>;
 
-export type PlaceOrderError = "invalid" | "out_of_stock" | "unavailable" | "address" | "too_many" | "generic";
+export type PlaceOrderError = "invalid" | "out_of_stock" | "unavailable" | "payment_disabled" | "address" | "too_many" | "generic";
 
 export type PlaceOrderResult =
   | { ok: true; order: Order; redirectUrl: string | null }
@@ -44,7 +47,8 @@ export type PlaceOrderResult =
 /** Postgres exceptions raised by place_order() → a code the checkout can explain. */
 function mapError(message: string): PlaceOrderError {
   if (message.startsWith("out_of_stock")) return "out_of_stock";
-  if (message.includes("unknown_or_unpublished_item") || message.includes("apple_pay_disabled")) return "unavailable";
+  if (message.includes("payment_method_disabled") || message.includes("apple_pay_disabled")) return "payment_disabled";
+  if (message.includes("unknown_or_unpublished_item")) return "unavailable";
   if (message.includes("address_not_found")) return "address";
   if (message.includes("empty_cart") || message.includes("invalid_quantity") || message.includes("duplicate_items")) return "invalid";
   return "generic";
@@ -71,6 +75,12 @@ export async function placeOrderAction(input: PlaceOrderInput): Promise<PlaceOrd
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { ok: false, error: "generic" };
+
+  // Cash on delivery only while card payments are off (the database setting decides, not the browser).
+  if (parsed.data.paymentMethod !== "para_ne_dore") {
+    const { data: settings } = await supabase.from("settings").select("card_payments_enabled").maybeSingle<{ card_payments_enabled: boolean }>();
+    if (settings?.card_payments_enabled !== true) return { ok: false, error: "payment_disabled" };
+  }
 
   // The same size twice in the cart becomes one line (place_order rejects duplicates).
   const merged = new Map<string, number>();

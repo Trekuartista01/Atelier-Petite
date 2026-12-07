@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sq } from "@/content/sq";
@@ -59,10 +59,34 @@ function SwitchLink({ text, label, href }: { text: string; label: string; href: 
   );
 }
 
+/**
+ * Explains the detour when the shopper was sent here from checkout. The cart stays as it was.
+ * useSearchParams (not window.location): on an in-app redirect this renders before the address bar updates.
+ */
+function CheckoutNoticeInner() {
+  const back = safeReturnPath(useSearchParams().get("kthehu"), "");
+  if (back !== routes.checkout && !back.startsWith(`${routes.checkout}?`)) return null;
+  return (
+    <div className="mb-7">
+      <FormNotice>{t.checkoutNotice}</FormNotice>
+    </div>
+  );
+}
+
+/** Suspense keeps the rest of the page static (search params are request-time). */
+function CheckoutNotice() {
+  return (
+    <Suspense fallback={null}>
+      <CheckoutNoticeInner />
+    </Suspense>
+  );
+}
+
 export function LoginPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.login.title} intro={t.login.intro}>
+      <CheckoutNotice />
       <AuthCallbackError />
       {googleSignInAvailable && (
         <>
@@ -82,6 +106,7 @@ export function RegisterPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.register.title} intro={t.register.intro} wide>
+      <CheckoutNotice />
       {googleSignInAvailable && (
         <>
           <GoogleButton />

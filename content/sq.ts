@@ -27,7 +27,7 @@ export const sq = {
       description: "Zbuloni koleksionet e Atelier Petite: The Winter Edit, veshje për raste të veçanta dhe Petite collection për çdo ditë.",
     },
     shop: {
-      title: "Vajza",
+      title: "Modelet",
       description: "Fustane, funde, bluza dhe komplete për vajza 2–10 vjeç. Filtroni sipas kategorisë, moshës dhe çmimit.",
     },
     search: { title: "Kërko", description: "Kërkoni në katalogun e Atelier Petite." },
@@ -68,12 +68,13 @@ export const sq = {
   announcement: {
     delivery: "Dërgesa me Express në gjithë Kosovën",
     payment: "Pagesë me kartelë ose para në dorë",
+    paymentCod: "Pagesë me para në dorë",
   },
 
   nav: {
     home: "Ballina",
     collections: "Koleksionet",
-    shop: "Vajza",
+    shop: "Modelet",
     about: "Rreth nesh",
     contact: "Kontakt",
   },
@@ -103,7 +104,7 @@ export const sq = {
     brandHeading: "Atelier Petite",
     // TODO(client): the design footer lists "Djem" (boys) and "Dhurata"/"Paketimi ynë" pages that are not in scope. Confirm.
     shopLinks: {
-      girls: "Vajza",
+      girls: "Modelet",
       newCollection: "Koleksioni i ri",
       specialOccasions: "Raste të veçanta",
     },
@@ -204,7 +205,7 @@ export const sq = {
       title: "Bli sipas kategorisë",
       seeAll: "Shiko të gjitha",
       cards: [
-        { title: "Vajza", subtitle: "2–10 vjeç", href: "/vajza", image: "/images/model-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq" },
+        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/model-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq" },
         { title: "Koleksioni i ri", subtitle: "Dimër 2025", href: "/koleksionet/the-winter-edit", image: "/images/detail-blush-knit.jpg", alt: "Detaj i kardiganit të thurur rozë me volan" },
         { title: "Raste të veçanta", subtitle: "Veshje për ceremoni", href: "/koleksionet/raste-te-vecanta", image: "/images/detail-black-tweed.jpg", alt: "Detaj i fustanit tweed të zi me kopsa perlash" },
       ],
@@ -288,7 +289,7 @@ export const sq = {
   },
 
   shop: {
-    title: "Vajza",
+    title: "Modelet",
     intro: "Fustane, funde, bluza dhe komplete për vajza 2–10 vjeç.",
     all: "Të gjitha",
     results: (n: number) => (n === 1 ? "1 produkt" : `${n} produkte`),
@@ -326,6 +327,11 @@ export const sq = {
       title: "Asnjë produkt nuk përputhet",
       body: "Provoni të hiqni disa filtra ose shikoni të gjithë koleksionin.",
     },
+    /** The catalogue has no published products yet. */
+    comingSoon: {
+      title: "Modelet po vijnë së shpejti",
+      body: "Po përgatisim koleksionin. Na ndiqni në Instagram për të parët që i shihni.",
+    },
   },
 
   collections: {
@@ -335,6 +341,8 @@ export const sq = {
     productsIn: "Produktet në koleksion",
     eyebrow: "Atelier Petite",
     empty: "Produktet e këtij koleksioni po vijnë së shpejti.",
+    /** No collections published yet. */
+    noneYet: "Koleksionet e para po vijnë së shpejti.",
     otherCollections: "Koleksione të tjera",
   },
 
@@ -394,14 +402,6 @@ export const sq = {
 
   checkout: {
     title: "Pagesa",
-    authGate: {
-      title: "Hyr ose regjistrohu për të vazhduar",
-      body: "Për të përfunduar porosinë ju duhet një llogari — kështu mund ta ndiqni porosinë dhe t’i ruani adresat.",
-      loginTab: "Hyr",
-      registerTab: "Regjistrohu",
-      google: "Vazhdo me Google",
-      or: "ose",
-    },
     steps: {
       contact: "Kontakti",
       address: "Adresa e dërgesës",
@@ -466,6 +466,7 @@ export const sq = {
     orderErrors: {
       out_of_stock: "Një nga madhësitë në shportë sapo mbaroi. Kontrolloni shportën dhe provoni përsëri.",
       unavailable: "Një artikull në shportë nuk është më në shitje. Kontrolloni shportën dhe provoni përsëri.",
+      payment_disabled: "Për momentin pranojmë vetëm pagesë me para në dorë. Zgjidhni “Para në dorë” dhe provoni përsëri.",
       invalid: "Shporta ka artikuj që nuk mund të porositen më. Kontrolloni shportën dhe provoni përsëri.",
       address: "Adresa e zgjedhur nuk u gjet. Zgjidhni ose shtoni një adresë tjetër.",
       too_many: "Shumë përpjekje radhazi. Prisni disa minuta dhe provoni përsëri.",
@@ -506,6 +507,8 @@ export const sq = {
   /* Account (filled in step 7) */
   /* ---------------------------------------------------------------- */
   auth: {
+    /** On /hyr and /regjistrohu when the shopper came from checkout (?kthehu=/pagesa). */
+    checkoutNotice: "Për të përfunduar porosinë ju duhet një llogari, kështu mund ta ndiqni porosinë dhe t’i ruani adresat. Shporta juaj ju pret.",
     login: {
       title: "Mirë se u kthyet",
       intro: "Hyni në llogarinë tuaj për të ndjekur porositë dhe për të paguar më shpejt.",
@@ -959,8 +962,9 @@ export const sq = {
           title: "Porositë dhe pagesa",
           items: [
             { q: "A më duhet llogari për të blerë?", a: "Mund të shfletoni dhe ta mbushni shportën pa llogari. Për të përfunduar porosinë ju duhet një llogari, kështu mund ta ndiqni porosinë dhe t’i ruani adresat për herën tjetër." },
-            { q: "Si mund të paguaj?", a: "Mund të paguani me kartelë Visa ose Mastercard (debit ose kredit), ose me para në dorë kur ta pranoni porosinë. Nuk ofrojmë pagesë me këste." },
-            { q: "A janë të sigurta të dhënat e kartelës?", a: "Po. Të dhënat e kartelës i shkruani në faqen e sigurt të bankës, jo në faqen tonë. Ne nuk i shohim dhe nuk i ruajmë ato." },
+            // Launch: cash on delivery only. When card payments go live, restore the card answers
+            // (Visa / Mastercard on the bank's secure page; we never see or store card details).
+            { q: "Si mund të paguaj?", a: "Për momentin pagesa bëhet me para në dorë, kur ta pranoni porosinë nga korrieri. Pagesa me kartelë vjen së shpejti. Nuk ofrojmë pagesë me këste." },
             { q: "Si funksionon pagesa me para në dorë?", a: "Zgjidhni “Para në dorë” në hapin e pagesës. Shumën e plotë, përfshirë dërgesën, ia paguani korrierit të Express-it në para të gatshme kur ta pranoni porosinë." },
             { q: "A mund ta ndryshoj ose anuloj porosinë?", a: "Po, nëse porosia nuk është nisur ende. Na shkruani sa më shpejt me numrin e porosisë dhe ju ndihmojmë." },
           ],
@@ -1026,10 +1030,10 @@ export const sq = {
       intro: "Duke përdorur këtë faqe dhe duke bërë një porosi, pranoni kushtet e mëposhtme.",
       updated: "2026-11-24",
       sections: [
-        { heading: "Të përgjithshme", body: ["Faqja atelierpetite.com drejtohet nga Atelier Petite, Prishtinë, Kosovë. Blerjet në këtë faqe janë të disponueshme vetëm për dërgesë brenda Kosovës."] },
+        { heading: "Të përgjithshme", body: ["Faqja atelierpetit.shop drejtohet nga Atelier Petite, Prishtinë, Kosovë. Blerjet në këtë faqe janë të disponueshme vetëm për dërgesë brenda Kosovës."] },
         { heading: "Llogaria", body: ["Për të përfunduar një porosi ju duhet një llogari. Jeni përgjegjës për saktësinë e të dhënave dhe për ruajtjen e fjalëkalimit tuaj."] },
         { heading: "Produktet dhe çmimet", body: ["Përpiqemi që fotot dhe përshkrimet të jenë sa më të sakta. Ngjyrat mund të duken pak ndryshe në ekrane të ndryshme. Të gjitha çmimet janë në euro dhe përfshijnë TVSH-në."] },
-        { heading: "Porosia dhe pagesa", body: ["Pagesa bëhet me kartelë (Visa ose Mastercard) ose me para në dorë gjatë pranimit. Porosia konsiderohet e pranuar pasi t’ju kemi dërguar email-in e konfirmimit; për pagesën me kartelë, pasi pagesa të jetë kryer me sukses. Nëse një artikull nuk është më në stok, ju njoftojmë dhe, nëse keni paguar, jua kthejmë shumën."] },
+        { heading: "Porosia dhe pagesa", body: ["Për momentin pagesa bëhet me para në dorë gjatë pranimit të porosisë. Porosia konsiderohet e pranuar pasi t’ju kemi dërguar email-in e konfirmimit. Nëse një artikull nuk është më në stok, ju njoftojmë para dërgesës."] },
         { heading: "Dërgesa dhe ndërrimet", body: ["Kushtet e dërgesës dhe të ndërrimeve përshkruhen në faqet “Dërgesa” dhe “Ndërrimet”, të cilat janë pjesë e këtyre kushteve."] },
         { heading: "Pronësia intelektuale", body: ["Fotot, tekstet, logoja dhe dizajni i faqes janë pronë e Atelier Petite dhe nuk mund të përdoren pa lejen tonë me shkrim."] },
         { heading: "Ndryshimet", body: ["Mund t’i përditësojmë këto kushte herë pas here. Versioni në fuqi është gjithmonë ai i publikuar në këtë faqe."] },

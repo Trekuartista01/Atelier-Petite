@@ -4,8 +4,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getCategories, getProductBySlug, getProductReviews, getRelatedProducts, summarizeReviews } from "@/lib/data";
-import { ProductReviews } from "@/components/reviews/ProductReviews";
+import { getCategories, getProductBySlug, getRelatedProducts, getShopSettings } from "@/lib/data";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -16,8 +15,7 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const [related, categories, reviews] = await Promise.all([getRelatedProducts(product.id, 4), getCategories(), getProductReviews(product.id)]);
-  const reviewSummary = summarizeReviews(reviews);
+  const [related, categories, settings] = await Promise.all([getRelatedProducts(product.id, 4), getCategories(), getShopSettings()]);
   const category = categories.find((c) => c.slug === product.category);
   const parent = { label: sq.nav.shop, href: routes.shop };
 
@@ -25,7 +23,7 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
     <>
       <JsonLd
         data={[
-          productJsonLd(product, reviewSummary),
+          productJsonLd(product, settings),
           breadcrumbJsonLd([
             { name: sq.nav.home, path: routes.home },
             { name: parent.label, path: parent.href },
@@ -69,17 +67,17 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
         </nav>
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
-          <ProductGallery images={product.images} name={product.name} />
-          <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start lg:top-[calc(var(--header-h)+2rem)]">
-            <ProductPurchase product={product} rating={reviewSummary.count ? { average: reviewSummary.average, count: reviewSummary.count } : undefined} />
+          <div className="intro min-w-0">
+            <ProductGallery images={product.images} name={product.name} />
+          </div>
+          <div style={{ "--intro-delay": "0.15s" } as React.CSSProperties} className="intro md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start lg:top-[calc(var(--header-h)+2rem)]">
+            <ProductPurchase product={product} />
           </div>
         </div>
       </div>
 
-      <ProductReviews productId={product.id} reviews={reviews} summary={reviewSummary} />
-
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="border-t border-brand-burgundy/15 py-16 lg:py-24">
+        <section aria-labelledby="related-title" className="rise-on-view border-t border-brand-burgundy/15 py-16 lg:py-24">
           <div className="container-site">
             <Reveal>
               <h2 id="related-title" className="text-[1.75rem] leading-tight lg:text-[2.5rem]">

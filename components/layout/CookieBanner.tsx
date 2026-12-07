@@ -157,7 +157,7 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setShowSettings(true)}
-                  className="label link-underline mx-auto block text-[0.6875rem]"
+                  className="tap-target label link-underline mx-auto block text-[0.6875rem]"
                 >
                   {sq.cookies.settings}
                 </button>

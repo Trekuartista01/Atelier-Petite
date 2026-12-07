@@ -3,7 +3,7 @@ import Link from "next/link";
 type Variant = "primary" | "outline" | "outline-light";
 
 const base =
-  "label inline-flex h-12 items-center justify-center px-8 font-semibold transition-colors duration-500 ease-[var(--ease-soft)]";
+  "press label inline-flex h-12 items-center justify-center px-8 font-semibold transition-colors duration-500 ease-[var(--ease-soft)]";
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand-burgundy text-brand-cream hover:bg-brand-mauve",

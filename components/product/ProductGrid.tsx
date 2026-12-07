@@ -24,7 +24,12 @@ export function ProductGrid({ products, layout = "full", className = "" }: Produ
   return (
     <ul className={`grid gap-x-3 gap-y-10 sm:gap-x-5 lg:gap-x-6 lg:gap-y-14 ${l.grid} ${className}`}>
       {products.map((p, i) => (
-        <li key={p.id}>
+        // The first row plays a quick staggered intro on load; the rest rise in as they scroll into view.
+        <li
+          key={p.id}
+          className={i < 4 ? "intro" : "rise-on-view"}
+          style={i < 4 ? ({ "--intro-delay": `${0.1 + i * 0.08}s` } as React.CSSProperties) : undefined}
+        >
           <ProductCard product={p} sizes={l.sizes} priority={i < 4} />
         </li>
       ))}

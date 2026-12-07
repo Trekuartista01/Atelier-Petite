@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { routes } from "@/lib/routes";
 import { safeReturnPath } from "@/lib/auth-redirect";
+import { localAdminEnabled } from "@/lib/admin/retired";
 import { PATHNAME_HEADER } from "@/lib/auth/constants";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -49,6 +50,8 @@ export type AdminSession = { user: User; mfaVerified: boolean };
  * writes as well (is_admin_mfa(), see supabase/migrations), so this is not the only check.
  */
 export async function requireAdmin({ mfa = true }: { mfa?: boolean } = {}): Promise<AdminSession> {
+  // Retired in production: Zana's admin is the only admin (lib/admin/retired.ts).
+  if (!localAdminEnabled) notFound();
   const user = await getCurrentUser();
   if (!user) notFound();
 

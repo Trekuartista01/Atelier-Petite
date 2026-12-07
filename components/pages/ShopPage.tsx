@@ -21,6 +21,7 @@ async function ShopResults({ searchParams }: { searchParams: SearchParams }) {
   return (
     <ShopView
       products={products}
+      catalogueEmpty={filterOptions.count === 0}
       state={state}
       categories={categories.map(({ slug, name }) => ({ slug, name }))}
       options={{
@@ -31,7 +32,7 @@ async function ShopResults({ searchParams }: { searchParams: SearchParams }) {
   );
 }
 
-/** /vajza: the title is part of the static shell; results stream in per request. */
+/** /modelet: the title is part of the static shell; results stream in per request. */
 export function ShopPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>

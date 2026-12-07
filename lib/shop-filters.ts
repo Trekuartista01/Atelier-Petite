@@ -2,7 +2,7 @@ import { normalizeSearch } from "@/lib/search";
 import { SIZE_LABELS, type ProductFilters, type ProductSort, type SizeLabel } from "@/types/shop";
 
 /*
- * URL <-> filter state for /vajza. Pure functions, shared by server and client.
+ * URL <-> filter state for /modelet. Pure functions, shared by server and client.
  *
  *   ?kategoria=fustane|funde|bluza|komplete
  *   &madhesia=2-vjec,3-vjec

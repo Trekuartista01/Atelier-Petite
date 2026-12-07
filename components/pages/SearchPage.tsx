@@ -55,7 +55,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
       <div className="container-site">
         <SearchForm defaultValue={query} />
       </div>
-      <section aria-labelledby="search-results" className="container-site mt-14 lg:mt-20">
+      <section aria-labelledby="search-results" style={{ "--intro-delay": "0.15s" } as React.CSSProperties} className="intro container-site mt-14 lg:mt-20">
         <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-brand-burgundy/15 pb-4">
           <h2 id="search-results" className="text-[1.375rem] leading-snug lg:text-[1.75rem]">
             {products.length ? t.resultsFor(query) : t.empty.title(query)}

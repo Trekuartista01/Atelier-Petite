@@ -23,18 +23,18 @@ export function CategoryShowcase() {
               {t.title}
             </h2>
           </div>
-          <Link href={routes.shop} className="label mb-2 shrink-0 border-b border-brand-burgundy pb-1.5 text-[0.6875rem] font-semibold transition-colors duration-300 hover:border-brand-mauve hover:text-brand-mauve">
+          <Link href={routes.shop} className="tap-target label mb-2 shrink-0 border-b border-brand-burgundy pb-1.5 text-[0.6875rem] font-semibold transition-colors duration-300 hover:border-brand-mauve hover:text-brand-mauve">
             {t.seeAll}
           </Link>
         </Reveal>
       </div>
 
       {/* Mobile: horizontal snap row bleeding to the screen edge. Desktop: 3 centred cards. */}
-      <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:scroll-px-8 md:px-8 lg:mt-10 lg:justify-center lg:gap-[4.125rem] lg:overflow-visible lg:px-14 lg:pb-0">
+      <ul className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:scroll-px-8 md:px-8 lg:mt-10 lg:justify-center lg:gap-14 lg:overflow-visible xl:gap-20 2xl:gap-24 lg:px-14 lg:pb-0">
         {t.cards.map((card, i) => {
           const lifted = i === 0;
           return (
-            <Reveal as="li" key={card.href} delay={i * 0.1} className="w-[72%] max-w-[19.75rem] shrink-0 snap-start sm:w-[42%] lg:w-[19.75rem]">
+            <Reveal as="li" key={card.href} delay={i * 0.1} className="w-[82%] max-w-[26rem] shrink-0 snap-start sm:w-[48%] lg:w-auto lg:flex-1">
               <Link href={card.href} className="group relative block aspect-[316/421]">
                 {/* Panel: full arch, or the short rectangle of the lifted card */}
                 <span
@@ -45,7 +45,7 @@ export function CategoryShowcase() {
                       src={card.image}
                       alt={card.alt}
                       fill
-                      sizes="(min-width: 1024px) 316px, (min-width: 640px) 42vw, 72vw"
+                      sizes="(min-width: 1024px) 416px, (min-width: 640px) 48vw, 82vw"
                       className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
                     />
                   )}
@@ -56,7 +56,7 @@ export function CategoryShowcase() {
                     src={card.image}
                     alt={card.alt}
                     fill
-                    sizes="(min-width: 1024px) 316px, (min-width: 640px) 42vw, 72vw"
+                    sizes="(min-width: 1024px) 416px, (min-width: 640px) 48vw, 82vw"
                     className="object-cover object-[50%_8%] transition-transform duration-[1400ms] ease-[var(--ease-soft)] [transform-origin:50%_100%] group-hover:scale-[1.03]"
                   />
                 )}

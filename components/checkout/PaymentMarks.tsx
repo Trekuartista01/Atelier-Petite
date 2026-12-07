@@ -14,20 +14,27 @@ export function CardMarks({ className = "h-5 w-auto" }: { className?: string }) 
   );
 }
 
-/** Accepted payments, as quiet marks + text (footer). Apple Pay shows only when enabled in settings. */
-export function AcceptedPayments({ applePay, className = "" }: { applePay: boolean; className?: string }) {
+/**
+ * Accepted payments, as quiet marks + text (footer). Card marks only while card payments are on,
+ * Apple Pay only when it is enabled too.
+ */
+export function AcceptedPayments({ card, applePay, className = "" }: { card: boolean; applePay: boolean; className?: string }) {
   const item = "inline-flex items-center gap-2";
   return (
     <ul aria-label={sq.footer.paymentsLabel} className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${className}`}>
-      <li className={item}>
-        <SiVisa className="h-7 w-auto" aria-hidden />
-        <span className="sr-only">{sq.payment.brands.visa}</span>
-      </li>
-      <li className={item}>
-        <SiMastercard className="h-6 w-auto" aria-hidden />
-        <span className="sr-only">{sq.payment.brands.mastercard}</span>
-      </li>
-      {applePay && (
+      {card && (
+        <>
+          <li className={item}>
+            <SiVisa className="h-7 w-auto" aria-hidden />
+            <span className="sr-only">{sq.payment.brands.visa}</span>
+          </li>
+          <li className={item}>
+            <SiMastercard className="h-6 w-auto" aria-hidden />
+            <span className="sr-only">{sq.payment.brands.mastercard}</span>
+          </li>
+        </>
+      )}
+      {card && applePay && (
         <li className={item}>
           <SiApplepay className="h-8 w-auto" aria-hidden />
           <span className="sr-only">{sq.payment.methods.apple_pay}</span>

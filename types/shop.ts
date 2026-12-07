@@ -239,7 +239,12 @@ export interface ShopSettings {
   currency: "EUR";
   /** Countries we deliver to. */
   countries: CountryCode[];
-  /** Show Apple Pay at checkout and in the footer. */
+  /**
+   * Card (and Apple Pay) at checkout. false = cash on delivery only (launch).
+   * Mirrors settings.card_payments_enabled; place_order() enforces it either way.
+   */
+  cardPaymentsEnabled: boolean;
+  /** Show Apple Pay at checkout and in the footer (only when card payments are on). */
   applePayEnabled: boolean;
 }
 

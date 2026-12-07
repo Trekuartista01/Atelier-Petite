@@ -7,6 +7,6 @@ export const metadata: Metadata = {
   description: sq.meta.shop.description,
 };
 
-export default function Page({ searchParams }: PageProps<"/vajza">) {
+export default function Page({ searchParams }: PageProps<"/modelet">) {
   return <ShopPage searchParams={searchParams} />;
 }

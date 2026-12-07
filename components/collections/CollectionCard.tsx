@@ -8,7 +8,8 @@ import type { Collection } from "@/types/shop";
 export function CollectionCard({ collection, sizes }: { collection: Collection; sizes: string }) {
   return (
     <Link href={routes.collection(collection.slug)} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-brand-blush/40">
+      {/* Arch, like the homepage category cards. The mask keeps Safari from leaking the zoomed image past the curve. */}
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-blush/40 [-webkit-mask-image:-webkit-radial-gradient(white,black)]">
         <Image
           src={collection.coverImage}
           alt=""
