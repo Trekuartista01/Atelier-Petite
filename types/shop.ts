@@ -243,6 +243,9 @@ export interface ShopSettings {
   applePayEnabled: boolean;
 }
 
+/** profiles.role. Permissions are always checked on the server / in RLS, never from client state. */
+export type UserRole = "customer" | "admin";
+
 export interface UserProfile {
   id: string;
   email: string;

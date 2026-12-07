@@ -5,7 +5,7 @@ import { nameField, phoneField } from "./auth";
 
 const v = sq.validation;
 
-/** Shipping address (account address book + checkout). Shared with the server in Milestone 2. */
+/** Shipping address (account address book + checkout). Validated again on the server (app/llogaria/actions.ts). */
 export const addressSchema = z.object({
   fullName: nameField.max(120, { error: v.tooLong }),
   phone: phoneField,

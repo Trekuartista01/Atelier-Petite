@@ -31,10 +31,27 @@ export function AccountLink({ className = "" }: { className?: string }) {
   );
 }
 
+/** Heart icon with count. Signed in: the account's wishlist page. Guest: opens the wishlist drawer. */
 export function WishlistLink({ className = "" }: { className?: string }) {
   const hydrated = useHydrated();
   const count = useWishlistStore((s) => s.productIds.length);
+  const signedIn = useWishlistStore((s) => s.userId !== null);
+  const openDrawer = useWishlistStore((s) => s.openDrawer);
   const shown = hydrated ? count : 0;
+  if (hydrated && !signedIn) {
+    return (
+      <button
+        type="button"
+        onClick={openDrawer}
+        aria-haspopup="dialog"
+        className={`${iconButton} ${className}`}
+        aria-label={shown ? `${sq.header.wishlist} (${shown})` : sq.header.wishlist}
+      >
+        <PiHeartLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+        <CountBadge count={shown} />
+      </button>
+    );
+  }
   return (
     <Link
       href={routes.wishlist}

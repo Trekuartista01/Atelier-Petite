@@ -8,6 +8,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { shopConfig } from "@/lib/config";
 import { useDialog } from "@/hooks/useDialog";
+import { useWishlistStore } from "@/store/wishlist";
 import { LogoHorizontal } from "@/components/brand/Logo";
 import { isActive, mobileNav } from "./navigation";
 
@@ -85,10 +86,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                 <PiUserLight className="h-5 w-5" aria-hidden />
                 {sq.header.account}
               </Link>
-              <Link href={routes.wishlist} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
-                <PiHeartLight className="h-5 w-5" aria-hidden />
-                {sq.header.wishlist}
-              </Link>
+              <MobileWishlistItem onClose={onClose} />
             </motion.div>
           </nav>
 
@@ -109,5 +107,36 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** Guests: opens the wishlist drawer (their list lives in this browser). Signed in: the account's wishlist page. */
+function MobileWishlistItem({ onClose }: { onClose: () => void }) {
+  const signedIn = useWishlistStore((s) => s.userId !== null);
+  const openDrawer = useWishlistStore((s) => s.openDrawer);
+  const content = (
+    <>
+      <PiHeartLight className="h-5 w-5" aria-hidden />
+      {sq.header.wishlist}
+    </>
+  );
+  if (signedIn) {
+    return (
+      <Link href={routes.wishlist} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onClose();
+        openDrawer();
+      }}
+      className="label flex items-center gap-3 py-2.5"
+    >
+      {content}
+    </button>
   );
 }

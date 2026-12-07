@@ -7,18 +7,21 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { safeReturnPath } from "@/hooks/useAuth";
+import { safeReturnPath } from "@/lib/auth-redirect";
+import { emailLinkCallbackUrl } from "@/lib/auth/email-links";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
   forgotPasswordSchema,
   resetPasswordSchema,
   type ForgotPasswordInput,
   type ResetPasswordInput,
 } from "@/lib/validation/auth";
-import type { DemoAccount } from "@/store/auth";
+import { resetPasswordAction, type ResetPasswordError } from "@/app/rivendos-fjalekalimin/actions";
 import { AuthCard } from "@/components/auth/AuthCard";
-import { GoogleButton, GoogleCallbackError, LoginForm, OrDivider, RegisterForm, googleSignInAvailable } from "@/components/auth/AuthForms";
+import { AuthCallbackError, GoogleButton, LoginForm, OrDivider, RegisterForm, googleSignInAvailable } from "@/components/auth/AuthForms";
+import { useCaptcha } from "@/components/auth/Turnstile";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { FormNotice, PasswordField, SubmitButton, TextField, fakeLatency } from "@/components/ui/form";
+import { FormNotice, PasswordField, SubmitButton, TextField } from "@/components/ui/form";
 
 const t = sq.auth;
 
@@ -28,6 +31,8 @@ function useReturnNavigation() {
   return () => {
     const next = new URLSearchParams(window.location.search).get("kthehu");
     router.replace(safeReturnPath(next));
+    // Server components (account, admin) re-render with the new session cookies.
+    router.refresh();
   };
 }
 
@@ -54,32 +59,32 @@ function SwitchLink({ text, label, href }: { text: string; label: string; href: 
   );
 }
 
-export function LoginPage({ demo }: { demo: DemoAccount }) {
+export function LoginPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.login.title} intro={t.login.intro}>
-      <GoogleCallbackError />
+      <AuthCallbackError />
       {googleSignInAvailable && (
         <>
-          <GoogleButton demo={demo} onSuccess={done} />
+          <GoogleButton />
           <div className="my-7">
             <OrDivider />
           </div>
         </>
       )}
-      <LoginForm demo={demo} onSuccess={done} />
+      <LoginForm onSuccess={done} />
       <SwitchLink text={t.login.noAccount} label={t.login.toRegister} href={routes.register} />
     </AuthCard>
   );
 }
 
-export function RegisterPage({ demo }: { demo: DemoAccount }) {
+export function RegisterPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.register.title} intro={t.register.intro} wide>
       {googleSignInAvailable && (
         <>
-          <GoogleButton demo={demo} onSuccess={done} />
+          <GoogleButton />
           <div className="my-7">
             <OrDivider />
           </div>
@@ -92,7 +97,9 @@ export function RegisterPage({ demo }: { demo: DemoAccount }) {
 }
 
 export function ForgotPasswordPage() {
+  const captcha = useCaptcha();
   const [sent, setSent] = useState(false);
+  const [captchaError, setCaptchaError] = useState(false);
   const {
     register,
     handleSubmit,
@@ -112,13 +119,23 @@ export function ForgotPasswordPage() {
         <form
           noValidate
           className="space-y-5"
-          onSubmit={handleSubmit(async () => {
-            // Milestone 2: supabase.auth.resetPasswordForEmail(). Same message whether or not the account exists.
-            await fakeLatency();
+          onSubmit={handleSubmit(async ({ email }) => {
+            setCaptchaError(false);
+            if (!captcha.ready) return setCaptchaError(true);
+            const supabase = getSupabaseBrowserClient();
+            const result = await supabase?.auth.resetPasswordForEmail(email, {
+              redirectTo: emailLinkCallbackUrl(routes.resetPassword),
+              ...captcha.options,
+            });
+            captcha.reset();
+            if (result?.error?.code === "captcha_failed") return setCaptchaError(true);
+            // Same message whether or not the account exists (and on any other error).
             setSent(true);
           })}
         >
           <TextField label={t.fields.email} type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
+          {captcha.widget}
+          {captchaError && <FormNotice tone="error">{t.captchaRequired}</FormNotice>}
           <SubmitButton pending={isSubmitting} className="w-full">
             {t.forgot.submit}
           </SubmitButton>
@@ -133,49 +150,70 @@ export function ForgotPasswordPage() {
   );
 }
 
+const resetErrors: Record<Exclude<ResetPasswordError, "weak" | "same">, string> = {
+  invalid: t.genericError,
+  expired: t.reset.expired,
+  generic: t.genericError,
+};
+
+/** Shown on /rivendos-fjalekalimin without a valid recovery session (link used, expired or opened directly). */
+export function ResetPasswordUnavailable() {
+  return (
+    <AuthCard title={t.reset.title}>
+      <div className="space-y-8 text-center">
+        <FormNotice tone="error">{t.reset.expired}</FormNotice>
+        <ButtonLink href={routes.forgotPassword}>{t.reset.newLink}</ButtonLink>
+      </div>
+    </AuthCard>
+  );
+}
+
+/** New password inside a recovery session. On success the server action redirects to the account. */
 export function ResetPasswordPage() {
-  const [done, setDone] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [expired, setExpired] = useState(false);
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<ResetPasswordInput>({ resolver: zodResolver(resetPasswordSchema), defaultValues: { password: "", confirmPassword: "" } });
 
+  if (expired) return <ResetPasswordUnavailable />;
+
   return (
-    <AuthCard title={t.reset.title} intro={done ? undefined : t.reset.intro}>
-      {done ? (
-        <div className="space-y-8 text-center">
-          <FormNotice>{t.reset.done}</FormNotice>
-          <ButtonLink href={routes.login}>{t.reset.toLogin}</ButtonLink>
-        </div>
-      ) : (
-        <form
-          noValidate
-          className="space-y-5"
-          onSubmit={handleSubmit(async () => {
-            // Milestone 2: exchange the recovery token from the URL, then supabase.auth.updateUser({ password }).
-            await fakeLatency();
-            setDone(true);
-          })}
-        >
-          <PasswordField
-            label={t.fields.newPassword}
-            autoComplete="new-password"
-            hint={t.fields.passwordHint}
-            error={errors.password?.message}
-            {...register("password")}
-          />
-          <PasswordField
-            label={t.fields.confirmPassword}
-            autoComplete="new-password"
-            error={errors.confirmPassword?.message}
-            {...register("confirmPassword")}
-          />
-          <SubmitButton pending={isSubmitting} className="w-full">
-            {t.reset.submit}
-          </SubmitButton>
-        </form>
-      )}
+    <AuthCard title={t.reset.title} intro={t.reset.intro}>
+      <form
+        noValidate
+        className="space-y-5"
+        onSubmit={handleSubmit(async (data) => {
+          setFormError(null);
+          const result = await resetPasswordAction(data);
+          if (!result) return;
+          if (result.error === "weak") return setError("password", { message: t.reset.weak });
+          if (result.error === "same") return setError("password", { message: t.reset.same });
+          if (result.error === "expired") return setExpired(true);
+          setFormError(resetErrors[result.error]);
+        })}
+      >
+        <PasswordField
+          label={t.fields.newPassword}
+          autoComplete="new-password"
+          hint={t.fields.passwordHint}
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <PasswordField
+          label={t.fields.confirmPassword}
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
+        {formError && <FormNotice tone="error">{formError}</FormNotice>}
+        <SubmitButton pending={isSubmitting} className="w-full">
+          {t.reset.submit}
+        </SubmitButton>
+      </form>
     </AuthCard>
   );
 }

@@ -8,16 +8,14 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { WishlistDrawer } from "@/components/wishlist/WishlistDrawer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { AuthDevToggle } from "@/components/dev/AuthDevToggle";
 import { SupabaseAuthSync } from "@/components/auth/SupabaseAuthSync";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { ShopChrome } from "@/components/layout/ShopChrome";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { siteUrl } from "@/lib/site";
-import { getDemoAccount } from "@/lib/data";
-import { showDevTools } from "@/lib/dev";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,8 +42,7 @@ export const viewport: Viewport = {
   themeColor: "#fff5ee",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const demo = showDevTools ? await getDemoAccount() : null;
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="sq" className={`${baskerville.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-brand-cream text-brand-burgundy">
@@ -70,6 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <ShopChrome>
               <Footer />
               <CartDrawer />
+              <WishlistDrawer />
               <ScrollToTop />
               <CookieBanner />
             </ShopChrome>
@@ -79,7 +77,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <MetaPixel />
           </Suspense>
           <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-          {demo && <AuthDevToggle demo={demo} />}
         </MotionProvider>
       </body>
     </html>

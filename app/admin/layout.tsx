@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { sq } from "@/content/sq";
-import { AdminShell } from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
   title: { default: sq.admin.meta.title, template: `%s · ${sq.admin.brand}` },
@@ -9,10 +7,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Admin CMS. The access checks live one level down, so /admin/mfa can sit outside the guarded frame:
+ *  - (panel)/layout.tsx: requireAdmin() = admin role + MFA (aal2) → AdminShell.
+ *  - mfa/page.tsx: requireAdmin({ mfa: false }) = admin role only, to enrol / verify the second factor.
+ */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <Suspense fallback={<p className="p-10 text-center text-sm text-brand-mauve">{sq.admin.access.checking}</p>}>
-      <AdminShell>{children}</AdminShell>
-    </Suspense>
-  );
+  return children;
 }

@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sq } from "@/content/sq";
 import { KOSOVO_CITIES } from "@/lib/cities";
 import { addressSchema, type AddressInput } from "@/lib/validation/address";
 import type { Address } from "@/types/shop";
-import { CheckboxField, SelectField, SubmitButton, TextField, TextareaField, fakeLatency } from "@/components/ui/form";
+import { CheckboxField, FormNotice, SelectField, SubmitButton, TextField, TextareaField } from "@/components/ui/form";
 
 const f = sq.account.addresses.fields;
 
@@ -28,7 +29,8 @@ export function toAddressInput(a: Address): Partial<AddressInput> {
 interface AddressFormProps {
   initial?: Partial<AddressInput>;
   submitLabel?: string;
-  onSubmit: (data: AddressInput) => void;
+  /** Saves the address (server). A rejected promise shows a generic error in the form. */
+  onSubmit: (data: AddressInput) => void | Promise<void>;
   onCancel?: () => void;
   /** Hide the "make default" checkbox (e.g. first address, which is default anyway). */
   hideDefault?: boolean;
@@ -36,6 +38,7 @@ interface AddressFormProps {
 
 /** Kosovo shipping address form. Used in the account address book and at checkout. */
 export function AddressForm({ initial, submitLabel = sq.account.addresses.save, onSubmit, onCancel, hideDefault }: AddressFormProps) {
+  const [failed, setFailed] = useState(false);
   const {
     register,
     handleSubmit,
@@ -59,8 +62,12 @@ export function AddressForm({ initial, submitLabel = sq.account.addresses.save, 
       noValidate
       className="space-y-5"
       onSubmit={handleSubmit(async (data) => {
-        await fakeLatency(300);
-        onSubmit(data);
+        setFailed(false);
+        try {
+          await onSubmit(data);
+        } catch {
+          setFailed(true);
+        }
       })}
     >
       <TextField label={f.fullName} autoComplete="name" error={errors.fullName?.message} {...register("fullName")} />
@@ -80,6 +87,7 @@ export function AddressForm({ initial, submitLabel = sq.account.addresses.save, 
       <TextField label={f.street} autoComplete="street-address" hint={f.streetHint} error={errors.street?.message} {...register("street")} />
       <TextareaField label={f.notes} optional rows={3} error={errors.notes?.message} {...register("notes")} />
       {!hideDefault && <CheckboxField label={sq.account.addresses.makeDefault} {...register("isDefault")} />}
+      {failed && <FormNotice tone="error">{sq.auth.genericError}</FormNotice>}
       <div className="flex flex-wrap gap-3 pt-2">
         <SubmitButton pending={isSubmitting}>{submitLabel}</SubmitButton>
         {onCancel && (

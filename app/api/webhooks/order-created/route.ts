@@ -1,7 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import { adminNewOrderEmail, customerConfirmationEmail, type EmailOrder } from "@/lib/email/order-emails";
-import { supabaseUrl } from "@/lib/supabase/config";
+import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
 
 /*
  * New-order emails (Milestone 2).
@@ -51,9 +50,9 @@ async function sendEmail(to: string, email: { subject: string; html: string }) {
 
 export async function POST(request: Request) {
   const secret = process.env.ORDER_WEBHOOK_SECRET;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabase = createSupabaseAdminClient();
   const adminEmail = process.env.ADMIN_NOTIFY_EMAIL;
-  if (!secret || !serviceKey || !supabaseUrl || !process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !adminEmail) {
+  if (!secret || !supabase || !process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !adminEmail) {
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
   if (!secretMatches(request.headers.get("x-webhook-secret"), secret)) {
@@ -66,8 +65,7 @@ export async function POST(request: Request) {
     return Response.json({ ignored: true });
   }
 
-  // Service role: server-only, bypasses RLS to read the lines of any order.
-  const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+  // Service role (lib/server/supabase-admin.ts): bypasses RLS to read the lines of any order.
   const { data: items, error } = await supabase
     .from("order_items")
     .select("product_name, size_label, quantity, unit_price")

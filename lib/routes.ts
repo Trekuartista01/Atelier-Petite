@@ -33,6 +33,8 @@ export const routes = {
   cookies: "/politika-e-cookies",
   admin: {
     dashboard: "/admin",
+    /** Admin two-factor (TOTP) enrolment / verification. Outside the (panel) route group. */
+    mfa: "/admin/mfa",
     orders: "/admin/porosite",
     order: (id: string) => `/admin/porosite/${id}`,
     shipping: "/admin/dergesat",

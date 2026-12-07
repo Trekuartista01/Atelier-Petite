@@ -506,6 +506,10 @@ export const sq = {
       noAccount: "Nuk keni llogari?",
       toRegister: "Regjistrohu",
       invalid: "Email-i ose fjalëkalimi nuk është i saktë.",
+      unconfirmed: "Email-i juaj nuk është konfirmuar ende. Hapni lidhjen që ju dërguam (kontrolloni edhe dosjen Spam).",
+      resend: "Dërgo përsëri email-in e konfirmimit",
+      resent: "Email-i i konfirmimit u dërgua përsëri.",
+      linkInvalid: "Lidhja nuk është më e vlefshme: është përdorur tashmë ose ka skaduar. Kërkoni një të re.",
     },
     register: {
       title: "Krijo llogari",
@@ -515,6 +519,9 @@ export const sq = {
       toLogin: "Hyr",
       // TODO(client): link these to the final legal pages once the texts are ready.
       terms: "Pranoj kushtet e përdorimit dhe politikën e privatësisë",
+      checkEmailTitle: "Kontrolloni email-in",
+      checkEmail: (email: string) =>
+        `Ju dërguam një lidhje konfirmimi te ${email}. Hapni atë për të aktivizuar llogarinë, pastaj hyni.`,
     },
     forgot: {
       title: "Harrova fjalëkalimin",
@@ -529,6 +536,10 @@ export const sq = {
       submit: "Ruaj fjalëkalimin",
       done: "Fjalëkalimi u ndryshua. Tani mund të hyni me fjalëkalimin e ri.",
       toLogin: "Hyr në llogari",
+      expired: "Lidhja e rivendosjes nuk është më e vlefshme. Kërkoni një lidhje të re.",
+      newLink: "Kërko një lidhje të re",
+      weak: "Ky fjalëkalim është shumë i thjeshtë ose është gjetur në të dhëna të rrjedhura. Zgjidhni një tjetër.",
+      same: "Fjalëkalimi i ri duhet të jetë i ndryshëm nga i vjetri.",
     },
     fields: {
       firstName: "Emri",
@@ -546,7 +557,8 @@ export const sq = {
     googleRedirecting: "Duke ju dërguar te Google…",
     googleError: "Hyrja me Google nuk u krye. Provoni përsëri ose hyni me email.",
     or: "ose",
-    demoNote: "Demo: çdo email dhe fjalëkalim i vlefshëm funksionon.",
+    genericError: "Diçka nuk shkoi. Provoni përsëri pas pak.",
+    captchaRequired: "Konfirmoni që nuk jeni robot.",
   },
 
   validation: {
@@ -588,6 +600,12 @@ export const sq = {
       deleteConfirmTitle: "Ta fshijmë llogarinë?",
       deleteConfirmBody: "Ky veprim nuk kthehet mbrapsht. Do të dilni nga llogaria dhe të dhënat tuaja do të fshihen.",
       deleteConfirm: "Po, fshije llogarinë",
+      /** Typed by the user before the account can be deleted (checked on the server too). */
+      deleteWord: "FSHI",
+      deleteWordLabel: (word: string) => `Për të konfirmuar, shkruani ${word}`,
+      deleteFailed: "Llogaria nuk u fshi. Provoni përsëri pas pak.",
+      emailChangeSent: (email: string) =>
+        `Ju dërguam një lidhje konfirmimi në adresën e vjetër dhe te ${email}. Email-i ndryshon pasi të hapni lidhjet në të dyja.`,
     },
     orders: {
       title: "Porositë e mia",
@@ -687,6 +705,10 @@ export const sq = {
     emptyBody: "Prekni zemrën te çdo produkt për ta ruajtur këtu.",
     count: (n: number) => (n === 1 ? "1 artikull i ruajtur" : `${n} artikuj të ruajtur`),
     clear: "Pastro listën",
+    remove: (name: string) => `Hiqe ${name} nga lista`,
+    guestNote: "Lista ruhet vetëm në këtë shfletues. Hyni për ta ruajtur në llogarinë tuaj.",
+    login: "Hyr",
+    viewAll: "Shiko listën",
   },
 
   ageGroups: {
@@ -1048,6 +1070,22 @@ export const sq = {
       title: "Qasje vetëm për administratorët",
       body: "Hyni me llogarinë e administratorit për të menaxhuar dyqanin.",
       login: "Hyr",
+    },
+    mfa: {
+      metaTitle: "Verifikimi me dy hapa",
+      enrollTitle: "Aktivizoni verifikimin me dy hapa",
+      enrollIntro:
+        "Për siguri, paneli kërkon një kod nga telefoni. Skanoni kodin QR me një aplikacion autentifikimi (Google Authenticator, Microsoft Authenticator, 1Password…), pastaj shkruani kodin me 6 shifra.",
+      qrAlt: "Kodi QR për aplikacionin e autentifikimit",
+      secretLabel: "Nuk mund ta skanoni? Shkruani këtë çelës në aplikacion:",
+      verifyTitle: "Verifikimi me dy hapa",
+      verifyIntro: "Shkruani kodin me 6 shifra nga aplikacioni juaj i autentifikimit.",
+      codeLabel: "Kodi me 6 shifra",
+      submit: "Verifiko",
+      invalid: "Kodi nuk është i saktë ose ka skaduar. Provoni përsëri.",
+      loadError: "Verifikimi nuk u ngarkua. Rifreskoni faqen dhe provoni përsëri.",
+      loading: "Duke u ngarkuar…",
+      signOut: "Dil",
     },
     demoBanner: "Demo (Milestone 1): ndryshimet ruhen vetëm në këtë shfletues. Në Milestone 2 lidhen me Supabase.",
     resetDemo: "Rikthe të dhënat demo",

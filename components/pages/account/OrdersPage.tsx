@@ -5,7 +5,6 @@ import { PiArrowRightLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatDate, formatPrice } from "@/lib/format";
-import { useAuth } from "@/hooks/useAuth";
 import type { Order } from "@/types/shop";
 import { AccountSection } from "@/components/account/AccountShell";
 import { PaymentStatusBadge, StatusBadge } from "@/components/account/OrderStatus";
@@ -13,10 +12,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 
 const t = sq.account.orders;
 
-/** Order history. `orders` come from lib/data; only the signed-in user's are shown. */
-export function OrdersPage({ orders }: { orders: Order[] }) {
-  const { user } = useAuth();
-  const mine = orders.filter((o) => o.userId === user?.id);
+/** Order history. `orders` are the signed-in user's own, read on the server (lib/account/orders.ts). */
+export function OrdersPage({ orders: mine }: { orders: Order[] }) {
 
   return (
     <AccountSection title={t.title}>

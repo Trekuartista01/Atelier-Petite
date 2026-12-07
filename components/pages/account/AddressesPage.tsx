@@ -9,6 +9,7 @@ import { AccountSection } from "@/components/account/AccountShell";
 import { AddressForm, toAddressInput } from "@/components/account/AddressForm";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Drawer } from "@/components/ui/Drawer";
+import { FormNotice } from "@/components/ui/form";
 
 const t = sq.account.addresses;
 
@@ -22,6 +23,7 @@ export function AddressesPage() {
   const setDefault = useAuthStore((s) => s.setDefaultAddress);
   const [editing, setEditing] = useState<Editing>(null);
   const [toDelete, setToDelete] = useState<Address | null>(null);
+  const [failed, setFailed] = useState(false);
 
   // Default first.
   const sorted = [...addresses].sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
@@ -41,6 +43,11 @@ export function AddressesPage() {
         </button>
       }
     >
+      {failed && (
+        <div className="mb-6">
+          <FormNotice tone="error">{sq.auth.genericError}</FormNotice>
+        </div>
+      )}
       {sorted.length === 0 ? (
         <p className="py-6 text-[0.9375rem] text-brand-mauve">{t.empty}</p>
       ) : (
@@ -65,7 +72,7 @@ export function AddressesPage() {
                   {sq.common.edit}
                 </button>
                 {!a.isDefault && (
-                  <button type="button" onClick={() => setDefault(a.id)} className="label link-underline text-[0.6875rem]">
+                  <button type="button" onClick={() => void setDefault(a.id).catch(() => setFailed(true))} className="label link-underline text-[0.6875rem]">
                     {t.setDefault}
                   </button>
                 )}
@@ -89,10 +96,9 @@ export function AddressesPage() {
             }
             hideDefault={addresses.length === 0 || (editing.mode === "edit" && editing.address.isDefault)}
             onCancel={() => setEditing(null)}
-            onSubmit={(data) => {
-              const clean = { ...data, postalCode: data.postalCode || undefined, notes: data.notes || undefined };
-              if (editing.mode === "edit") updateAddress(editing.address.id, clean);
-              else addAddress(clean);
+            onSubmit={async (data) => {
+              if (editing.mode === "edit") await updateAddress(editing.address.id, data);
+              else await addAddress(data);
               setEditing(null);
             }}
           />
@@ -106,7 +112,7 @@ export function AddressesPage() {
         confirmLabel={t.deleteConfirm}
         onCancel={() => setToDelete(null)}
         onConfirm={() => {
-          if (toDelete) removeAddress(toDelete.id);
+          if (toDelete) void removeAddress(toDelete.id).catch(() => setFailed(true));
           setToDelete(null);
         }}
       />

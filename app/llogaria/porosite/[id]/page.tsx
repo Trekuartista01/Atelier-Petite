@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { sq } from "@/content/sq";
-import { getDemoAccount, getOrderById, getOrders } from "@/lib/data";
+import { getMyOrder } from "@/lib/account/orders";
 import { OrderDetailPage } from "@/components/pages/account/OrderDetailPage";
 
 export const metadata: Metadata = {
@@ -10,16 +10,10 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export async function generateStaticParams() {
-  const { user } = await getDemoAccount();
-  const orders = await getOrders(user.id);
-  return orders.map((o) => ({ id: o.id }));
-}
-
 export default async function Page({ params }: PageProps<"/llogaria/porosite/[id]">) {
   const { id } = await params;
-  const { user } = await getDemoAccount();
-  const order = await getOrderById(user.id, id);
+  // getMyOrder() runs requireUser() itself. Someone else's order id gives the same 404 as an unknown one.
+  const order = await getMyOrder(id);
   if (!order) notFound();
   return <OrderDetailPage order={order} />;
 }

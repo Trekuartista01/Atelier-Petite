@@ -1,0 +1,68 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { routes } from "@/lib/routes";
+import { safeReturnPath } from "@/lib/auth-redirect";
+import { PATHNAME_HEADER } from "@/lib/auth/constants";
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/config";
+
+type CookieToSet = { name: string; value: string; options: Parameters<NextResponse["cookies"]["set"]>[2] };
+
+/**
+ * Runs before every page request (see matcher):
+ *  1. Refreshes the Supabase session (getUser) and writes the refreshed cookies to both the
+ *     request (so Server Components see them) and the response (so the browser stores them).
+ *  2. Passes the current path to server code (PATHNAME_HEADER) for "come back after login" links.
+ *  3. Convenience only: a logged-out visitor on /llogaria gets a real 307 to /hyr.
+ *
+ * This is NOT the security check. The account and admin layouts verify the user again on the
+ * server (lib/auth/server.ts); everything must stay safe even if this proxy is bypassed.
+ */
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const currentPath = pathname + search;
+
+  let cookiesToSet: CookieToSet[] = [];
+  let cacheHeaders: Record<string, string> = {};
+  let hasUser = false;
+
+  if (isSupabaseConfigured) {
+    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (toSet, headers) => {
+          toSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          cookiesToSet = toSet;
+          cacheHeaders = headers;
+        },
+      },
+    });
+    // Nothing may run between createServerClient and getUser (Supabase SSR guidance).
+    const { data } = await supabase.auth.getUser();
+    hasUser = Boolean(data.user);
+  }
+
+  const isAccount = pathname === routes.account || pathname.startsWith(`${routes.account}/`);
+
+  let response: NextResponse;
+  if (isAccount && !hasUser) {
+    const back = safeReturnPath(currentPath, routes.account);
+    response = NextResponse.redirect(new URL(`${routes.login}?kthehu=${encodeURIComponent(back)}`, request.url));
+  } else {
+    // Built after getUser so the forwarded headers carry any refreshed auth cookies.
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set(PATHNAME_HEADER, currentPath);
+    response = NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
+  cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+  // No-cache headers from @supabase/ssr: a response that sets auth cookies must never be cached.
+  Object.entries(cacheHeaders).forEach(([key, value]) => response.headers.set(key, value));
+  return response;
+}
+
+export const config = {
+  matcher: [
+    // Everything except build assets, image optimisation, the favicon/icon and static image/font files.
+    "/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|ttf|otf)$).*)",
+  ],
+};

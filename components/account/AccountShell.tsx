@@ -6,8 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { PiSignOutLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { useAuth } from "@/hooks/useAuth";
-import { useCartStore } from "@/store/cart";
+import { useAuth, useSignOut } from "@/hooks/useAuth";
 
 const nav = [
   { href: routes.account, label: sq.account.nav.profile, exact: true },
@@ -22,15 +21,10 @@ const nav = [
  */
 let leaving = false;
 
-/** Sign out (or delete) and go home without triggering the login redirect. */
-export function leaveAccount(router: ReturnType<typeof useRouter>, action: () => void, to: string = routes.home) {
+/** Marks a deliberate exit (sign out / delete), so the guard below doesn't redirect to /hyr meanwhile. */
+export function markLeavingAccount() {
   leaving = true;
-  router.push(to);
-  action();
 }
-
-/** The wishlist works without an account; every other account page needs one. */
-const isPublic = (pathname: string | null) => pathname === routes.wishlist;
 
 function AccountNav({ pathname }: { pathname: string | null }) {
   return (
@@ -60,9 +54,8 @@ function AccountNav({ pathname }: { pathname: string | null }) {
 function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, status, signOut } = useAuth();
-  const closeCart = useCartStore((s) => s.closeCart);
-  const publicPage = isPublic(pathname);
+  const { user, status } = useAuth();
+  const signOut = useSignOut();
 
   // Once the account area is hidden/unmounted (navigation away finished), re-arm the guard.
   useEffect(
@@ -75,31 +68,21 @@ function Shell({ children }: { children: React.ReactNode }) {
   // Guard: send logged-out visitors to /hyr and bring them back afterwards.
   useEffect(() => {
     if (status === "authenticated") leaving = false;
-    if (status === "unauthenticated" && !publicPage && !leaving) {
+    if (status === "unauthenticated" && !leaving) {
       router.replace(`${routes.login}?kthehu=${encodeURIComponent(pathname ?? routes.account)}`);
     }
-  }, [status, publicPage, pathname, router]);
+  }, [status, pathname, router]);
 
-  const logout = () =>
-    leaveAccount(router, () => {
-      signOut();
-      closeCart();
-    });
+  const logout = () => {
+    markLeavingAccount();
+    void signOut(routes.home);
+  };
 
-  if (status === "loading" || (status === "unauthenticated" && !publicPage)) {
+  // Guests never get here (the server redirects them); guests' wishlist is the drawer (WishlistDrawer).
+  if (status === "loading" || !user) {
     return (
       <div className="container-site py-24 text-center" aria-busy="true">
         <p className="text-sm text-brand-mauve">{sq.account.loading}</p>
-      </div>
-    );
-  }
-
-  // Logged-out wishlist: plain page, no account chrome.
-  if (!user) {
-    return (
-      <div className="container-site pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <h1 className="mb-10 text-center text-[2.25rem] leading-[1.1] lg:text-[3.25rem]">{sq.wishlist.title}</h1>
-        {children}
       </div>
     );
   }
@@ -131,7 +114,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Account area wrapper: mock-auth guard + side nav. */
+/** Account area wrapper: client guard (UX only; the server already checked, app/llogaria/layout.tsx) + side nav. */
 export function AccountShell({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="container-site py-24" aria-busy="true" />}>

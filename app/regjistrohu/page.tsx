@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { sq } from "@/content/sq";
-import { getDemoAccount } from "@/lib/data";
 import { RegisterPage } from "@/components/pages/AuthPages";
 
 export const metadata: Metadata = {
@@ -9,6 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default async function Page() {
-  return <RegisterPage demo={await getDemoAccount()} />;
+export default function Page() {
+  return <RegisterPage />;
 }

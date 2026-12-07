@@ -20,13 +20,12 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { showDevTools } from "@/lib/dev";
 import { isAdminUser } from "@/lib/admin/access";
-import { useAuth } from "@/hooks/useAuth";
 import { unreadCount, useAdminStore } from "@/store/admin";
 import { LogoHorizontal } from "@/components/brand/Logo";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Drawer } from "@/components/ui/Drawer";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { NotificationList } from "./NotificationList";
+import type { UserRole } from "@/types/shop";
 
 const t = sq.admin;
 const a = routes.admin;
@@ -74,11 +73,14 @@ function NavLinks({ pathname, onNavigate }: { pathname: string | null; onNavigat
   );
 }
 
-/** Admin CMS frame: access guard, sidebar (drawer on mobile), notification bell, cross-tab live updates. */
-export function AdminShell({ children }: { children: React.ReactNode }) {
+/**
+ * Admin CMS frame: sidebar (drawer on mobile), notification bell, cross-tab live updates.
+ * Access is checked on the server before this renders ((panel)/layout.tsx → requireAdmin());
+ * `email` and `role` come from there, never from localStorage.
+ */
+export function AdminShell({ children, email, role }: { children: React.ReactNode; email: string; role: UserRole }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, status } = useAuth();
   const unread = useAdminStore(unreadCount);
   const resetDemo = useAdminStore((s) => s.resetDemo);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,26 +111,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return () => observer.disconnect();
   }, [unread]);
 
-  if (status === "loading") {
-    return (
-      <p className="p-10 text-center text-sm text-brand-mauve" aria-busy="true">
-        {t.access.checking}
-      </p>
-    );
-  }
-
-  if (!isAdminUser(user)) {
-    return (
-      <div className="mx-auto max-w-md px-5 py-24 text-center">
-        <LogoHorizontal className="mx-auto h-10 w-auto" />
-        <h1 className="mt-10 text-[1.75rem]">{t.access.title}</h1>
-        <p className="mt-3 text-[0.9375rem] text-brand-mauve">{t.access.body}</p>
-        <ButtonLink href={`${routes.login}?kthehu=${encodeURIComponent(pathname ?? a.dashboard)}`} className="mt-8">
-          {t.access.login}
-        </ButtonLink>
-      </div>
-    );
-  }
+  // UI only (the server has already checked): render nothing if the server-provided role isn't admin.
+  if (!isAdminUser(role)) return null;
 
   const sidebar = (onNavigate?: () => void) => (
     <nav aria-label={t.nav.label} className="flex h-full flex-col">
@@ -169,7 +153,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button type="button" onClick={() => setMenuOpen(true)} className="inline-flex h-10 w-10 items-center justify-center lg:hidden" aria-label={t.nav.openMenu}>
             <PiListLight className="h-6 w-6" aria-hidden />
           </button>
-          <p className="text-[0.8125rem] text-brand-mauve max-lg:hidden">{user?.email}</p>
+          <p className="text-[0.8125rem] text-brand-mauve max-lg:hidden">{email}</p>
           <button
             type="button"
             onClick={() => setBellOpen(true)}

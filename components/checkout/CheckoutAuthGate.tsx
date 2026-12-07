@@ -2,7 +2,6 @@
 
 import { useId, useRef, useState } from "react";
 import { sq } from "@/content/sq";
-import type { DemoAccount } from "@/store/auth";
 import { Bow } from "@/components/brand/Logo";
 import { GoogleButton, LoginForm, OrDivider, RegisterForm, googleSignInAvailable } from "@/components/auth/AuthForms";
 
@@ -13,8 +12,11 @@ const tabs = [
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 
+/** Back to this checkout after Google or an email confirmation link (keeps e.g. ?menyra=para-ne-dore). */
+const backHere = () => window.location.pathname + window.location.search;
+
 /** Logged-out step of /pagesa: login / register tabs + Google. Signing in reveals the checkout steps in place. */
-export function CheckoutAuthGate({ demo, onSuccess }: { demo: DemoAccount; onSuccess: () => void }) {
+export function CheckoutAuthGate({ onSuccess }: { onSuccess: () => void }) {
   const [tab, setTab] = useState<Tab>("login");
   const baseId = useId();
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ login: null, register: null });
@@ -38,8 +40,7 @@ export function CheckoutAuthGate({ demo, onSuccess }: { demo: DemoAccount; onSuc
       {googleSignInAvailable ? (
         <>
           <div className="mt-8">
-            {/* After Google, come back to this checkout (keeps e.g. ?menyra=para-ne-dore). */}
-            <GoogleButton demo={demo} onSuccess={onSuccess} returnTo={() => window.location.pathname + window.location.search} />
+            <GoogleButton returnTo={backHere} />
           </div>
           <div className="my-7">
             <OrDivider />
@@ -84,7 +85,7 @@ export function CheckoutAuthGate({ demo, onSuccess }: { demo: DemoAccount; onSuc
           hidden={tab !== item.id}
           className="pt-8"
         >
-          {tab === item.id && (item.id === "login" ? <LoginForm demo={demo} onSuccess={onSuccess} /> : <RegisterForm onSuccess={onSuccess} />)}
+          {tab === item.id && (item.id === "login" ? <LoginForm onSuccess={onSuccess} returnTo={backHere} /> : <RegisterForm onSuccess={onSuccess} returnTo={backHere} />)}
         </div>
       ))}
     </section>

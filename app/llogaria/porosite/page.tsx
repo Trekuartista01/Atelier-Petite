@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { sq } from "@/content/sq";
-import { getDemoAccount, getOrders } from "@/lib/data";
+import { getMyOrders } from "@/lib/account/orders";
 import { OrdersPage } from "@/components/pages/account/OrdersPage";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  // Milestone 1: the demo user's orders; Milestone 2 reads the session user on the server.
-  const { user } = await getDemoAccount();
-  return <OrdersPage orders={await getOrders(user.id)} />;
+  // getMyOrders() runs requireUser() itself: the layout guard alone does not keep a page's
+  // server data out of the response (Next renders pages separately from layouts).
+  return <OrdersPage orders={await getMyOrders()} />;
 }

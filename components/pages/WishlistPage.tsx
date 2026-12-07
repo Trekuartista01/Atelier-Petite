@@ -11,20 +11,19 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 
 /**
  * Wishlist content (works from the zustand store).
- * `catalog` comes from lib/data on the server; Milestone 2 fetches only the user's saved products.
+ * `catalog` comes from lib/data on the server.
  */
 export function WishlistPage({ catalog }: { catalog: Product[] }) {
   const hydrated = useHydrated();
   const ids = useWishlistStore((s) => s.productIds);
   const clear = useWishlistStore((s) => s.clear);
-  const remove = useWishlistStore((s) => s.remove);
+  const pruneLocal = useWishlistStore((s) => s.pruneLocal);
 
   // Drop saved ids whose product no longer exists (unpublished/deleted), so the header count stays honest.
+  // Local only: account rows are removed by the database when a product is deleted (on delete cascade).
   useEffect(() => {
-    if (!hydrated) return;
-    const known = new Set(catalog.map((p) => p.id));
-    ids.filter((id) => !known.has(id)).forEach(remove);
-  }, [hydrated, ids, catalog, remove]);
+    if (hydrated) pruneLocal(new Set(catalog.map((p) => p.id)));
+  }, [hydrated, ids, catalog, pruneLocal]);
 
   if (!hydrated) {
     return <div aria-hidden className="h-64 animate-pulse bg-brand-blush/40" />;

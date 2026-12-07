@@ -7,36 +7,70 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { showDevTools } from "@/lib/dev";
 import { safeReturnPath } from "@/lib/auth-redirect";
+import { emailLinkCallbackUrl } from "@/lib/auth/email-links";
 import { AUTH_CALLBACK_PATH, isSupabaseConfigured } from "@/lib/supabase/config";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { loginSchema, registerSchema, type LoginInput, type RegisterInput } from "@/lib/validation/auth";
-import { useAuthStore, type DemoAccount } from "@/store/auth";
-import { CheckboxField, FormNotice, PasswordField, SubmitButton, TextField, fakeLatency } from "@/components/ui/form";
+import { CheckboxField, FormNotice, PasswordField, SubmitButton, TextField } from "@/components/ui/form";
+import { useCaptcha } from "./Turnstile";
 
 const t = sq.auth;
 
+/** Where to return after signing in: ?kthehu= on the auth pages (validated), else the account. */
+const defaultReturnTo = () => safeReturnPath(new URLSearchParams(window.location.search).get("kthehu"));
+
 interface AuthFormProps {
-  /** Mock login data (Milestone 1). */
-  demo: DemoAccount;
-  /** Called after a successful sign-in/registration (navigate, advance checkout…). */
+  /** Called after a successful sign-in (navigate, advance checkout…). */
   onSuccess: () => void;
+  /** Where email links (confirmation) should bring the shopper back to. */
+  returnTo?: () => string;
 }
 
-export function LoginForm({ demo, onSuccess }: AuthFormProps) {
-  const signIn = useAuthStore((s) => s.signIn);
+type LoginError = "invalid" | "unconfirmed" | "captcha" | "generic";
+
+export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormProps) {
+  const captcha = useCaptcha();
+  const [error, setError] = useState<LoginError | null>(null);
+  const [resend, setResend] = useState<"idle" | "sending" | "sent">("idle");
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" } });
 
-  const onSubmit = async ({ email }: LoginInput) => {
-    await fakeLatency();
-    // Milestone 2: supabase.auth.signInWithPassword(); show t.login.invalid on failure.
-    signIn({ user: { ...demo.user, email }, addresses: demo.addresses });
-    onSuccess();
+  const onSubmit = async ({ email, password }: LoginInput) => {
+    setError(null);
+    setResend("idle");
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return setError("generic");
+    if (!captcha.ready) return setError("captcha");
+
+    const { error } = await supabase.auth.signInWithPassword({ email, password, options: captcha.options });
+    captcha.reset();
+    if (!error) return onSuccess();
+
+    // One generic message for a wrong email OR password: never reveal whether an account exists.
+    // "Not confirmed" is only returned after the password matched, so it reveals nothing to a stranger.
+    if (error.code === "invalid_credentials") setError("invalid");
+    else if (error.code === "email_not_confirmed") setError("unconfirmed");
+    else if (error.code === "captcha_failed") setError("captcha");
+    else setError("generic");
+  };
+
+  const resendConfirmation = async () => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+    if (!captcha.ready) return setError("captcha");
+    setResend("sending");
+    await supabase.auth.resend({
+      type: "signup",
+      email: getValues("email").trim(),
+      options: { emailRedirectTo: emailLinkCallbackUrl(returnTo()), ...captcha.options },
+    });
+    captcha.reset();
+    setResend("sent");
   };
 
   return (
@@ -48,19 +82,40 @@ export function LoginForm({ demo, onSuccess }: AuthFormProps) {
           {t.login.forgot}
         </Link>
       </div>
+      {captcha.widget}
+      {error && (
+        <FormNotice tone="error">
+          {error === "invalid" ? t.login.invalid : error === "unconfirmed" ? t.login.unconfirmed : error === "captcha" ? t.captchaRequired : t.genericError}
+        </FormNotice>
+      )}
+      {error === "unconfirmed" &&
+        (resend === "sent" ? (
+          <FormNotice>{t.login.resent}</FormNotice>
+        ) : (
+          <button
+            type="button"
+            onClick={resendConfirmation}
+            disabled={resend === "sending"}
+            className="text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy disabled:opacity-60"
+          >
+            {t.login.resend}
+          </button>
+        ))}
       <SubmitButton pending={isSubmitting} className="w-full">
         {t.login.submit}
       </SubmitButton>
-      <p className="text-center text-[0.75rem] text-brand-mauve">{t.demoNote}</p>
     </form>
   );
 }
 
-export function RegisterForm({ onSuccess }: Pick<AuthFormProps, "onSuccess">) {
-  const signUp = useAuthStore((s) => s.signUp);
+export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormProps) {
+  const captcha = useCaptcha();
+  const [error, setError] = useState<"captcha" | "generic" | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
+    setError: setFieldError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
@@ -68,11 +123,43 @@ export function RegisterForm({ onSuccess }: Pick<AuthFormProps, "onSuccess">) {
   });
 
   const onSubmit = async (data: RegisterInput) => {
-    await fakeLatency();
-    // Milestone 2: supabase.auth.signUp() + profile row.
-    signUp({ email: data.email, firstName: data.firstName, lastName: data.lastName, phone: data.phone || undefined });
-    onSuccess();
+    setError(null);
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return setError("generic");
+    if (!captcha.ready) return setError("captcha");
+
+    const { data: result, error } = await supabase.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        // Read by the handle_new_user trigger. Never put role (or anything used for permissions) here:
+        // user_metadata is editable by the user.
+        data: { first_name: data.firstName, last_name: data.lastName, phone: data.phone || null },
+        emailRedirectTo: emailLinkCallbackUrl(returnTo()),
+        ...captcha.options,
+      },
+    });
+    captcha.reset();
+
+    if (error) {
+      if (error.code === "captcha_failed") return setError("captcha");
+      if (error.code === "weak_password") return setFieldError("password", { message: t.reset.weak });
+      // An existing email gets the same "check your email" answer as a new one.
+      if (error.code !== "user_already_exists" && error.code !== "email_exists") return setError("generic");
+    }
+    // Email confirmation switched off in Supabase: signed in straight away.
+    if (result?.session) return onSuccess();
+    setSentTo(data.email);
   };
+
+  if (sentTo) {
+    return (
+      <div className="space-y-3 text-center" role="status">
+        <h2 className="text-[1.375rem]">{t.register.checkEmailTitle}</h2>
+        <p className="text-[0.9375rem] leading-relaxed text-brand-mauve">{t.register.checkEmail(sentTo)}</p>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -98,6 +185,8 @@ export function RegisterForm({ onSuccess }: Pick<AuthFormProps, "onSuccess">) {
       <div className="space-y-3 pt-1">
         <CheckboxField label={t.register.terms} error={errors.acceptTerms?.message} {...register("acceptTerms")} />
       </div>
+      {captcha.widget}
+      {error && <FormNotice tone="error">{error === "captcha" ? t.captchaRequired : t.genericError}</FormNotice>}
       <SubmitButton pending={isSubmitting} className="w-full">
         {t.register.submit}
       </SubmitButton>
@@ -105,11 +194,8 @@ export function RegisterForm({ onSuccess }: Pick<AuthFormProps, "onSuccess">) {
   );
 }
 
-/** Google sign-in is offered when Supabase is configured, or (demo fallback) when dev tools are on. */
-export const googleSignInAvailable = isSupabaseConfigured || showDevTools;
-
-/** Where to return after Google: ?kthehu= on the auth pages (validated), else the account. */
-const defaultReturnTo = () => safeReturnPath(new URLSearchParams(window.location.search).get("kthehu"));
+/** Google sign-in is offered only when Supabase is configured. */
+export const googleSignInAvailable = isSupabaseConfigured;
 
 /** Google's multicolour "G" (brand guidelines require the official mark on sign-in buttons). */
 function GoogleMark() {
@@ -123,16 +209,8 @@ function GoogleMark() {
   );
 }
 
-/**
- * "Vazhdo me Google". With Supabase configured: real Google OAuth (redirects to Google, then back
- * through /auth/callback to `returnTo`). Without it, and only with dev tools on: signs in the demo account.
- */
-export function GoogleButton({
-  demo,
-  onSuccess,
-  returnTo = defaultReturnTo,
-}: Partial<AuthFormProps> & { returnTo?: () => string }) {
-  const signIn = useAuthStore((s) => s.signIn);
+/** "Vazhdo me Google": real Google OAuth, back through /auth/callback to `returnTo`. */
+export function GoogleButton({ returnTo = defaultReturnTo }: { returnTo?: () => string }) {
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -141,12 +219,7 @@ export function GoogleButton({
   const start = async () => {
     setFailed(false);
     const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      // Demo fallback (no Supabase keys yet).
-      if (demo) signIn(demo);
-      onSuccess?.();
-      return;
-    }
+    if (!supabase) return setFailed(true);
     setPending(true);
     const callback = new URL(AUTH_CALLBACK_PATH, window.location.origin);
     callback.searchParams.set("kthehu", returnTo());
@@ -182,20 +255,21 @@ export function GoogleButton({
   );
 }
 
-/** Shows the callback's ?gabim=google failure on the login page. */
-function GoogleCallbackErrorInner() {
-  const failed = useSearchParams().get("gabim") === "google";
-  return failed ? (
+/** Shows the callback's failures on the login page: ?gabim=google (OAuth) or ?gabim=lidhja (email link). */
+function AuthCallbackErrorInner() {
+  const code = useSearchParams().get("gabim");
+  if (code !== "google" && code !== "lidhja") return null;
+  return (
     <div className="mb-6">
-      <FormNotice tone="error">{t.googleError}</FormNotice>
+      <FormNotice tone="error">{code === "google" ? t.googleError : t.login.linkInvalid}</FormNotice>
     </div>
-  ) : null;
+  );
 }
 
-export function GoogleCallbackError() {
+export function AuthCallbackError() {
   return (
     <Suspense fallback={null}>
-      <GoogleCallbackErrorInner />
+      <AuthCallbackErrorInner />
     </Suspense>
   );
 }

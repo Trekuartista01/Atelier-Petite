@@ -2,7 +2,8 @@ import { z } from "zod";
 import { sq } from "@/content/sq";
 
 /*
- * Auth & profile schemas. Shared with the server (Supabase) in Milestone 2.
+ * Auth & profile schemas. Used by the forms and again on the server (app/llogaria/actions.ts,
+ * app/rivendos-fjalekalimin/actions.ts).
  * Messages are Albanian, from content/sq.ts.
  */
 

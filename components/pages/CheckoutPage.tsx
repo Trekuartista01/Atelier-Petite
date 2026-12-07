@@ -17,7 +17,7 @@ import { pixelPayload, trackPixel, type PixelItem } from "@/lib/analytics/meta-p
 import { checkoutContactSchema, type CheckoutContactInput } from "@/lib/validation/checkout";
 import { useAuth } from "@/hooks/useAuth";
 import { useHydrated } from "@/hooks/useHydrated";
-import { useAuthStore, type DemoAccount } from "@/store/auth";
+import { useAuthStore } from "@/store/auth";
 import { selectCartSubtotal, useCartStore } from "@/store/cart";
 import { useCheckoutStore } from "@/store/checkout";
 import { useAdminStore } from "@/store/admin";
@@ -220,8 +220,8 @@ function AddressStep({
           hideDefault={addresses.length === 0}
           submitLabel={t.address.saveAndUse}
           onCancel={addresses.length > 0 ? () => setAdding(false) : undefined}
-          onSubmit={(data) => {
-            const saved = addAddress({ ...data, postalCode: data.postalCode || undefined, notes: data.notes || undefined });
+          onSubmit={async (data) => {
+            const saved = await addAddress(data);
             onSelect(saved.id);
             setAdding(false);
             onDone();
@@ -638,7 +638,7 @@ function CheckoutLayout({ items, subtotal, fee, children }: { items: CartItem[];
   );
 }
 
-export function CheckoutPage({ demo }: { demo: DemoAccount }) {
+export function CheckoutPage() {
   const hydrated = useHydrated();
   const { user, status } = useAuth();
   const items = useCartStore((s) => s.items);
@@ -667,7 +667,7 @@ export function CheckoutPage({ demo }: { demo: DemoAccount }) {
   } else if (!user) {
     body = (
       <CheckoutLayout items={items} subtotal={subtotal} fee={shippingFee(subtotal)}>
-        <CheckoutAuthGate demo={demo} onSuccess={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+        <CheckoutAuthGate onSuccess={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
       </CheckoutLayout>
     );
   } else {

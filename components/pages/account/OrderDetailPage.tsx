@@ -5,7 +5,6 @@ import { PiArrowLeftLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatDate, formatPrice } from "@/lib/format";
-import { useAuth } from "@/hooks/useAuth";
 import type { Order } from "@/types/shop";
 import { PaymentInfo, PaymentStatusBadge, StatusBadge, StatusTimeline } from "@/components/account/OrderStatus";
 import { ProductImage } from "@/components/product/ProductImage";
@@ -21,21 +20,8 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+/** One order of the signed-in user (ownership checked on the server: lib/account/orders.ts). */
 export function OrderDetailPage({ order }: { order: Order }) {
-  const { user } = useAuth();
-
-  // Mock data is per demo user; a different signed-in user must not see it.
-  if (order.userId !== user?.id) {
-    return (
-      <div className="py-10">
-        <p className="text-brand-mauve">{t.empty}</p>
-        <Link href={routes.orders} className="label link-underline mt-6 inline-block text-[0.6875rem]">
-          {t.back}
-        </Link>
-      </div>
-    );
-  }
-
   const a = order.shippingAddress;
 
   return (
