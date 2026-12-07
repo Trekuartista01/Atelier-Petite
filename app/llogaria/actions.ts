@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { rateLimit } from "@/lib/server/rate-limit";
 import { ADDRESS_COLUMNS, PROFILE_COLUMNS, toAddress, toProfile, type AddressRow, type ProfileRow } from "@/lib/account/mappers";
 import { nameField, optionalPhoneField } from "@/lib/validation/auth";
 import { addressSchema, type AddressInput } from "@/lib/validation/address";
@@ -23,6 +24,7 @@ async function session() {
   const user = await requireUser();
   const supabase = await createSupabaseServerClient();
   if (!supabase) throw new Error("supabase_not_configured");
+  if (!(await rateLimit("accountWrite", user.id))) throw new Error("rate_limited");
   return { user, supabase };
 }
 

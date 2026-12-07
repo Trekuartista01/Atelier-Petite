@@ -1,28 +1,29 @@
-import { cacheLife } from "next/cache";
-import { mockCollections } from "@/lib/mock/collections";
-import { mockCategories } from "@/lib/mock/categories";
+import { cacheLife, cacheTag } from "next/cache";
+import { CATALOGUE_TAG, fetchCategories, fetchCollections } from "./source";
 import type { Category, Collection } from "@/types/shop";
 
-export async function getCollections(): Promise<Collection[]> {
+async function allCollections(): Promise<Collection[]> {
   "use cache";
+  cacheTag(CATALOGUE_TAG);
   cacheLife("hours");
-  return [...mockCollections].sort((a, b) => a.sortOrder - b.sortOrder);
+  return fetchCollections();
+}
+
+export async function getCollections(): Promise<Collection[]> {
+  return [...(await allCollections())].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function getCollectionBySlug(slug: string): Promise<Collection | null> {
-  "use cache";
-  cacheLife("hours");
-  return mockCollections.find((c) => c.slug === slug) ?? null;
+  return (await allCollections()).find((c) => c.slug === slug) ?? null;
 }
 
 export async function getFeaturedCollection(): Promise<Collection | null> {
-  "use cache";
-  cacheLife("hours");
-  return mockCollections.find((c) => c.isFeatured) ?? null;
+  return (await allCollections()).find((c) => c.isFeatured) ?? null;
 }
 
 export async function getCategories(): Promise<Category[]> {
   "use cache";
+  cacheTag(CATALOGUE_TAG);
   cacheLife("hours");
-  return [...mockCategories].sort((a, b) => a.sortOrder - b.sortOrder);
+  return [...(await fetchCategories())].sort((a, b) => a.sortOrder - b.sortOrder);
 }

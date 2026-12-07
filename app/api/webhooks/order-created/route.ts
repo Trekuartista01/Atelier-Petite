@@ -1,6 +1,6 @@
-import { timingSafeEqual } from "node:crypto";
 import { adminNewOrderEmail, customerConfirmationEmail, type EmailOrder } from "@/lib/email/order-emails";
 import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
+import { secretMatches } from "@/lib/server/secret";
 
 /*
  * New-order emails (Milestone 2).
@@ -30,13 +30,6 @@ interface OrderRow {
   shipping_postal_code: string | null;
   shipping_notes: string | null;
   contact_email: string;
-}
-
-function secretMatches(given: string | null, expected: string) {
-  if (!given) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 async function sendEmail(to: string, email: { subject: string; html: string }) {

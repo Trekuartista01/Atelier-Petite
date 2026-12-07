@@ -456,7 +456,6 @@ export const sq = {
       cardRedirect: "Pas klikimit do të ridrejtoheni te faqja e sigurt e bankës për të paguar me kartelë.",
       applePayRedirect: "Pas klikimit do të konfirmoni pagesën me Apple Pay.",
       codNote: "Shumën do ta paguani korrierit gjatë pranimit të porosisë.",
-      devFail: "Simulo pagesë të dështuar",
     },
     edit: "Ndrysho",
     continue: "Vazhdo",
@@ -464,6 +463,15 @@ export const sq = {
     placeOrder: "Përfundo porosinë",
     processing: "Duke procesuar pagesën…",
     placing: "Duke dërguar porosinë…",
+    orderErrors: {
+      out_of_stock: "Një nga madhësitë në shportë sapo mbaroi. Kontrolloni shportën dhe provoni përsëri.",
+      unavailable: "Një artikull në shportë nuk është më në shitje. Kontrolloni shportën dhe provoni përsëri.",
+      invalid: "Shporta ka artikuj që nuk mund të porositen më. Kontrolloni shportën dhe provoni përsëri.",
+      address: "Adresa e zgjedhur nuk u gjet. Zgjidhni ose shtoni një adresë tjetër.",
+      too_many: "Shumë përpjekje radhazi. Prisni disa minuta dhe provoni përsëri.",
+      generic: "Porosia nuk u dërgua. Provoni përsëri pas pak.",
+      backToCart: "Shko te shporta",
+    },
     summary: "Përmbledhja e porosisë",
     showSummary: "Shfaq përmbledhjen",
     hideSummary: "Fshih përmbledhjen",
@@ -559,6 +567,7 @@ export const sq = {
     or: "ose",
     genericError: "Diçka nuk shkoi. Provoni përsëri pas pak.",
     captchaRequired: "Konfirmoni që nuk jeni robot.",
+    tooManyAttempts: "Shumë përpjekje radhazi. Prisni disa minuta dhe provoni përsëri.",
   },
 
   validation: {

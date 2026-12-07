@@ -17,7 +17,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const t = sq.checkout;
 
-/** /pagesa/sukses: thank-you + the order just placed (mock: from sessionStorage). */
+/** /pagesa/sukses: thank-you + the order just placed (kept in sessionStorage by the checkout). */
 export function CheckoutSuccessPage() {
   const hydrated = useHydrated();
   const order = useCheckoutStore((s) => s.lastOrder);

@@ -6,7 +6,8 @@ import { SinglePageOfProduct } from "@/components/pages/SinglePageOfProduct";
 
 export async function generateStaticParams() {
   const slugs = await getProductSlugs();
-  return slugs.map((slug) => ({ slug }));
+  // Cache Components needs at least one param at build time; an empty catalogue builds a 404 placeholder.
+  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: "pa-produkte" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/produkt/[slug]">): Promise<Metadata> {

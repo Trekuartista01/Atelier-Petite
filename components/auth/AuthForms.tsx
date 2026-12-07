@@ -27,7 +27,10 @@ interface AuthFormProps {
   returnTo?: () => string;
 }
 
-type LoginError = "invalid" | "unconfirmed" | "captcha" | "generic";
+type LoginError = "invalid" | "unconfirmed" | "captcha" | "tooMany" | "generic";
+
+/** Supabase Auth rate limits (Auth → Rate Limits): over_request_rate_limit, over_email_send_rate_limit, … */
+const isRateLimited = (code?: string) => Boolean(code?.startsWith("over_"));
 
 export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormProps) {
   const captcha = useCaptcha();
@@ -56,6 +59,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
     if (error.code === "invalid_credentials") setError("invalid");
     else if (error.code === "email_not_confirmed") setError("unconfirmed");
     else if (error.code === "captcha_failed") setError("captcha");
+    else if (isRateLimited(error.code)) setError("tooMany");
     else setError("generic");
   };
 
@@ -85,7 +89,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
       {captcha.widget}
       {error && (
         <FormNotice tone="error">
-          {error === "invalid" ? t.login.invalid : error === "unconfirmed" ? t.login.unconfirmed : error === "captcha" ? t.captchaRequired : t.genericError}
+          {error === "invalid" ? t.login.invalid : error === "unconfirmed" ? t.login.unconfirmed : error === "captcha" ? t.captchaRequired : error === "tooMany" ? t.tooManyAttempts : t.genericError}
         </FormNotice>
       )}
       {error === "unconfirmed" &&
@@ -110,7 +114,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
 
 export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormProps) {
   const captcha = useCaptcha();
-  const [error, setError] = useState<"captcha" | "generic" | null>(null);
+  const [error, setError] = useState<"captcha" | "tooMany" | "generic" | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const {
     register,
@@ -143,6 +147,7 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
 
     if (error) {
       if (error.code === "captcha_failed") return setError("captcha");
+      if (isRateLimited(error.code)) return setError("tooMany");
       if (error.code === "weak_password") return setFieldError("password", { message: t.reset.weak });
       // An existing email gets the same "check your email" answer as a new one.
       if (error.code !== "user_already_exists" && error.code !== "email_exists") return setError("generic");
@@ -186,7 +191,7 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
         <CheckboxField label={t.register.terms} error={errors.acceptTerms?.message} {...register("acceptTerms")} />
       </div>
       {captcha.widget}
-      {error && <FormNotice tone="error">{error === "captcha" ? t.captchaRequired : t.genericError}</FormNotice>}
+      {error && <FormNotice tone="error">{error === "captcha" ? t.captchaRequired : error === "tooMany" ? t.tooManyAttempts : t.genericError}</FormNotice>}
       <SubmitButton pending={isSubmitting} className="w-full">
         {t.register.submit}
       </SubmitButton>

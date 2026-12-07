@@ -5,7 +5,8 @@ import { routes } from "@/lib/routes";
 
 export async function generateStaticParams() {
   const collections = await getCollections();
-  return collections.map((c) => ({ slug: c.slug }));
+  // Cache Components needs at least one param at build time; no collections builds a 404 placeholder.
+  return collections.length ? collections.map((c) => ({ slug: c.slug })) : [{ slug: "pa-koleksione" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/koleksionet/[slug]">): Promise<Metadata> {

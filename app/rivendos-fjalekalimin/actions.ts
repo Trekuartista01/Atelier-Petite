@@ -6,9 +6,10 @@ import { routes } from "@/lib/routes";
 import { RECOVERY_COOKIE } from "@/lib/auth/constants";
 import { getCurrentUser } from "@/lib/auth/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { rateLimit } from "@/lib/server/rate-limit";
 import { resetPasswordSchema, type ResetPasswordInput } from "@/lib/validation/auth";
 
-export type ResetPasswordError = "invalid" | "expired" | "weak" | "same" | "generic";
+export type ResetPasswordError = "invalid" | "expired" | "weak" | "same" | "tooMany" | "generic";
 
 /**
  * Sets a new password, only inside a recovery session: the user arrived through a valid recovery
@@ -22,6 +23,7 @@ export async function resetPasswordAction(input: ResetPasswordInput): Promise<{ 
   const cookieStore = await cookies();
   const user = await getCurrentUser();
   if (!user || cookieStore.get(RECOVERY_COOKIE)?.value !== user.id) return { error: "expired" };
+  if (!(await rateLimit("resetPassword", user.id))) return { error: "tooMany" };
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "generic" };

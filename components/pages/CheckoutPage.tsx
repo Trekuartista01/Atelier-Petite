@@ -10,7 +10,6 @@ import { SiApplepay } from "react-icons/si";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { shopSettings } from "@/lib/data/settings";
-import { showDevTools } from "@/lib/dev";
 import { formatPrice } from "@/lib/format";
 import { shippingFee } from "@/lib/cart";
 import { pixelPayload, trackPixel, type PixelItem } from "@/lib/analytics/meta-pixel";
@@ -20,14 +19,14 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { useAuthStore } from "@/store/auth";
 import { selectCartSubtotal, useCartStore } from "@/store/cart";
 import { useCheckoutStore } from "@/store/checkout";
-import { useAdminStore } from "@/store/admin";
-import type { Address, CartItem, Order, PaymentMethod, UserProfile } from "@/types/shop";
+import { placeOrderAction, type PlaceOrderError } from "@/app/pagesa/actions";
+import type { Address, CartItem, PaymentMethod, UserProfile } from "@/types/shop";
 import { AddressForm } from "@/components/account/AddressForm";
 import { CheckoutAuthGate } from "@/components/checkout/CheckoutAuthGate";
 import { CardMarks } from "@/components/checkout/PaymentMarks";
 import { OrderSummary, type SummaryLine } from "@/components/checkout/OrderSummary";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { CheckboxField, SubmitButton, TextField, fakeLatency } from "@/components/ui/form";
+import { CheckboxField, SubmitButton, TextField } from "@/components/ui/form";
 
 const t = sq.checkout;
 
@@ -321,61 +320,6 @@ function PaymentStep({ method, onChange, onDone }: { method: PaymentMethod; onCh
 /* Flow                                                                       */
 /* -------------------------------------------------------------------------- */
 
-const newOrderNumber = () => `AP-${Math.floor(10000 + Math.random() * 90000)}`;
-const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}`);
-
-function buildOrder(
-  user: UserProfile,
-  items: CartItem[],
-  contact: CheckoutContactInput,
-  address: Address,
-  paymentMethod: PaymentMethod,
-  subtotal: number,
-  fee: number,
-): Order {
-  const id = `ord-${newId()}`;
-  const now = new Date().toISOString();
-  return {
-    id,
-    orderNumber: newOrderNumber(),
-    userId: user.id,
-    // Fulfilment starts at "e_re" for every order; payment is tracked on its own.
-    status: "e_re",
-    statusHistory: [{ status: "e_re", at: now }],
-    paymentMethod,
-    // Mock: online payments succeed here (failures go to /pagesa/deshtoi). Cash is collected on delivery.
-    paymentStatus: paysOnline(paymentMethod) ? "e_paguar" : "ne_pritje",
-    paidAt: paysOnline(paymentMethod) ? now : undefined,
-    items: items.map((i) => ({
-      id: `${id}-${i.variantId}`,
-      orderId: id,
-      productId: i.productId,
-      variantId: i.variantId,
-      productName: i.name,
-      productSlug: i.slug,
-      sizeLabel: i.sizeLabel,
-      image: i.image,
-      unitPrice: i.unitPrice,
-      quantity: i.quantity,
-    })),
-    subtotal,
-    shippingFee: fee,
-    total: subtotal + fee,
-    country: "XK",
-    shippingAddress: {
-      fullName: address.fullName,
-      phone: address.phone,
-      city: address.city,
-      street: address.street,
-      postalCode: address.postalCode,
-      notes: address.notes,
-    },
-    contactEmail: contact.email,
-    contactPhone: contact.phone,
-    createdAt: now,
-  };
-}
-
 function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: CartItem[]; subtotal: number }) {
   const router = useRouter();
   const addresses = useAuthStore((s) => s.addresses);
@@ -388,8 +332,10 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(initialPaymentMethod);
   const [terms, setTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
-  const [simulateFail, setSimulateFail] = useState(false);
   const [paying, setPaying] = useState(false);
+  const [orderError, setOrderError] = useState<PlaceOrderError | null>(null);
+  const clearCart = useCartStore((s) => s.clear);
+  const finalizeCheckout = useCheckoutStore((s) => s.finalize);
 
   // A removed address can't stay selected.
   const address = addresses.find((a) => a.id === addressId) ?? null;
@@ -422,18 +368,27 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
     }
     if (!address) return;
     setPaying(true);
-    // Milestone 2: create the order server-side; for card / Apple Pay, then redirect to the bank's payment page.
-    await fakeLatency(1200);
-    if (online && simulateFail) {
-      router.push(routes.checkoutFailed);
+    setOrderError(null);
+    // The server re-reads prices, shipping and stock (place_order), creates the order in the shared
+    // orders table and returns where to send the customer next (Zana's shop, see app/pagesa/actions.ts).
+    const result = await placeOrderAction({
+      items: items.map((i) => ({ variantId: i.variantId, quantity: i.quantity })),
+      addressId: address.id,
+      paymentMethod,
+      contact,
+    }).catch(() => null);
+    if (!result?.ok) {
+      setOrderError(result?.error ?? "generic");
       setPaying(false);
       return;
     }
-    const order = buildOrder(user, items, contact, address, paymentMethod, subtotal, fee);
-    placeOrder(order);
-    // Milestone 1: hand the order to the admin's stand-in backend (dashboard notification + stock).
-    // Milestone 2: the server creates the order; a DB trigger notifies the admin and the webhook emails them.
-    useAdminStore.getState().addOrder(order);
+    placeOrder(result.order);
+    if (result.redirectUrl) {
+      // Leaving the site: empty the cart now (the success page won't run), then go to her shop.
+      if (finalizeCheckout()) clearCart();
+      window.location.assign(result.redirectUrl);
+      return;
+    }
     // `paying` stays on: the success page empties the cart and resets this flow.
     router.push(routes.checkoutSuccess);
   };
@@ -550,11 +505,18 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
             }}
             error={termsError ? sq.validation.terms : undefined}
           />
-          {showDevTools && online && (
-            <label className="flex items-center gap-3 border border-dashed border-brand-burgundy/40 px-3 py-2 text-[0.75rem]">
-              <input type="checkbox" checked={simulateFail} onChange={(e) => setSimulateFail(e.target.checked)} className="accent-brand-burgundy" />
-              {t.review.devFail}
-            </label>
+          {orderError && (
+            <p role="alert" className="border border-brand-burgundy/30 bg-brand-blush/40 px-4 py-3 text-[0.875rem] text-brand-burgundy">
+              {t.orderErrors[orderError]}
+              {(orderError === "out_of_stock" || orderError === "unavailable" || orderError === "invalid") && (
+                <>
+                  {" "}
+                  <Link href={routes.cart} className="link-underline">
+                    {t.orderErrors.backToCart}
+                  </Link>
+                </>
+              )}
+            </p>
           )}
         </div>
 

@@ -153,6 +153,7 @@ export function ForgotPasswordPage() {
 const resetErrors: Record<Exclude<ResetPasswordError, "weak" | "same">, string> = {
   invalid: t.genericError,
   expired: t.reset.expired,
+  tooMany: t.tooManyAttempts,
   generic: t.genericError,
 };
 

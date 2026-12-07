@@ -1,14 +1,24 @@
-import { cacheLife } from "next/cache";
-import { mockProducts } from "@/lib/mock/products";
+import { cacheLife, cacheTag } from "next/cache";
+import { CATALOGUE_TAG, fetchProducts } from "./source";
 import { effectivePrice } from "@/lib/format";
 import { normalizeSearch } from "@/lib/search";
 import type { Product, ProductFilters, SizeLabel } from "@/types/shop";
 import { SIZE_LABELS } from "@/types/shop";
 
 /*
- * Catalogue reads. Milestone 2: replace the bodies with Supabase queries;
- * signatures and return types stay the same.
+ * Catalogue reads from the shared Supabase project (tables: see ./source.ts).
+ * Cached for minutes, so stock and prices edited in Zana's admin show up quickly;
+ * POST /api/revalidate clears the cache at once. place_order() re-checks stock and prices anyway.
  */
+
+/** Every published product, cached once and shared by all the reads below. */
+async function catalogue(): Promise<Product[]> {
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  cacheLife("minutes");
+  return fetchProducts();
+}
+
 
 function applyFilters(products: Product[], f: ProductFilters): Product[] {
   let list = products.filter((p) => p.isPublished);
@@ -45,31 +55,24 @@ function applyFilters(products: Product[], f: ProductFilters): Product[] {
 }
 
 export async function getProducts(filters: ProductFilters = {}): Promise<Product[]> {
-  "use cache";
-  cacheLife("hours");
-  return applyFilters(mockProducts, filters);
+  return applyFilters(await catalogue(), filters);
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  "use cache";
-  cacheLife("hours");
-  return mockProducts.find((p) => p.slug === slug && p.isPublished) ?? null;
+  return (await catalogue()).find((p) => p.slug === slug && p.isPublished) ?? null;
 }
 
 /** All published slugs, e.g. for generateStaticParams. */
 export async function getProductSlugs(): Promise<string[]> {
-  "use cache";
-  cacheLife("hours");
-  return mockProducts.filter((p) => p.isPublished).map((p) => p.slug);
+  return (await catalogue()).filter((p) => p.isPublished).map((p) => p.slug);
 }
 
 /** Same category or collection first, then newest; never the product itself. */
 export async function getRelatedProducts(productId: string, limit = 4): Promise<Product[]> {
-  "use cache";
-  cacheLife("hours");
-  const product = mockProducts.find((p) => p.id === productId);
+  const products = await catalogue();
+  const product = products.find((p) => p.id === productId);
   if (!product) return [];
-  const others = mockProducts.filter((p) => p.isPublished && p.id !== productId);
+  const others = products.filter((p) => p.isPublished && p.id !== productId);
   const score = (p: Product) =>
     (p.category === product.category ? 2 : 0) +
     (p.collections.some((c) => product.collections.includes(c)) ? 1 : 0);
@@ -84,14 +87,12 @@ export async function getProductFilterOptions(): Promise<{
   minPrice: number;
   maxPrice: number;
 }> {
-  "use cache";
-  cacheLife("hours");
-  const published = mockProducts.filter((p) => p.isPublished);
+  const published = (await catalogue()).filter((p) => p.isPublished);
   const present = new Set(published.flatMap((p) => p.variants.map((v) => v.sizeLabel)));
   const prices = published.map(effectivePrice);
   return {
     sizes: SIZE_LABELS.filter((s) => present.has(s)),
-    minPrice: Math.min(...prices),
-    maxPrice: Math.max(...prices),
+    minPrice: prices.length ? Math.min(...prices) : 0,
+    maxPrice: prices.length ? Math.max(...prices) : 0,
   };
 }

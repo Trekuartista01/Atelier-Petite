@@ -5,9 +5,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { Order } from "@/types/shop";
 
 /*
- * MOCK ORDER PLACEMENT for Milestone 1: keeps the order just "paid" so /pagesa/sukses can show it
- * (sessionStorage: survives a refresh, not a new tab).
- * Milestone 2: the order is created server-side and the success page reads it by id.
+ * The order just created by placeOrderAction (app/pagesa/actions.ts), kept so /pagesa/sukses can show it
+ * (sessionStorage: survives a refresh, not a new tab). The order itself lives in the orders table.
  */
 interface CheckoutState {
   lastOrder: Order | null;

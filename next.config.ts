@@ -64,8 +64,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Product photos are served from /public for now; Supabase Storage gets added in Milestone 2.
     qualities: [75, 85],
+    // Product, collection and banner photos uploaded in the admin (Supabase Storage, public bucket).
+    remotePatterns: supabaseUrl ? [new URL(`${supabaseUrl}/storage/v1/object/public/**`)] : [],
   },
   async headers() {
     return [

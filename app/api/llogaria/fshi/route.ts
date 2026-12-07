@@ -3,6 +3,7 @@ import { sq } from "@/content/sq";
 import { getCurrentUser } from "@/lib/auth/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
+import { rateLimit } from "@/lib/server/rate-limit";
 
 const bodySchema = z.object({ confirm: z.string() });
 
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "unauthorized" }, { status: 401 });
+  if (!(await rateLimit("deleteAccount", user.id))) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   const body = bodySchema.safeParse(await request.json().catch(() => null));
   if (!body.success || body.data.confirm.trim().toUpperCase() !== sq.account.profile.deleteWord) {
