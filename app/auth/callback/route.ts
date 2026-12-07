@@ -6,6 +6,7 @@ import { safeReturnPath } from "@/lib/auth-redirect";
 import { RECOVERY_COOKIE, RECOVERY_MAX_AGE } from "@/lib/auth/constants";
 import { EMAIL_LINK_PARAM, EMAIL_LINK_VALUE } from "@/lib/auth/email-links";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/config";
+import { rateLimit } from "@/lib/server/rate-limit";
 
 const EMAIL_OTP_TYPES: EmailOtpType[] = ["signup", "email", "recovery", "email_change", "invite", "magiclink"];
 
@@ -33,6 +34,7 @@ export async function GET(request: NextRequest) {
 
   const failed = () => NextResponse.redirect(new URL(`${routes.login}?gabim=${isEmailLink ? "lidhja" : "google"}`, origin));
   if (!isSupabaseConfigured || params.has("error") || !(code || (tokenHash && type))) return failed();
+  if (!(await rateLimit("authCallback"))) return failed();
 
   const response = NextResponse.redirect(new URL(isRecovery ? routes.resetPassword : back, origin));
 

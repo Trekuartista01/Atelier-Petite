@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { CATALOGUE_TAG } from "@/lib/data/source";
 import { secretMatches } from "@/lib/server/secret";
+import { rateLimit } from "@/lib/server/rate-limit";
 
 /*
  * Clears the cached catalogue (products, stock, collections, categories, banners, reviews) right
@@ -15,6 +16,8 @@ export async function POST(request: Request) {
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) return Response.json({ error: "not_configured" }, { status: 503 });
   if (!secretMatches(request.headers.get("x-webhook-secret"), secret)) {
+    // Only wrong guesses are counted, so the real webhook is never slowed down.
+    if (!(await rateLimit("badSecret"))) return Response.json({ error: "rate_limited" }, { status: 429 });
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   revalidateTag(CATALOGUE_TAG, "max");

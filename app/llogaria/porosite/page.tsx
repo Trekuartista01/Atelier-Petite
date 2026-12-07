@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** Behind the account session check (see app/llogaria/layout.tsx): exempt from instant-navigation validation. */
+export const instant = false;
+
 export default async function Page() {
   // getMyOrders() runs requireUser() itself: the layout guard alone does not keep a page's
   // server data out of the response (Next renders pages separately from layouts).

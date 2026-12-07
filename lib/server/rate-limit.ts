@@ -4,7 +4,8 @@ import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
 
 /*
  * Rate limiting for this app's own endpoints. Sign-in, sign-up and reset e-mails are limited by
- * Supabase Auth itself (Auth → Rate Limits + Turnstile), because the browser calls Auth directly.
+ * Supabase Auth itself (Auth → Rate Limits + Turnstile, see SUPABASE_SETUP.md), because the browser
+ * calls Auth directly with the public key: a limit here could simply be skipped.
  *
  * Two counters, never none:
  *  1. Postgres (public.rate_limit_hit): one shared count across every serverless instance. Primary.
@@ -18,6 +19,12 @@ export const LIMITS = {
   resetPassword: { limit: 5, windowSeconds: 15 * 60 },
   deleteAccount: { limit: 3, windowSeconds: 60 * 60 },
   accountWrite: { limit: 30, windowSeconds: 60 },
+  /** Google / email-link returns (/auth/callback), per IP. */
+  authCallback: { limit: 20, windowSeconds: 10 * 60 },
+  /** Wishlist drawer product lookups, per IP. */
+  wishlistLookup: { limit: 60, windowSeconds: 60 },
+  /** Wrong secret on /api/revalidate or the order webhook, per IP (correct calls are never counted). */
+  badSecret: { limit: 10, windowSeconds: 15 * 60 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;

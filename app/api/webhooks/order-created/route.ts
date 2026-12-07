@@ -1,6 +1,7 @@
 import { adminNewOrderEmail, customerConfirmationEmail, type EmailOrder } from "@/lib/email/order-emails";
 import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
 import { secretMatches } from "@/lib/server/secret";
+import { rateLimit } from "@/lib/server/rate-limit";
 
 /*
  * New-order emails (Milestone 2).
@@ -49,6 +50,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
   if (!secretMatches(request.headers.get("x-webhook-secret"), secret)) {
+    // Only wrong guesses are counted, so the real webhook is never slowed down.
+    if (!(await rateLimit("badSecret"))) return Response.json({ error: "rate_limited" }, { status: 429 });
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
 

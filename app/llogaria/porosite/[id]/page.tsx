@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** Behind the account session check (see app/llogaria/layout.tsx): exempt from instant-navigation validation. */
+export const instant = false;
+
 export default async function Page({ params }: PageProps<"/llogaria/porosite/[id]">) {
   const { id } = await params;
   // getMyOrder() runs requireUser() itself. Someone else's order id gives the same 404 as an unknown one.

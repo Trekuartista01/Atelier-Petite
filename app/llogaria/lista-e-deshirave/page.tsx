@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** Behind the account session check (see app/llogaria/layout.tsx): exempt from instant-navigation validation. */
+export const instant = false;
+
 export default async function Page() {
   const catalog = await getProducts();
   return (

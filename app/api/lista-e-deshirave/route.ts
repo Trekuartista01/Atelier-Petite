@@ -1,4 +1,5 @@
 import { getProducts } from "@/lib/data";
+import { rateLimit } from "@/lib/server/rate-limit";
 
 export interface WishlistCard {
   id: string;
@@ -16,6 +17,7 @@ export interface WishlistCard {
 export async function GET(request: Request) {
   const ids = (new URL(request.url).searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 100);
   if (ids.length === 0) return Response.json([]);
+  if (!(await rateLimit("wishlistLookup"))) return Response.json({ error: "rate_limited" }, { status: 429 });
   const wanted = new Set(ids);
   const products = (await getProducts()).filter((p) => wanted.has(p.id));
   const cards: WishlistCard[] = products.map((p) => ({
