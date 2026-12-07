@@ -35,7 +35,7 @@ npx supabase db push                             # runs every file in supabase/m
 
 SQL Editor → paste all of `supabase/seed.sql` → Run. It creates:
 
-- the **settings row**: shipping fee 300 (= 3,00 €, *confirm with the client*), Kosovo, cash on delivery;
+- the **settings row**: shipping fee 300 (= 3,00 €, confirmed), Kosovo, cash on delivery;
 - the categories **Fustane, Funde, Bluza, Komplete**;
 - the `product-images` bucket (if it isn't there yet).
 

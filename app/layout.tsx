@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { CartSync } from "@/components/cart/CartSync";
 import { WishlistDrawer } from "@/components/wishlist/WishlistDrawer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SupabaseAuthSync } from "@/components/auth/SupabaseAuthSync";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <ShopChrome>
                 <Footer />
                 <CartDrawer />
+                <CartSync />
                 <WishlistDrawer />
                 <ScrollToTop />
                 <CookieBanner />

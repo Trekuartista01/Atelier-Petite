@@ -17,6 +17,7 @@ project) share **one Supabase project**. Decisions are as of Dec 7, 2026.
 | Order placement on the storefront | `app/pagesa/actions.ts` |
 | Order emails (customer + "Porosi e re") | `app/api/webhooks/order-created/route.ts`, `lib/email/` |
 | Cache refresh endpoint | `app/api/revalidate/route.ts` |
+| Cart price/stock refresh (reads the catalogue) | `app/api/shporta/route.ts` |
 | Environment variables | `.env.example` |
 
 The storefront's own `app/admin` and `components/admin` folders are an old prototype, switched off in

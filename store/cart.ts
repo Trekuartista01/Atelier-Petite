@@ -19,6 +19,8 @@ interface CartState {
   removeItem: (variantId: string) => void;
   setQuantity: (variantId: string, quantity: number) => void;
   clear: () => void;
+  /** Applies the catalogue's current price and stock (CartSync). Missing or sold-out lines are removed. */
+  reconcile: (lines: { variantId: string; unitPrice: number; stock: number; name: string; slug: string; image: string }[]) => void;
   openCart: () => void;
   closeCart: () => void;
 }
@@ -56,6 +58,17 @@ export const useCartStore = create<CartState>()(
           items: state.items.map((i) => (i.variantId === variantId ? { ...i, quantity: clamp(quantity, i.maxQuantity) } : i)),
         })),
       clear: () => set({ items: [] }),
+      reconcile: (lines) => {
+        const byId = new Map(lines.map((l) => [l.variantId, l]));
+        set((state) => ({
+          items: state.items.flatMap((i) => {
+            const line = byId.get(i.variantId);
+            const max = line ? lineMax(line.stock) : 0;
+            if (!line || max === 0) return [];
+            return [{ ...i, unitPrice: line.unitPrice, name: line.name, slug: line.slug, image: line.image || i.image, maxQuantity: max, quantity: Math.min(i.quantity, max) }];
+          }),
+        }));
+      },
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
     }),

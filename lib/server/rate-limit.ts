@@ -23,6 +23,8 @@ export const LIMITS = {
   authCallback: { limit: 20, windowSeconds: 10 * 60 },
   /** Wishlist drawer product lookups, per IP. */
   wishlistLookup: { limit: 60, windowSeconds: 60 },
+  /** Cart price/stock refresh (/api/shporta), per IP. */
+  cartLookup: { limit: 60, windowSeconds: 60 },
   /** Wrong secret on /api/revalidate or the order webhook, per IP (correct calls are never counted). */
   badSecret: { limit: 10, windowSeconds: 15 * 60 },
 } as const;
