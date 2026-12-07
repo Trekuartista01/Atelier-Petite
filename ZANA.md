@@ -2,7 +2,7 @@
 
 Everything you need to build the admin for Atelier Petite. Read this file first; it links to the rest.
 
-The storefront (`atelierpetit.shop`) and your admin (e.g. `admin.atelierpetit.shop`, its own Vercel
+The storefront (`atelierpetite.shop`) and your admin (e.g. `admin.atelierpetite.shop`, its own Vercel
 project) share **one Supabase project**. Decisions are as of Dec 7, 2026.
 
 ## 0. Where things are in this repo
@@ -95,7 +95,7 @@ The storefront caches the catalogue for a few minutes (collections and banners u
 instant update, after each save call:
 
 ```
-POST https://atelierpetit.shop/api/revalidate
+POST https://atelierpetite.shop/api/revalidate
 x-webhook-secret: <REVALIDATE_SECRET>
 ```
 
@@ -109,7 +109,7 @@ the customer's confirmation and the "Porosi e re" notice. Don't send your own, o
 The code is already in the storefront and switched off. To switch it on:
 
 1. Set `ZANA_SHOP_ORDER_URL` in the storefront's Vercel project, e.g.
-   `https://admin.atelierpetit.shop/pagesa/{order_id}` (or a URL without placeholders: then
+   `https://admin.atelierpetite.shop/pagesa/{order_id}` (or a URL without placeholders: then
    `?order_id=<uuid>&order_number=AP-10301` is appended).
 2. `update public.settings set card_payments_enabled = true;` (plus `apple_pay_enabled` if wanted).
 
@@ -121,7 +121,7 @@ Your checkout must:
 - **never trust the URL** for amounts, items or status: charge `orders.total`;
 - after the bank confirms, set `payment_status = 'e_paguar'` and `payment_reference` (bank transaction
   id) **on your server**; on failure set `payment_status = 'deshtoi'` and send the customer to
-  `https://atelierpetit.shop/pagesa/deshtoi`, on success to `https://atelierpetit.shop/pagesa/sukses`
+  `https://atelierpetite.shop/pagesa/deshtoi`, on success to `https://atelierpetite.shop/pagesa/sukses`
   (no parameters needed: the storefront remembers the order in that browser tab).
 
 ## 7. Before launch, check in your admin (signed in as the client, with MFA)

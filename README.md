@@ -1,6 +1,6 @@
 # Atelier Petite: storefront
 
-Online shop for Atelier Petite (girls' clothing, 2–10 years), at `atelierpetit.shop`.
+Online shop for Atelier Petite (girls' clothing, 2–10 years), at `atelierpetite.shop`.
 Next.js 16 (App Router) + Supabase, hosted on Vercel.
 
 **Zana (admin): start with [`ZANA.md`](ZANA.md).**

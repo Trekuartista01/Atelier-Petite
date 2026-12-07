@@ -139,7 +139,7 @@ image uploads still work.
   `http://localhost:3000/auth/callback`, Vercel preview pattern only if needed.
 - Authentication → Attack Protection: CAPTCHA (Turnstile) ON with the secret key. Check the rate limits.
 - Authentication → Multi-Factor: TOTP enabled.
-- Authentication → Email: custom SMTP via Resend (so confirmation emails come from atelierpetit.shop and aren't
+- Authentication → Email: custom SMTP via Resend (so confirmation emails come from atelierpetite.shop and aren't
   rate-limited).
 - Make the owner admin: `update public.profiles set role = 'admin' where email = '<owner email>';`, then enroll MFA.
 - Advisors → Security Advisor: zero warnings.

@@ -1,5 +1,5 @@
 /*
- * This site's /admin is retired: Zana's admin (its own Vercel project, e.g. https://admin.atelierpetit.shop)
+ * This site's /admin is retired: Zana's admin (its own Vercel project, e.g. https://admin.atelierpetite.shop)
  * is the only admin. The code stays for now, but in production it can't be reached:
  *  - proxy.ts sends /admin and /admin/* to NEXT_PUBLIC_ADMIN_URL, or answers 404 when that is empty;
  *  - requireAdmin() (lib/auth/server.ts) answers 404 too, so the pages and their server actions stay off

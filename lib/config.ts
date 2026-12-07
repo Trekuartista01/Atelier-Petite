@@ -8,7 +8,7 @@ export const shopConfig = {
   lowStockThreshold: 3,
   // TODO(client): confirm business details.
   contact: {
-    email: "info@atelierpetit.shop",
+    email: "info@atelierpetite.shop",
     phone: "+383 44 000 000",
     address: "Prishtinë, Kosovë",
     facebook: "atelierpetite",

@@ -1030,7 +1030,7 @@ export const sq = {
       intro: "Duke përdorur këtë faqe dhe duke bërë një porosi, pranoni kushtet e mëposhtme.",
       updated: "2026-11-24",
       sections: [
-        { heading: "Të përgjithshme", body: ["Faqja atelierpetit.shop drejtohet nga Atelier Petite, Prishtinë, Kosovë. Blerjet në këtë faqe janë të disponueshme vetëm për dërgesë brenda Kosovës."] },
+        { heading: "Të përgjithshme", body: ["Faqja atelierpetite.shop drejtohet nga Atelier Petite, Prishtinë, Kosovë. Blerjet në këtë faqe janë të disponueshme vetëm për dërgesë brenda Kosovës."] },
         { heading: "Llogaria", body: ["Për të përfunduar një porosi ju duhet një llogari. Jeni përgjegjës për saktësinë e të dhënave dhe për ruajtjen e fjalëkalimit tuaj."] },
         { heading: "Produktet dhe çmimet", body: ["Përpiqemi që fotot dhe përshkrimet të jenë sa më të sakta. Ngjyrat mund të duken pak ndryshe në ekrane të ndryshme. Të gjitha çmimet janë në euro dhe përfshijnë TVSH-në."] },
         { heading: "Porosia dhe pagesa", body: ["Për momentin pagesa bëhet me para në dorë gjatë pranimit të porosisë. Porosia konsiderohet e pranuar pasi t’ju kemi dërguar email-in e konfirmimit. Nëse një artikull nuk është më në stok, ju njoftojmë para dërgesës."] },

@@ -56,8 +56,8 @@ without it.
 ## 5. Authentication settings
 
 **Authentication → URL Configuration**
-- Site URL: `https://atelierpetit.shop`
-- Redirect URLs: `https://atelierpetit.shop/**` and, for development, `http://localhost:3000/**`
+- Site URL: `https://atelierpetite.shop`
+- Redirect URLs: `https://atelierpetite.shop/**` and, for development, `http://localhost:3000/**`
 
 **Authentication → Sign In / Providers**
 - Email: on, with "Confirm email" on. "Secure email change" on.
@@ -83,8 +83,8 @@ the browser talks to Supabase directly)
 
 | Name | Table / events | URL | Header |
 |---|---|---|---|
-| order-created | `orders`, Insert | `https://atelierpetit.shop/api/webhooks/order-created` | `x-webhook-secret: <ORDER_WEBHOOK_SECRET>` |
-| catalogue-changed | `products`, `product_variants`, `product_collections`, `collections`, `categories`, `banners`, `settings`; Insert, Update, Delete | `https://atelierpetit.shop/api/revalidate` | `x-webhook-secret: <REVALIDATE_SECRET>` |
+| order-created | `orders`, Insert | `https://atelierpetite.shop/api/webhooks/order-created` | `x-webhook-secret: <ORDER_WEBHOOK_SECRET>` |
+| catalogue-changed | `products`, `product_variants`, `product_collections`, `collections`, `categories`, `banners`, `settings`; Insert, Update, Delete | `https://atelierpetite.shop/api/revalidate` | `x-webhook-secret: <REVALIDATE_SECRET>` |
 
 Both are POST. The first emails Zana about each new order. The second makes changes from her admin
 show on the site right away (otherwise within minutes).
@@ -102,21 +102,21 @@ The full list of variables is in `.env.example`.
 
 ## Emails
 
-The shop sends two kinds of email, both through **Resend** (resend.com) from `atelierpetit.shop`:
+The shop sends two kinds of email, both through **Resend** (resend.com) from `atelierpetite.shop`:
 
 | Email | Sent by | Needs |
 |---|---|---|
 | Sign-up confirmation, password reset, email change | Supabase Auth | SMTP settings + templates (step 3, 4) |
 | Order confirmation to the customer, "Porosi e re" to the shop | the storefront (`/api/webhooks/order-created`) | Vercel keys + webhook (step 5) |
 
-1. **Resend account** → Domains → Add `atelierpetit.shop`. Resend shows DNS records (SPF, DKIM, and
+1. **Resend account** → Domains → Add `atelierpetite.shop`. Resend shows DNS records (SPF, DKIM, and
    optionally DMARC). Add them where the domain's DNS is managed (the registrar, or Vercel → Domains if
    the domain uses Vercel's nameservers). Wait until Resend says **Verified**.
 2. **Resend → API Keys** → create a key with "Sending access". It is shown once: put it straight into
    step 3 and Vercel (step 5); don't paste it in chat or commit it.
 3. **Supabase → Authentication → Emails → SMTP Settings** → Enable custom SMTP:
    - Host `smtp.resend.com`, port `465`, username `resend`, password = the Resend API key
-   - Sender email `porosi@atelierpetit.shop`, sender name `Atelier Petite`
+   - Sender email `porosi@atelierpetite.shop`, sender name `Atelier Petite`
    - Then **Authentication → Rate Limits**: emails sent ≈ 30 per hour.
 4. **Supabase → Authentication → Emails → Templates**: for each one, set the subject and paste the
    whole file from `supabase/templates/` into the message body:
@@ -132,7 +132,7 @@ The shop sends two kinds of email, both through **Resend** (resend.com) from `at
 
 5. **Order emails**, in Vercel (server-only variables), then redeploy:
    - `RESEND_API_KEY` = the Resend key
-   - `EMAIL_FROM` = `Atelier Petite <porosi@atelierpetit.shop>`
+   - `EMAIL_FROM` = `Atelier Petite <porosi@atelierpetite.shop>`
    - `ADMIN_NOTIFY_EMAIL` = the inbox that gets "Porosi e re" (the shop owner)
    - `ORDER_WEBHOOK_SECRET` = a long random value (e.g. from a password generator)
    - `SUPABASE_SERVICE_ROLE_KEY` (already needed for other things)
