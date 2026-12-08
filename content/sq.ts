@@ -285,6 +285,11 @@ export const sq = {
       next: "Fotoja tjetër",
       showImage: (n: number) => `Shfaq foton ${n}`,
       imageAlt: (name: string, n: number, total: number) => (total > 1 ? `${name}, foto ${n} nga ${total}` : name),
+      openZoom: (n: number) => `Zmadho foton ${n}`,
+      zoomDialog: "Fotot e produktit",
+      zoomIn: "Kliko për ta zmadhuar",
+      zoomOut: "Kliko për ta zvogëluar",
+      close: "Mbyll",
     },
   },
 

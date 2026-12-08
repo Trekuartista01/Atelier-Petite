@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { PiCaretDownLight, PiCheckLight, PiLockSimpleLight, PiPlusLight, PiTruckLight } from "react-icons/pi";
 import { SiApplepay } from "react-icons/si";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { useShopSettings } from "@/components/providers/ShopSettings";
@@ -123,9 +124,9 @@ function ContinueButton({ disabled, onClick }: { disabled?: boolean; onClick: ()
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="press label mt-7 h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
+      className="press group label mt-7 h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
     >
-      {t.continue}
+      <RollText text={t.continue} />
     </button>
   );
 }
@@ -537,10 +538,10 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
           onClick={pay}
           disabled={paying}
           aria-busy={paying || undefined}
-          className="press label mt-7 flex h-14 w-full items-center justify-center gap-3 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-wait disabled:opacity-70"
+          className="press group label mt-7 flex h-14 w-full items-center justify-center gap-3 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-wait disabled:opacity-70"
         >
           {online && <PiLockSimpleLight className="h-4 w-4" aria-hidden />}
-          {paying ? (online ? t.processing : t.placing) : online ? t.pay : t.placeOrder}
+          <RollText text={paying ? (online ? t.processing : t.placing) : online ? t.pay : t.placeOrder} />
         </button>
         <p className="mt-3 text-center text-[1rem] text-brand-mauve">
           {paymentMethod === "kartele" ? t.review.cardRedirect : paymentMethod === "apple_pay" ? t.review.applePayRedirect : t.review.codNote}

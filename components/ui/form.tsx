@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { PiEyeLight, PiEyeSlashLight, PiCaretDownLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 
 /*
  * Form primitives: always a visible <label>, errors linked via aria-describedby,
@@ -205,10 +206,10 @@ export function SubmitButton({
       type="submit"
       disabled={pending || props.disabled}
       aria-busy={pending || undefined}
-      className={`label h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`group label h-12 bg-brand-burgundy px-8 font-semibold text-brand-cream transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
       {...props}
     >
-      {pending ? sq.common.loading : children}
+      {pending ? <RollText text={sq.common.loading} /> : typeof children === "string" ? <RollText text={children} /> : children}
     </button>
   );
 }

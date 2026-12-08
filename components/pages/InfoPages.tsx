@@ -147,7 +147,7 @@ export function CookiePolicyPage() {
           {s.manageTitle}
         </h2>
         <p className="mt-3 text-[1.25rem] text-brand-burgundy/85">{s.manageBody}</p>
-        <CookieSettingsButton className={buttonClasses("primary", "mt-6")} />
+        <CookieSettingsButton className={buttonClasses("primary", "mt-6")} roll />
       </section>
     </InfoPageLayout>
   );

@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { PiCaretLeftLight, PiCaretRightLight } from "react-icons/pi";
+import { PiCaretLeftLight, PiCaretRightLight, PiMagnifyingGlassPlusLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { isPlaceholderImage } from "@/lib/product";
 import { ProductImage } from "./ProductImage";
+import { ImageZoom } from "./ImageZoom";
 
 interface ProductGalleryProps {
   images: string[];
@@ -16,6 +18,13 @@ const MAIN_SIZES = "(min-width: 1024px) 50vw, 100vw";
 
 export function ProductGallery({ images, name }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
+  const [zoomIndex, setZoomIndex] = useState<number | null>(null);
+  // Placeholders ("photo coming soon") have nothing to zoom into.
+  const zoomable = images.filter((src) => !isPlaceholderImage(src));
+  const openZoom = (i: number) => {
+    const at = zoomable.indexOf(images[i]);
+    if (at >= 0) setZoomIndex(at);
+  };
   const trackRef = useRef<HTMLDivElement>(null);
   const altFor = (i: number) => sq.product.gallery.imageAlt(name, i + 1, images.length);
 
@@ -50,6 +59,9 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
               aria-label={`${i + 1} / ${images.length}`}
             >
               <ProductImage src={src} alt={altFor(i)} sizes={MAIN_SIZES} priority={i === 0} />
+              {!isPlaceholderImage(src) && (
+                <button type="button" onClick={() => openZoom(i)} aria-label={sq.product.gallery.openZoom(i + 1)} className="absolute inset-0 cursor-zoom-in" />
+              )}
             </div>
           ))}
         </div>
@@ -76,7 +88,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
       </div>
 
       {/* Desktop: thumbnails + main image */}
-      <div className="hidden gap-5 lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)] xl:grid-cols-[5.5rem_minmax(0,1fr)]">
+      <div className="hidden gap-5 lg:grid lg:grid-cols-[4.5rem_auto] xl:grid-cols-[5.5rem_auto]">
         <ul className="flex flex-col gap-3">
           {images.map((src, i) => (
             <li key={src}>
@@ -96,8 +108,9 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
         </ul>
 
         {/* As tall as the screen allows below the announcement bar, header and breadcrumb (width follows from 3:4), so the
-            whole photo is visible without scrolling. */}
-        <div className="group relative aspect-[3/4] w-full max-w-[calc((100svh-var(--header-h)-10rem)*0.75)] overflow-hidden bg-brand-blush/40">
+            whole photo is visible without scrolling; never wider than 38vw so the details column keeps its room. The page
+            column is sized to this photo, so no empty space opens between the photo and the details. */}
+        <div className="group relative aspect-[3/4] w-[min(calc((100svh-var(--header-h)-10rem)*0.75),38vw)] overflow-hidden bg-brand-blush/40">
           <AnimatePresence initial={false}>
             <motion.div
               key={images[active]}
@@ -110,6 +123,19 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
               <ProductImage src={images[active]} alt={altFor(active)} sizes={MAIN_SIZES} priority={active === 0} />
             </motion.div>
           </AnimatePresence>
+
+          {!isPlaceholderImage(images[active]) && (
+            <button
+              type="button"
+              onClick={() => openZoom(active)}
+              aria-label={sq.product.gallery.openZoom(active + 1)}
+              className="absolute inset-0 cursor-zoom-in"
+            >
+              <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center bg-brand-cream/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <PiMagnifyingGlassPlusLight className="h-5 w-5" aria-hidden />
+              </span>
+            </button>
+          )}
 
           {images.length > 1 && (
             <>
@@ -133,6 +159,8 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
           )}
         </div>
       </div>
+
+      <ImageZoom images={zoomable} name={name} index={zoomIndex} onIndexChange={setZoomIndex} onClose={() => setZoomIndex(null)} />
     </div>
   );
 }

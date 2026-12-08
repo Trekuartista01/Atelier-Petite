@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { PiRulerLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 import { RevealText } from "@/components/ui/RevealText";
 import { shopConfig } from "@/lib/config";
 import { useShopSettings } from "@/components/providers/ShopSettings";
@@ -160,9 +161,9 @@ export function ProductPurchase({ product }: { product: Product }) {
           type="button"
           onClick={addToCart}
           disabled={!variant || allInCart}
-          className="press label h-12 min-w-0 flex-1 bg-brand-burgundy px-4 leading-tight font-semibold text-brand-cream min-[360px]:whitespace-nowrap transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:bg-brand-burgundy/40 disabled:hover:bg-brand-burgundy/40"
+          className="press group label h-12 min-w-0 flex-1 bg-brand-burgundy px-4 leading-tight font-semibold text-brand-cream min-[360px]:whitespace-nowrap transition-colors duration-500 hover:bg-brand-mauve disabled:cursor-not-allowed disabled:bg-brand-burgundy/40 disabled:hover:bg-brand-burgundy/40"
         >
-          {variant ? sq.product.addToCart : sq.product.selectSize}
+          <RollText text={variant ? sq.product.addToCart : sq.product.selectSize} />
         </button>
       </div>
 

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { RollText } from "./RollText";
 
 type Variant = "primary" | "outline" | "outline-light";
 
 const base =
-  "press label inline-flex h-12 items-center justify-center px-8 font-semibold transition-colors duration-500 ease-[var(--ease-soft)]";
+  "press group label inline-flex h-12 items-center justify-center px-8 font-semibold transition-colors duration-500 ease-[var(--ease-soft)]";
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand-burgundy text-brand-cream hover:bg-brand-mauve",
@@ -19,6 +20,11 @@ interface ButtonLinkProps extends React.ComponentProps<typeof Link> {
   variant?: Variant;
 }
 
-export function ButtonLink({ variant = "primary", className = "", ...props }: ButtonLinkProps) {
-  return <Link {...props} className={buttonClasses(variant, className)} />;
+/** Plain-text labels get the letter roll on hover (RollText). */
+export function ButtonLink({ variant = "primary", className = "", children, ...props }: ButtonLinkProps) {
+  return (
+    <Link {...props} className={buttonClasses(variant, className)}>
+      {typeof children === "string" ? <RollText text={children} /> : children}
+    </Link>
+  );
 }

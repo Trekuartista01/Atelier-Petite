@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 import { routes } from "@/lib/routes";
 import { formatDate } from "@/lib/format";
 import { emailLinkCallbackUrl } from "@/lib/auth/email-links";
@@ -130,9 +131,9 @@ export function ProfilePage() {
           type="button"
           onClick={() => setConfirmOpen(true)}
           disabled={!wordTyped || deleting}
-          className="label mt-6 h-11 border border-brand-burgundy px-6 text-[0.8125rem] font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-brand-burgundy"
+          className="group label mt-6 h-11 border border-brand-burgundy px-6 text-[0.8125rem] font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-brand-burgundy"
         >
-          {t.dangerTitle}
+          <RollText text={t.dangerTitle} />
         </button>
       </section>
 

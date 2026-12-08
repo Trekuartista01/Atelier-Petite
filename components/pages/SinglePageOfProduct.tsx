@@ -67,7 +67,8 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
           </ol>
         </nav>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
+        {/* Desktop: the photo column is as wide as the photo and both columns sit centred together, so no gap opens in the middle. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2 lg:grid-cols-[auto_minmax(0,36rem)] lg:justify-center lg:gap-14 xl:grid-cols-[auto_minmax(0,38rem)] xl:gap-20">
           <div className="intro min-w-0">
             <ProductGallery images={product.images} name={product.name} />
           </div>

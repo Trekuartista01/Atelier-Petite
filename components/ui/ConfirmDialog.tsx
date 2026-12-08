@@ -3,6 +3,7 @@
 import { useId, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 import { useDialog } from "@/hooks/useDialog";
 
 interface ConfirmDialogProps {
@@ -56,12 +57,12 @@ export function ConfirmDialog({ open, title, body, confirmLabel, onConfirm, onCa
                 type="button"
                 data-autofocus
                 onClick={onCancel}
-                className="label h-12 border border-brand-burgundy px-6 font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream"
+                className="group label h-12 border border-brand-burgundy px-6 font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream"
               >
-                {sq.common.cancel}
+                <RollText text={sq.common.cancel} />
               </button>
-              <button type="button" onClick={onConfirm} className="label h-12 bg-brand-burgundy px-6 font-semibold text-brand-cream transition-colors hover:bg-brand-mauve">
-                {confirmLabel}
+              <button type="button" onClick={onConfirm} className="group label h-12 bg-brand-burgundy px-6 font-semibold text-brand-cream transition-colors hover:bg-brand-mauve">
+                <RollText text={confirmLabel} />
               </button>
             </div>
           </motion.div>

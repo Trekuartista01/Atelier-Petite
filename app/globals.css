@@ -186,6 +186,40 @@
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
   }
+
+  /* RollText (components/ui/RollText.tsx): each letter is a one-line window over a stack of 3 copies.
+     Hover / keyboard focus on the .group host shows copy 2; leaving shows copy 3, then JS resets to copy 1. */
+  .roll-letter {
+    display: inline-block;
+    height: 1lh;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .roll-stack {
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 0.018s);
+  }
+  .roll-stack > span {
+    display: block;
+    height: 1lh;
+  }
+  .group:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) .roll:not([data-roll]) .roll-stack {
+    transform: translateY(-1lh);
+  }
+  .roll[data-roll="out"] .roll-stack {
+    transform: translateY(-2lh);
+  }
+  .roll[data-roll="reset"] .roll-stack {
+    transform: none;
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roll .roll-stack {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 @keyframes pop {

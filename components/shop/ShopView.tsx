@@ -4,6 +4,7 @@ import { useOptimistic, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { PiSlidersHorizontalLight, PiXLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RollText } from "@/components/ui/RollText";
 import { routes } from "@/lib/routes";
 import {
   activeFilterCount,
@@ -197,9 +198,9 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
             <button
               type="button"
               onClick={() => setSheetOpen(false)}
-              className="label h-12 flex-1 bg-brand-burgundy font-semibold text-brand-cream disabled:opacity-60"
+              className="group label h-12 flex-1 bg-brand-burgundy font-semibold text-brand-cream disabled:opacity-60"
             >
-              {isPending ? sq.shop.updating : sq.shop.showResults(products.length)}
+              <RollText text={isPending ? sq.shop.updating : sq.shop.showResults(products.length)} />
             </button>
           </div>
         }
