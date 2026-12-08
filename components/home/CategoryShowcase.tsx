@@ -13,7 +13,8 @@ export function CategoryShowcase() {
   return (
     <section aria-labelledby="categories-title" className="relative pt-16 pb-20 lg:pt-24 lg:pb-[4.5rem]">
       <div className="container-site w-full">
-        <Reveal className="flex items-end justify-between gap-6">
+        {/* Wraps on narrow phones so "Shiko të gjitha" drops under the title instead of overflowing. */}
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
             <p className="eyebrow text-[1rem]">{t.eyebrow}</p>
             <RevealText as="h2" id="categories-title" text={t.title} className="mt-3 text-[2rem] leading-tight lg:text-[2.875rem]" />

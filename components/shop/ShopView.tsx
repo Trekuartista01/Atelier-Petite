@@ -97,7 +97,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="label inline-flex h-10 items-center gap-2 text-[0.8125rem] font-semibold lg:hidden"
+          className="label inline-flex h-10 shrink-0 items-center gap-2 text-[0.8125rem] font-semibold lg:hidden"
           aria-haspopup="dialog"
         >
           <PiSlidersHorizontalLight className="h-5 w-5" aria-hidden />
@@ -107,7 +107,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
           {isPending ? sq.shop.updating : sq.shop.results(products.length)}
         </p>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <label htmlFor="shop-sort" className="label hidden text-[0.8125rem] text-brand-mauve sm:block">
             {sq.shop.sort.label}
           </label>
@@ -115,7 +115,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
             id="shop-sort"
             value={optimistic.rendit}
             onChange={(e) => update({ ...optimistic, rendit: e.target.value as SortSlug })}
-            className="h-10 cursor-pointer border border-brand-burgundy/25 bg-brand-cream pr-8 pl-3 text-[1.25rem] hover:border-brand-burgundy"
+            className="h-10 max-w-full min-w-0 cursor-pointer border border-brand-burgundy/25 bg-brand-cream pr-8 pl-3 text-[1rem] hover:border-brand-burgundy sm:text-[1.25rem]"
           >
             <option value="te-rejat">{sq.shop.sort.newest}</option>
             <option value="cmimi-rritje">{sq.shop.sort.priceAscLabel}</option>

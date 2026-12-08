@@ -35,7 +35,7 @@ export function CraftDetails() {
                 <Bow className="h-5 w-auto fill-brand-burgundy" />
               </div>
               <RevealText as="h3" text={item.title} delay={i * 0.08} className="mt-5 text-[1.1875rem] leading-snug lg:text-[1.5rem]" />
-              <p className="mt-3 max-w-[14.5rem] text-[1.25rem] leading-[1.75] text-brand-mauve">{item.body}</p>
+              <p className="mt-3 max-w-[14.5rem] text-[1.0625rem] leading-[1.7] sm:text-[1.25rem] sm:leading-[1.75] text-brand-mauve">{item.body}</p>
             </Reveal>
           ))}
         </ul>
