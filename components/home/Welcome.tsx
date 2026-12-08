@@ -1,6 +1,7 @@
 import { sq } from "@/content/sq";
 import { Bow } from "@/components/brand/Logo";
 import { BowReveal } from "@/components/home/BowReveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 const t = sq.home.welcome;
 
@@ -18,13 +19,18 @@ export function Welcome({ id }: { id: string }) {
 
           <div className="flex flex-col items-center motion-reduce:pt-16 motion-reduce:lg:pt-10">
             <Bow className="h-10 w-auto fill-brand-cream lg:h-12" />
-            <p className="eyebrow mt-8 text-[0.8125rem] font-normal text-brand-pink lg:mt-12">{t.eyebrow}</p>
-            <h2 id={`${id}-title`} className="mt-6 max-w-[54rem] text-[2rem] leading-[1.3] sm:text-[2.5rem] lg:mt-8 lg:text-[3.25rem] lg:leading-[1.2] xl:text-[3.5rem]">
-              {t.titleStart} <em className="text-brand-pink">{t.titleAccent}</em>
-            </h2>
+            <p className="eyebrow mt-8 text-[1rem] font-normal text-brand-pink lg:mt-12">{t.eyebrow}</p>
+            <RevealText
+              as="h2"
+              id={`${id}-title`}
+              text={t.titleStart}
+              accent={t.titleAccent}
+              accentClassName="text-brand-pink"
+              className="mt-6 max-w-[54rem] text-[2rem] leading-[1.3] sm:text-[2.5rem] lg:mt-8 lg:text-[3.25rem] lg:leading-[1.2] xl:text-[3.5rem]"
+            />
           </div>
 
-          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[0.9375rem] tracking-[0.08em] text-brand-cream/90 lg:mt-14 lg:text-[1.0625rem]">
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[1.25rem] tracking-[0.08em] text-brand-cream/90 lg:mt-14 lg:text-[1.25rem]">
             {t.values.map((v, i) => (
               <li key={v} className="flex items-center gap-6">
                 {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-brand-cream/80" />}

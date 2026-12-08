@@ -6,12 +6,12 @@ const t = sq.sizeGuideTable;
 export function SizeGuideTable({ highlight }: { highlight?: string }) {
   return (
     <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-      <table className="w-full border-collapse text-left text-[0.8125rem] sm:text-[0.875rem]">
+      <table className="w-full border-collapse text-left text-[1.25rem] sm:text-[1.25rem]">
         <caption className="sr-only">{t.tableCaption}</caption>
         <thead>
           <tr className="border-b border-brand-burgundy/30">
             {[t.columns.size, t.columns.height, t.columns.chest, t.columns.waist].map((c) => (
-              <th key={c} scope="col" className="py-3 pr-3 align-bottom text-[0.625rem] leading-snug font-semibold tracking-[0.1em] uppercase last:pr-0 sm:pr-4 sm:text-[0.6875rem]">
+              <th key={c} scope="col" className="py-3 pr-3 align-bottom text-[1rem] leading-snug font-semibold tracking-[0.1em] uppercase last:pr-0 sm:pr-4 sm:text-[1rem]">
                 {c}
               </th>
             ))}
@@ -40,12 +40,12 @@ export function SizeGuideTable({ highlight }: { highlight?: string }) {
 export function MeasureTips() {
   return (
     <div>
-      <h3 className="eyebrow text-[0.6875rem]">{t.howToMeasure}</h3>
+      <h3 className="eyebrow text-[1rem]">{t.howToMeasure}</h3>
       <dl className="mt-4 space-y-4">
         {t.measureTips.map((tip) => (
           <div key={tip.title}>
-            <dt className="text-[0.9375rem]">{tip.title}</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-brand-mauve">{tip.body}</dd>
+            <dt className="text-[1.25rem]">{tip.title}</dt>
+            <dd className="mt-1 text-[1.25rem] leading-relaxed text-brand-mauve">{tip.body}</dd>
           </div>
         ))}
       </dl>

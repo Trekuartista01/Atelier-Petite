@@ -82,7 +82,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
       <TextField label={t.fields.email} type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
       <PasswordField label={t.fields.password} autoComplete="current-password" error={errors.password?.message} {...register("password")} />
       <div className="flex justify-end">
-        <Link href={routes.forgotPassword} className="tap-target text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
+        <Link href={routes.forgotPassword} className="tap-target text-[1.25rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
           {t.login.forgot}
         </Link>
       </div>
@@ -100,7 +100,7 @@ export function LoginForm({ onSuccess, returnTo = defaultReturnTo }: AuthFormPro
             type="button"
             onClick={resendConfirmation}
             disabled={resend === "sending"}
-            className="text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy disabled:opacity-60"
+            className="text-[1.25rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy disabled:opacity-60"
           >
             {t.login.resend}
           </button>
@@ -160,8 +160,8 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
   if (sentTo) {
     return (
       <div className="space-y-3 text-center" role="status">
-        <h2 className="text-[1.375rem]">{t.register.checkEmailTitle}</h2>
-        <p className="text-[0.9375rem] leading-relaxed text-brand-mauve">{t.register.checkEmail(sentTo)}</p>
+        <h2 className="text-[1.5rem]">{t.register.checkEmailTitle}</h2>
+        <p className="text-[1.25rem] leading-relaxed text-brand-mauve">{t.register.checkEmail(sentTo)}</p>
       </div>
     );
   }
@@ -246,7 +246,7 @@ export function GoogleButton({ returnTo = defaultReturnTo }: { returnTo?: () => 
         onClick={start}
         disabled={pending}
         aria-busy={pending || undefined}
-        className="label flex h-12 w-full items-center justify-center gap-3 border border-brand-burgundy/30 text-[0.75rem] font-semibold transition-colors duration-300 hover:border-brand-burgundy disabled:cursor-wait disabled:opacity-70"
+        className="label flex h-12 w-full items-center justify-center gap-3 border border-brand-burgundy/30 text-[0.875rem] font-semibold transition-colors duration-300 hover:border-brand-burgundy disabled:cursor-wait disabled:opacity-70"
       >
         <GoogleMark />
         {pending ? t.googleRedirecting : t.google}
@@ -281,7 +281,7 @@ export function AuthCallbackError() {
 
 export function OrDivider() {
   return (
-    <div className="flex items-center gap-4 text-[0.75rem] text-brand-mauve" aria-hidden>
+    <div className="flex items-center gap-4 text-[1rem] text-brand-mauve" aria-hidden>
       <span className="h-px flex-1 bg-brand-burgundy/15" />
       {t.or}
       <span className="h-px flex-1 bg-brand-burgundy/15" />

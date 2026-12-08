@@ -59,7 +59,7 @@ export function SearchPanel({ open, onClose }: SearchPanelProps) {
                 required
                 autoComplete="off"
                 placeholder={sq.header.searchPlaceholder}
-                className="min-w-0 flex-1 border-0 bg-transparent py-2 text-xl placeholder:text-brand-mauve/70 focus:outline-none lg:text-3xl"
+                className="min-w-0 flex-1 border-0 bg-transparent py-2 text-[1.375rem] placeholder:text-brand-mauve/70 focus:outline-none lg:text-[2rem]"
               />
               <button type="submit" className="label hidden border border-brand-burgundy px-5 py-3 transition-colors duration-300 hover:bg-brand-burgundy hover:text-brand-cream sm:inline-block">
                 {sq.header.searchSubmit}

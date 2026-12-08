@@ -2,6 +2,7 @@ import Image from "next/image";
 import { sq } from "@/content/sq";
 import { Bow } from "@/components/brand/Logo";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 const t = sq.home.details;
 
@@ -11,11 +12,16 @@ export function CraftDetails() {
     <section aria-labelledby="details-title" className="pt-24 pb-28 lg:pt-[6.75rem] lg:pb-[8.5rem]">
       <div className="container-site">
         <Reveal className="text-center">
-          <p className="eyebrow text-[0.625rem] text-brand-mauve">{t.eyebrow}</p>
-          <h2 id="details-title" className="mt-4 text-[1.875rem] leading-tight lg:text-[2.75rem]">
-            {t.title} <em className="text-brand-mauve">{t.titleAccent}</em>
-          </h2>
-          <p className="mx-auto mt-5 max-w-[34.5rem] text-[0.875rem] leading-[1.8] text-brand-mauve">{t.body}</p>
+          <p className="eyebrow text-[1rem] text-brand-mauve">{t.eyebrow}</p>
+          <RevealText
+            as="h2"
+            id="details-title"
+            text={t.title}
+            accent={t.titleAccent}
+            accentClassName="text-brand-mauve"
+            className="mt-4 text-[2rem] leading-tight lg:text-[3rem]"
+          />
+          <RevealText text={t.body} delay={0.25} className="mx-auto mt-5 max-w-[34.5rem] text-[1.25rem] leading-[1.8] text-brand-mauve" />
         </Reveal>
 
         <ul className="mx-auto mt-14 grid max-w-[78rem] grid-cols-2 gap-x-4 gap-y-12 lg:mt-[5.5rem] lg:grid-cols-4 lg:gap-x-8">
@@ -28,8 +34,8 @@ export function CraftDetails() {
                 <span className="absolute top-1/2 left-0 h-px w-6 bg-brand-rose" />
                 <Bow className="h-5 w-auto fill-brand-burgundy" />
               </div>
-              <h3 className="mt-5 text-lg leading-snug lg:text-[1.375rem]">{item.title}</h3>
-              <p className="mt-3 max-w-[14.5rem] text-[0.8125rem] leading-[1.75] text-brand-mauve">{item.body}</p>
+              <RevealText as="h3" text={item.title} delay={i * 0.08} className="mt-5 text-[1.1875rem] leading-snug lg:text-[1.5rem]" />
+              <p className="mt-3 max-w-[14.5rem] text-[1.25rem] leading-[1.75] text-brand-mauve">{item.body}</p>
             </Reveal>
           ))}
         </ul>

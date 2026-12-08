@@ -33,8 +33,8 @@ export function Map() {
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
           <PiMapPinLight className="h-8 w-8 text-brand-mauve" aria-hidden />
-          <p className="mt-4 text-[1.125rem]">{shopConfig.contact.address}</p>
-          <p className="mt-3 max-w-xs text-[0.8125rem] leading-relaxed text-brand-mauve">{t.notice}</p>
+          <p className="mt-4 text-[1.25rem]">{shopConfig.contact.address}</p>
+          <p className="mt-3 max-w-xs text-[1.25rem] leading-relaxed text-brand-mauve">{t.notice}</p>
           <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row">
             <button
               type="button"
@@ -43,7 +43,7 @@ export function Map() {
             >
               {t.load}
             </button>
-            <a href={openUrl} target="_blank" rel="noopener noreferrer" className="tap-target link-underline text-[0.875rem]">
+            <a href={openUrl} target="_blank" rel="noopener noreferrer" className="tap-target link-underline text-[1.25rem]">
               {t.open}
             </a>
           </div>

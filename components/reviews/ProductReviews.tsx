@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/format";
 import type { ReviewSummary } from "@/lib/data/reviews";
 import type { Review } from "@/types/shop";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 import { StarRating } from "./StarRating";
 import { ReviewForm } from "./ReviewForm";
 
@@ -17,21 +18,19 @@ export function ProductReviews({ productId, reviews, summary }: { productId: str
       <div className="container-site grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-20">
         <Reveal>
           <p className="eyebrow text-brand-mauve">{t.eyebrow}</p>
-          <h2 id="reviews-title" className="mt-3 text-[1.75rem] leading-tight lg:text-[2.5rem]">
-            {t.title}
-          </h2>
+          <RevealText as="h2" id="reviews-title" text={t.title} className="mt-3 text-[1.875rem] leading-tight lg:text-[2.75rem]" />
           {summary.count > 0 ? (
             <div className="mt-6">
-              <p className="text-[2.5rem] leading-none">{fmt(summary.average)}</p>
+              <p className="text-[2.75rem] leading-none">{fmt(summary.average)}</p>
               <div className="mt-2">
                 <StarRating rating={summary.average} />
               </div>
-              <p className="mt-2 text-[0.8125rem] text-brand-mauve">{t.average(fmt(summary.average), summary.count)}</p>
+              <p className="mt-2 text-[1.25rem] text-brand-mauve">{t.average(fmt(summary.average), summary.count)}</p>
               <ul className="mt-6 space-y-1.5">
                 {[5, 4, 3, 2, 1].map((stars) => {
                   const n = summary.distribution[stars - 1];
                   return (
-                    <li key={stars} className="flex items-center gap-3 text-[0.75rem]">
+                    <li key={stars} className="flex items-center gap-3 text-[1rem]">
                       <span className="w-3 text-right" aria-hidden>
                         {stars}
                       </span>
@@ -48,7 +47,7 @@ export function ProductReviews({ productId, reviews, summary }: { productId: str
               </ul>
             </div>
           ) : (
-            <p className="mt-6 text-[0.9375rem] text-brand-mauve">{t.none}</p>
+            <p className="mt-6 text-[1.25rem] text-brand-mauve">{t.none}</p>
           )}
         </Reveal>
 
@@ -59,10 +58,10 @@ export function ProductReviews({ productId, reviews, summary }: { productId: str
                 <li key={r.id} className="py-7">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <StarRating rating={r.rating} />
-                    {r.title && <h3 className="text-[1.0625rem]">{r.title}</h3>}
+                    {r.title && <h3 className="text-[1.1875rem]">{r.title}</h3>}
                   </div>
-                  <p className="mt-3 max-w-[48rem] text-[0.9375rem] leading-[1.8] text-brand-burgundy/85">{r.body}</p>
-                  <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-brand-mauve">
+                  <p className="mt-3 max-w-[48rem] text-[1.25rem] leading-[1.8] text-brand-burgundy/85">{r.body}</p>
+                  <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[1rem] text-brand-mauve">
                     <span className="text-brand-burgundy">{r.authorName}</span>
                     <span aria-hidden>·</span>
                     <time dateTime={r.createdAt}>{formatDate(r.createdAt)}</time>
@@ -74,8 +73,8 @@ export function ProductReviews({ productId, reviews, summary }: { productId: str
                     )}
                   </p>
                   {r.reply && (
-                    <div className="mt-4 max-w-[44rem] border-l-2 border-brand-rose bg-brand-blush/40 px-4 py-3 text-[0.875rem] leading-relaxed">
-                      <p className="eyebrow mb-1 text-[0.625rem] text-brand-mauve">{t.reply}</p>
+                    <div className="mt-4 max-w-[44rem] border-l-2 border-brand-rose bg-brand-blush/40 px-4 py-3 text-[1.25rem] leading-relaxed">
+                      <p className="eyebrow mb-1 text-[1rem] text-brand-mauve">{t.reply}</p>
                       {r.reply}
                     </div>
                   )}

@@ -1,52 +1,43 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { cubicBezier, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Bow } from "@/components/brand/Logo";
 
 /*
- * "Mirë se vini" intro: a big bow fills the screen as the section scrolls in, then unties as you keep
- * scrolling. Its two halves swing apart and the welcome text rises in behind them.
+ * "Mirë se vini" intro: one whole bow grows as you scroll, as if you were flying toward it, and fades away
+ * once it fills the screen; the welcome text then appears behind it.
  *
- * The section is tall (scroll room) with a sticky, screen-high panel inside. Progress 0 → 1 runs from the
- * section's top entering the viewport to its bottom reaching the viewport's bottom:
- *   0.10–0.42  section scrolls in; the bow grows in
- *   0.45–0.80  the halves swing apart
- *   0.55–0.85  the welcome text appears
+ * The section is tall (scroll room) with a sticky, screen-high panel inside. Progress p 0 → 1 runs from the
+ * section's top entering the viewport to its bottom reaching the viewport's bottom. Everything is scrubbed
+ * by p (reverses on scroll up):
+ *   0.10–0.30  the bow fades in and grows (scale 0.55 → 1)
+ *   0.30–0.80  it keeps growing, slowly at first and faster near the end (scale 1 → 6, past the screen edges)
+ *   0.65–0.80  it fades out while still growing
+ *   0.65–0.85  the welcome text rises and sharpens in
  *   0.85–1.00  hold
  * Reduced motion: no pinning, no bow overlay; the content shows as a normal section (motion-reduce: classes
  * handle the layout before hydration, useReducedMotion drops the scroll-driven styles after it).
  */
 
-const LEFT_HALF = "inset(0 50% 0 0)";
-const RIGHT_HALF = "inset(0 0 0 50%)";
+const easeIn = cubicBezier(0.55, 0, 0.85, 0.35); // flying toward the bow: slow start, faster at the end
 
 export function BowReveal({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  // Smooths wheel steps so the halves glide instead of jumping.
+  // Smooths wheel steps so the bow glides instead of jumping.
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
 
-  // Bow: grows in, then opens.
-  const bowOpacity = useTransform(p, [0.12, 0.32, 0.72, 0.84], [0, 1, 1, 0]);
-  const bowScale = useTransform(p, [0.1, 0.42, 0.8], [0.55, 1, 1.18]);
-  const leftX = useTransform(p, [0.45, 0.8], ["0vw", "-46vw"]);
-  const rightX = useTransform(p, [0.45, 0.8], ["0vw", "46vw"]);
-  const leftRotate = useTransform(p, [0.45, 0.8], [0, -28]);
-  const rightRotate = useTransform(p, [0.45, 0.8], [0, 28]);
+  // Bow: fades in and grows, keeps growing past the screen, fades out as it fills it.
+  const bowOpacity = useTransform(p, [0.1, 0.3, 0.65, 0.8], [0, 1, 1, 0]);
+  const bowScale = useTransform(p, [0.1, 0.3, 0.8], [0.55, 1, 6], { ease: [cubicBezier(0.33, 0, 0.67, 1), easeIn] });
 
-  // Welcome content: rises and sharpens in behind the opening bow.
-  const contentOpacity = useTransform(p, [0.55, 0.85], [0, 1]);
-  const contentScale = useTransform(p, [0.5, 0.88], [0.9, 1]);
-  const contentY = useTransform(p, [0.5, 0.88], [40, 0]);
-  const contentBlur = useTransform(p, [0.55, 0.85], ["blur(6px)", "blur(0px)"]);
-
-  const half = (clip: string, x: MotionValue<string>, rotate: MotionValue<number>) => (
-    <motion.div className="absolute inset-0" style={{ clipPath: clip, x, rotate, transformOrigin: "50% 50%" }}>
-      <Bow className="h-full w-full fill-brand-pink" />
-    </motion.div>
-  );
+  // Welcome content: rises and sharpens in as the bow fades.
+  const contentOpacity = useTransform(p, [0.65, 0.85], [0, 1]);
+  const contentScale = useTransform(p, [0.65, 0.88], [0.94, 1]);
+  const contentY = useTransform(p, [0.65, 0.88], [40, 0]);
+  const contentBlur = useTransform(p, [0.65, 0.85], ["blur(6px)", "blur(0px)"]);
 
   return (
     <div ref={ref} className="relative h-[230vh] motion-reduce:h-auto lg:h-[260vh]">
@@ -61,9 +52,11 @@ export function BowReveal({ children }: { children: React.ReactNode }) {
         {!reduce && (
           // Centred by flex, not translate: framer-motion's transform (scale) would replace a translate class.
           <div aria-hidden className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center motion-reduce:hidden">
-            <motion.div className="relative aspect-[794/631] w-[min(88vw,52rem)]" style={{ opacity: bowOpacity, scale: bowScale }}>
-              {half(LEFT_HALF, leftX, leftRotate)}
-              {half(RIGHT_HALF, rightX, rightRotate)}
+            <motion.div
+              className="relative aspect-[794/631] w-[min(88vw,52rem)] will-change-transform"
+              style={{ opacity: bowOpacity, scale: bowScale, transformOrigin: "50% 50%" }}
+            >
+              <Bow className="h-full w-full fill-brand-pink" />
             </motion.div>
           </div>
         )}

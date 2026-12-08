@@ -16,14 +16,14 @@ interface SizeGuideDrawerProps {
 export function SizeGuideDrawer({ open, onClose, highlight }: SizeGuideDrawerProps) {
   return (
     <Drawer open={open} onClose={onClose} title={sq.sizeGuideTable.title} side="right" className="sm:max-w-lg">
-      <p className="text-[0.9375rem] leading-relaxed text-brand-mauve">{sq.sizeGuideTable.intro}</p>
+      <p className="text-[1.25rem] leading-relaxed text-brand-mauve">{sq.sizeGuideTable.intro}</p>
       <div className="mt-6">
         <SizeGuideTable highlight={highlight} />
       </div>
       <div className="mt-10">
         <MeasureTips />
       </div>
-      <Link href={routes.sizeGuide} className="label link-underline mt-10 inline-block text-[0.6875rem] font-semibold" onNavigate={onClose}>
+      <Link href={routes.sizeGuide} className="label link-underline mt-10 inline-block text-[0.8125rem] font-semibold" onNavigate={onClose}>
         {sq.sizeGuideTable.viewFullGuide}
       </Link>
     </Drawer>

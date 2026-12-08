@@ -19,11 +19,11 @@ async function CopyrightYear() {
 function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
   return (
     <div>
-      <h2 className="text-[0.6875rem] tracking-[0.2em] text-brand-blush uppercase">{title}</h2>
+      <h2 className="text-[0.8125rem] tracking-[0.2em] text-brand-blush uppercase">{title}</h2>
       <ul className="mt-5 space-y-3 lg:mt-7">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="link-underline text-[0.9375rem]">
+            <Link href={l.href} className="link-underline text-[1.25rem]">
               {l.label}
             </Link>
           </li>
@@ -45,8 +45,8 @@ export async function Footer() {
               <Link href={routes.home} aria-label={sq.header.homeLink} className="inline-block">
                 <LogoStacked className="h-[5.5rem] w-auto" bowClassName="fill-brand-cream" textClassName="fill-brand-cream" title={sq.site.name} />
               </Link>
-              <p className="mt-6 text-[0.9375rem] leading-relaxed text-brand-cream/90">{sq.footer.about}</p>
-              <ul className="mt-6 space-y-2 text-[0.9375rem]">
+              <p className="mt-6 text-[1.25rem] leading-relaxed text-brand-cream/90">{sq.footer.about}</p>
+              <ul className="mt-6 space-y-2 text-[1.25rem]">
                 <li>
                   <a href={`mailto:${shopConfig.contact.email}`} className="link-underline">
                     {shopConfig.contact.email}
@@ -90,9 +90,9 @@ export async function Footer() {
             </nav>
           </div>
 
-          <AcceptedPayments card={shopSettings.cardPaymentsEnabled} applePay={shopSettings.applePayEnabled} className="mt-14 text-[0.8125rem] text-brand-cream/75 lg:mt-16" />
+          <AcceptedPayments card={shopSettings.cardPaymentsEnabled} applePay={shopSettings.applePayEnabled} className="mt-14 text-[1.25rem] text-brand-cream/75 lg:mt-16" />
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-brand-cream/40 pt-6 text-[0.8125rem] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-4 border-t border-brand-cream/40 pt-6 text-[1.25rem] sm:flex-row sm:items-center sm:justify-between">
             <p>
               <CopyrightYear /> <span aria-hidden>·</span> {sq.footer.city}
             </p>

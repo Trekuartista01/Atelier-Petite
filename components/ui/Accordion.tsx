@@ -49,7 +49,7 @@ export function Accordion({ items, defaultOpen = [], single = false, headingLeve
                 onClick={() => toggle(item.id)}
                 className="flex w-full items-center justify-between gap-4 py-5 text-left"
               >
-                <span className="label text-[0.75rem] font-semibold">{item.title}</span>
+                <span className="label text-[0.875rem] font-semibold">{item.title}</span>
                 {isOpen ? <PiMinusLight className="h-4 w-4 shrink-0" aria-hidden /> : <PiPlusLight className="h-4 w-4 shrink-0" aria-hidden />}
               </button>
             </Heading>
@@ -65,7 +65,7 @@ export function Accordion({ items, defaultOpen = [], single = false, headingLeve
                   transition={{ duration: 0.45, ease }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-6 text-[0.9375rem] leading-[1.8]">{item.content}</div>
+                  <div className="pb-6 text-[1.25rem] leading-[1.8]">{item.content}</div>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { PiCaretDownLight, PiCheckLight, PiLockSimpleLight, PiPlusLight, PiTruckLight } from "react-icons/pi";
 import { SiApplepay } from "react-icons/si";
 import { sq } from "@/content/sq";
+import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { formatPrice } from "@/lib/format";
@@ -75,7 +76,7 @@ function StepSection({
       <div className="flex items-center gap-4">
         <span
           aria-hidden
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.8125rem] ${
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.9375rem] ${
             state === "upcoming" ? "border border-brand-burgundy/25 text-brand-burgundy/50" : "bg-brand-burgundy text-brand-cream"
           }`}
         >
@@ -85,19 +86,19 @@ function StepSection({
           id={headingId}
           tabIndex={-1}
           data-step-heading={step}
-          className={`flex-1 text-[1.25rem] leading-tight focus:outline-none lg:text-[1.5rem] ${state === "upcoming" ? "text-brand-burgundy/45" : ""}`}
+          className={`flex-1 text-[1.375rem] leading-tight focus:outline-none lg:text-[1.625rem] ${state === "upcoming" ? "text-brand-burgundy/45" : ""}`}
         >
           <span className="sr-only">{t.stepLabel(index + 1, STEPS.length)}: </span>
           {title}
         </h2>
         {state === "done" && onEdit && (
-          <button type="button" onClick={onEdit} className="label link-underline shrink-0 text-[0.6875rem]">
+          <button type="button" onClick={onEdit} className="label link-underline shrink-0 text-[0.8125rem]">
             {t.edit}
             <span className="sr-only">: {title}</span>
           </button>
         )}
       </div>
-      {state === "done" && summary && <div className="mt-4 pl-12 text-[0.875rem] leading-relaxed text-brand-burgundy/80">{summary}</div>}
+      {state === "done" && summary && <div className="mt-4 pl-12 text-[1.25rem] leading-relaxed text-brand-burgundy/80">{summary}</div>}
       {state === "active" && <div className="mt-7 sm:pl-12">{children}</div>}
     </section>
   );
@@ -172,7 +173,7 @@ function ContactStep({ initial, onDone }: { initial: CheckoutContactInput; onDon
 
   return (
     <form noValidate onSubmit={handleSubmit(onDone)}>
-      <p className="mb-6 text-[0.9375rem] text-brand-mauve">{t.contact.intro}</p>
+      <p className="mb-6 text-[1.25rem] text-brand-mauve">{t.contact.intro}</p>
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField label={t.contact.email} type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
         <TextField
@@ -210,7 +211,7 @@ function AddressStep({
   if (adding) {
     return (
       <div>
-        <p className="mb-6 text-[0.9375rem] text-brand-mauve">{addresses.length === 0 ? t.address.none : t.address.savedNote}</p>
+        <p className="mb-6 text-[1.25rem] text-brand-mauve">{addresses.length === 0 ? t.address.none : t.address.savedNote}</p>
         <AddressForm
           initial={{ ...defaults, isDefault: addresses.length === 0 }}
           hideDefault={addresses.length === 0}
@@ -229,17 +230,17 @@ function AddressStep({
 
   return (
     <fieldset>
-      <legend className="mb-5 text-[0.9375rem] text-brand-mauve">{t.address.choose}</legend>
+      <legend className="mb-5 text-[1.25rem] text-brand-mauve">{t.address.choose}</legend>
       <div className="grid gap-3 md:grid-cols-2">
         {sorted.map((a) => (
           <RadioCard key={a.id} name="checkout-address" checked={selectedId === a.id} onChange={() => onSelect(a.id)}>
-            <span className="flex items-start justify-between gap-3 text-[0.9375rem]">
+            <span className="flex items-start justify-between gap-3 text-[1.25rem]">
               {a.fullName}
               {a.isDefault && (
-                <span className="shrink-0 bg-brand-blush px-2 py-0.5 text-[0.625rem] tracking-[0.14em] uppercase">{sq.account.addresses.default}</span>
+                <span className="shrink-0 bg-brand-blush px-2 py-0.5 text-[1rem] tracking-[0.14em] uppercase">{sq.account.addresses.default}</span>
               )}
             </span>
-            <span className="mt-2 block text-[0.8125rem] leading-relaxed text-brand-burgundy/75">
+            <span className="mt-2 block text-[1.25rem] leading-relaxed text-brand-burgundy/75">
               {a.street}
               <br />
               {a.postalCode ? `${a.postalCode} ` : ""}
@@ -248,7 +249,7 @@ function AddressStep({
           </RadioCard>
         ))}
       </div>
-      <button type="button" onClick={() => setAdding(true)} className="label mt-5 inline-flex items-center gap-2 text-[0.6875rem] font-semibold">
+      <button type="button" onClick={() => setAdding(true)} className="label mt-5 inline-flex items-center gap-2 text-[0.8125rem] font-semibold">
         <PiPlusLight className="h-4 w-4" aria-hidden />
         {t.address.addNew}
       </button>
@@ -263,16 +264,16 @@ function AddressStep({
 function DeliveryStep({ fee, onDone }: { fee: number; onDone: () => void }) {
   return (
     <div>
-      <p className="mb-5 text-[0.9375rem] text-brand-mauve">{t.delivery.intro}</p>
+      <p className="mb-5 text-[1.25rem] text-brand-mauve">{t.delivery.intro}</p>
       <div className="flex gap-4 border border-brand-burgundy bg-brand-blush/30 p-5">
         <PiTruckLight className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
+          <p className="flex items-baseline justify-between gap-4 text-[1.25rem]">
             <span>{t.delivery.courier}</span>
             <span>{formatPrice(fee)}</span>
           </p>
-          <p className="mt-1 text-[0.8125rem] text-brand-mauve">{t.delivery.time}</p>
-          <p className="mt-1 text-[0.8125rem] text-brand-mauve">{t.delivery.kosovoOnly}</p>
+          <p className="mt-1 text-[1.25rem] text-brand-mauve">{t.delivery.time}</p>
+          <p className="mt-1 text-[1.25rem] text-brand-mauve">{t.delivery.kosovoOnly}</p>
         </div>
       </div>
       <ContinueButton onClick={onDone} />
@@ -297,7 +298,7 @@ function PaymentStep({
       label: t.payment.card,
       note: t.payment.cardNote,
       extra: (
-        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-brand-burgundy/80">
+        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.25rem] text-brand-burgundy/80">
           <CardMarks className="h-4 w-auto" />
           {t.payment.cardBrands}
         </span>
@@ -309,13 +310,13 @@ function PaymentStep({
 
   return (
     <fieldset>
-      <legend className="mb-5 text-[0.9375rem] text-brand-mauve">{t.payment.choose}</legend>
+      <legend className="mb-5 text-[1.25rem] text-brand-mauve">{t.payment.choose}</legend>
       <div className="grid gap-3">
         {methods.map((m) => (
           <RadioCard key={m} name="checkout-payment" checked={method === m} onChange={() => onChange(m)}>
-            <span className="block text-[0.9375rem]">{copy[m].label}</span>
+            <span className="block text-[1.25rem]">{copy[m].label}</span>
             {copy[m].extra}
-            <span className="mt-2 block text-[0.8125rem] leading-relaxed text-brand-mauve">{copy[m].note}</span>
+            <span className="mt-2 block text-[1.25rem] leading-relaxed text-brand-mauve">{copy[m].note}</span>
           </RadioCard>
         ))}
       </div>
@@ -478,10 +479,10 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
       </StepSection>
 
       <StepSection step="review" current={currentStep} title={t.steps.review}>
-        <p className="mb-6 text-[0.9375rem] text-brand-mauve">{t.review.intro}</p>
-        <dl className="grid gap-5 border border-brand-burgundy/15 p-5 text-[0.875rem] leading-relaxed sm:grid-cols-2 sm:p-6 xl:grid-cols-4">
+        <p className="mb-6 text-[1.25rem] text-brand-mauve">{t.review.intro}</p>
+        <dl className="grid gap-5 border border-brand-burgundy/15 p-5 text-[1.25rem] leading-relaxed sm:grid-cols-2 sm:p-6 xl:grid-cols-4">
           <div>
-            <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.contact}</dt>
+            <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.contact}</dt>
             <dd className="break-words">
               {contact.email}
               <br />
@@ -489,11 +490,11 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
             </dd>
           </div>
           <div>
-            <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.shipTo}</dt>
+            <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.shipTo}</dt>
             <dd>{address && <AddressLines address={address} />}</dd>
           </div>
           <div>
-            <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.method}</dt>
+            <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.method}</dt>
             <dd>
               {t.delivery.courier} · {formatPrice(fee)}
               <br />
@@ -501,7 +502,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
             </dd>
           </div>
           <div>
-            <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.payment}</dt>
+            <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.payment}</dt>
             <dd>{sq.payment.methods[paymentMethod]}</dd>
           </div>
         </dl>
@@ -517,7 +518,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
             error={termsError ? sq.validation.terms : undefined}
           />
           {orderError && (
-            <p role="alert" className="border border-brand-burgundy/30 bg-brand-blush/40 px-4 py-3 text-[0.875rem] text-brand-burgundy">
+            <p role="alert" className="border border-brand-burgundy/30 bg-brand-blush/40 px-4 py-3 text-[1.25rem] text-brand-burgundy">
               {t.orderErrors[orderError]}
               {(orderError === "out_of_stock" || orderError === "unavailable" || orderError === "invalid") && (
                 <>
@@ -541,7 +542,7 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
           {online && <PiLockSimpleLight className="h-4 w-4" aria-hidden />}
           {paying ? (online ? t.processing : t.placing) : online ? t.pay : t.placeOrder}
         </button>
-        <p className="mt-3 text-center text-[0.75rem] text-brand-mauve">
+        <p className="mt-3 text-center text-[1rem] text-brand-mauve">
           {paymentMethod === "kartele" ? t.review.cardRedirect : paymentMethod === "apple_pay" ? t.review.applePayRedirect : t.review.codNote}
         </p>
         <p role="status" className="sr-only">
@@ -580,11 +581,11 @@ function CheckoutLayout({ items, subtotal, fee, children }: { items: CartItem[];
           onClick={() => setOpen((o) => !o)}
           className="flex w-full items-center justify-between gap-4 py-4"
         >
-          <span className="label flex items-center gap-2 text-[0.6875rem] font-semibold">
+          <span className="label flex items-center gap-2 text-[0.8125rem] font-semibold">
             {open ? t.hideSummary : t.showSummary}
             <PiCaretDownLight className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden />
           </span>
-          <span className="text-[1.0625rem]">{formatPrice(total)}</span>
+          <span className="text-[1.25rem]">{formatPrice(total)}</span>
         </button>
         <div id={panelId} hidden={!open} className="pt-2 pb-7">
           {summary}
@@ -597,10 +598,10 @@ function CheckoutLayout({ items, subtotal, fee, children }: { items: CartItem[];
       <aside aria-labelledby="checkout-summary-title" className="hidden lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:self-start">
         <div className="bg-brand-blush/50 p-8">
           <div className="mb-6 flex items-baseline justify-between gap-4">
-            <h2 id="checkout-summary-title" className="eyebrow text-[0.75rem]">
+            <h2 id="checkout-summary-title" className="eyebrow text-[1rem]">
               {t.summary}
             </h2>
-            <Link href={routes.cart} className="label link-underline text-[0.625rem]">
+            <Link href={routes.cart} className="label link-underline text-[0.75rem]">
               {t.edit}
             </Link>
           </div>
@@ -639,8 +640,8 @@ export function CheckoutPage() {
   } else if (items.length === 0 && !pendingClear) {
     body = (
       <div className="py-10 text-center">
-        <p className="text-xl">{t.emptyTitle}</p>
-        <p className="mt-2 text-[0.9375rem] text-brand-mauve">{t.emptyBody}</p>
+        <p className="text-[1.375rem]">{t.emptyTitle}</p>
+        <p className="mt-2 text-[1.25rem] text-brand-mauve">{t.emptyBody}</p>
         <ButtonLink href={routes.shop} className="mt-8">
           {sq.cart.continueShopping}
         </ButtonLink>
@@ -654,13 +655,13 @@ export function CheckoutPage() {
   return (
     <div className="intro container-site pt-8 pb-20 max-md:px-6 sm:max-md:px-10 lg:pt-14 lg:pb-28">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 lg:mb-12">
-        <h1 className="text-[2.25rem] leading-[1.1] lg:text-[3rem]">{t.title}</h1>
-        <div className="flex items-center gap-5 text-[0.8125rem]">
+        <RevealText as="h1" text={t.title} className="text-[2.5rem] leading-[1.1] lg:text-[3.25rem]" />
+        <div className="flex items-center gap-5 text-[1.25rem]">
           <span className="inline-flex items-center gap-1.5 text-brand-mauve">
             <PiLockSimpleLight className="h-4 w-4" aria-hidden />
             {t.secure}
           </span>
-          <Link href={routes.cart} className="tap-target label link-underline text-[0.6875rem]">
+          <Link href={routes.cart} className="tap-target label link-underline text-[0.8125rem]">
             {t.backToCart}
           </Link>
         </div>

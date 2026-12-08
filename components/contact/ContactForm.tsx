@@ -37,12 +37,12 @@ export function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-center border border-brand-burgundy/20 px-6 py-14 text-center">
         <Bow className="h-7 w-auto fill-brand-rose" />
-        <h3 className="mt-5 text-[1.625rem] leading-tight">{t.success.title}</h3>
-        <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-brand-mauve">{t.success.body}</p>
+        <h3 className="mt-5 text-[1.75rem] leading-tight">{t.success.title}</h3>
+        <p className="mt-3 max-w-sm text-[1.25rem] leading-relaxed text-brand-mauve">{t.success.body}</p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-8 text-[0.875rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
+          className="mt-8 text-[1.25rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
         >
           {t.success.again}
         </button>

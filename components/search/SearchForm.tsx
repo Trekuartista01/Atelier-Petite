@@ -24,7 +24,7 @@ export function SearchForm({ defaultValue = "", label = t.label, autoFocus = fal
         autoFocus={autoFocus}
         defaultValue={defaultValue}
         placeholder={t.placeholder}
-        className="min-w-0 flex-1 border-0 bg-transparent py-3 text-lg placeholder:text-brand-mauve/70 focus:outline-none lg:text-2xl"
+        className="min-w-0 flex-1 border-0 bg-transparent py-3 text-[1.25rem] placeholder:text-brand-mauve/70 focus:outline-none lg:text-[1.625rem]"
       />
       <button type="submit" className="label shrink-0 py-3 font-semibold transition-opacity hover:opacity-60">
         {t.submit}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { PiRulerLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RevealText } from "@/components/ui/RevealText";
 import { shopConfig } from "@/lib/config";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { pixelPayload, trackPixel } from "@/lib/analytics/meta-pixel";
@@ -79,15 +80,15 @@ export function ProductPurchase({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-start justify-between gap-4">
-        <h1 className="text-[1.75rem] leading-[1.2] lg:text-[2.25rem]">{product.name}</h1>
+        <RevealText as="h1" text={product.name} className="text-[1.875rem] leading-[1.2] lg:text-[2.5rem]" />
         <WishlistButton productId={product.id} productName={product.name} className="mt-1 h-10 w-10 shrink-0 -mr-2" iconClassName="h-6 w-6" />
       </div>
-      <Price price={product.price} salePrice={product.salePrice} className="mt-3 text-lg lg:text-xl" />
+      <Price price={product.price} salePrice={product.salePrice} className="mt-3 text-[1.25rem] lg:text-[1.375rem]" />
 
       {/* Size selector */}
       <fieldset className="mt-8 lg:mt-10" aria-describedby={`${groupId}-status`}>
         <div className="flex items-center justify-between gap-4">
-          <legend className="label float-left text-[0.6875rem] font-semibold">
+          <legend className="label float-left text-[0.8125rem] font-semibold">
             {sq.product.size}
             {variant && <span className="ml-2 font-normal tracking-normal normal-case">{variant.sizeLabel}</span>}
           </legend>
@@ -95,7 +96,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             type="button"
             onClick={() => setGuideOpen(true)}
             aria-haspopup="dialog"
-            className="tap-target inline-flex items-center gap-2 text-[0.8125rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
+            className="tap-target inline-flex items-center gap-2 text-[1.25rem] underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy"
           >
             <PiRulerLight className="h-4 w-4" aria-hidden />
             {sq.product.sizeGuide}
@@ -109,7 +110,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             return (
               <label
                 key={v.id}
-                className={`relative inline-flex min-h-11 min-w-[4.25rem] items-center justify-center border px-3 text-[0.875rem] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy ${
+                className={`relative inline-flex min-h-11 min-w-[4.25rem] items-center justify-center border px-3 text-[1rem] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy ${
                   out
                     ? "cursor-not-allowed border-brand-burgundy/15 text-brand-burgundy/35"
                     : checked
@@ -134,7 +135,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             );
           })}
         </div>
-        <p id={`${groupId}-status`} className="mt-3 min-h-5 text-[0.8125rem]" aria-live="polite">
+        <p id={`${groupId}-status`} className="mt-3 min-h-5 text-[1.25rem]" aria-live="polite">
           {variant ? (
             <span className={variantStockState(variant) === "low" ? "text-brand-mauve" : ""}>
               <span
@@ -165,13 +166,13 @@ export function ProductPurchase({ product }: { product: Product }) {
         </button>
       </div>
 
-      {allInCart && <p className="mt-3 text-[0.8125rem] text-brand-mauve">{sq.cart.allInCart}</p>}
+      {allInCart && <p className="mt-3 text-[1.25rem] text-brand-mauve">{sq.cart.allInCart}</p>}
       {/* The cart drawer opens visually; this announces the add for screen readers. */}
       <p role="status" className="sr-only">
         {added}
       </p>
 
-      <ul className="mt-6 space-y-1.5 text-[0.8125rem] text-brand-mauve">
+      <ul className="mt-6 space-y-1.5 text-[1.25rem] text-brand-mauve">
         <li>{sq.product.shippingNote}</li>
         <li>{sq.product.exchangeNote}</li>
       </ul>
@@ -191,7 +192,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               <div className="space-y-3">
                 <p>{sq.product.accordions.deliveryBody(formatPrice(shopSettings.shippingFee))}</p>
                 <p>{sq.product.accordions.exchangeBody}</p>
-                <Link href={routes.exchanges} className="label link-underline inline-block text-[0.6875rem]">
+                <Link href={routes.exchanges} className="label link-underline inline-block text-[0.8125rem]">
                   {sq.product.accordions.exchangeLink}
                 </Link>
               </div>

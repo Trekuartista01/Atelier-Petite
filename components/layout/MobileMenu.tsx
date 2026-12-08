@@ -68,7 +68,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                     href={link.href}
                     onNavigate={onClose}
                     aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                    className="block py-2 text-[2rem] leading-tight aria-[current=page]:italic aria-[current=page]:text-brand-mauve"
+                    className="block py-2 text-[2.125rem] leading-tight aria-[current=page]:italic aria-[current=page]:text-brand-mauve"
                   >
                     {link.label}
                   </Link>
@@ -90,7 +90,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             </motion.div>
           </nav>
 
-          <div className="container-site shrink-0 space-y-2 border-t border-brand-burgundy/15 py-6 text-sm text-brand-mauve">
+          <div className="container-site shrink-0 space-y-2 border-t border-brand-burgundy/15 py-6 text-[1.25rem] text-brand-mauve">
             <a href={`mailto:${shopConfig.contact.email}`} className="block">
               {shopConfig.contact.email}
             </a>

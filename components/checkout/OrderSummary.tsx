@@ -30,17 +30,17 @@ export function OrderSummary({ lines, subtotal, shipping, total }: OrderSummaryP
             </div>
             <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[0.9375rem] leading-snug">{line.name}</p>
-                <p className="mt-1 text-[0.8125rem] text-brand-mauve">
+                <p className="text-[1.25rem] leading-snug">{line.name}</p>
+                <p className="mt-1 text-[1.25rem] text-brand-mauve">
                   {sq.cart.size}: {line.sizeLabel} · {sq.checkout.quantity(line.quantity)}
                 </p>
               </div>
-              <p className="shrink-0 text-[0.9375rem]">{formatPrice(line.unitPrice * line.quantity)}</p>
+              <p className="shrink-0 text-[1.25rem]">{formatPrice(line.unitPrice * line.quantity)}</p>
             </div>
           </li>
         ))}
       </ul>
-      <dl className="mt-5 space-y-3 border-t border-brand-burgundy/15 pt-5 text-[0.9375rem]">
+      <dl className="mt-5 space-y-3 border-t border-brand-burgundy/15 pt-5 text-[1.25rem]">
         <div className="flex justify-between">
           <dt>{sq.cart.subtotal}</dt>
           <dd>{formatPrice(subtotal)}</dd>
@@ -49,12 +49,12 @@ export function OrderSummary({ lines, subtotal, shipping, total }: OrderSummaryP
           <dt>{sq.cart.shippingCourier}</dt>
           <dd>{formatPrice(shipping)}</dd>
         </div>
-        <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-lg">
+        <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-[1.25rem]">
           <dt>{sq.cart.total}</dt>
           <dd>{formatPrice(total)}</dd>
         </div>
       </dl>
-      <p className="mt-2 text-[0.75rem] text-brand-mauve">{sq.cart.totalNote}</p>
+      <p className="mt-2 text-[1rem] text-brand-mauve">{sq.cart.totalNote}</p>
     </div>
   );
 }

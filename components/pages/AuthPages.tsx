@@ -39,7 +39,7 @@ function useReturnNavigation() {
 function SwitchLink({ text, label, href }: { text: string; label: string; href: string }) {
   const router = useRouter();
   return (
-    <p className="mt-8 text-center text-[0.875rem]">
+    <p className="mt-8 text-center text-[1.25rem]">
       {text}{" "}
       <Link
         href={href}
@@ -165,7 +165,7 @@ export function ForgotPasswordPage() {
             {t.forgot.submit}
           </SubmitButton>
           <p className="text-center">
-            <Link href={routes.login} className="label link-underline text-[0.6875rem]">
+            <Link href={routes.login} className="label link-underline text-[0.8125rem]">
               {t.forgot.back}
             </Link>
           </p>

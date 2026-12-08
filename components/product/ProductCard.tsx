@@ -37,15 +37,15 @@ export function ProductCard({
             </div>
           )}
           {soldOut && (
-            <span className="absolute bottom-3 left-3 bg-brand-cream/90 px-2.5 py-1 text-[0.625rem] tracking-[0.16em] uppercase">
+            <span className="absolute bottom-3 left-3 bg-brand-cream/90 px-2.5 py-1 text-[1rem] tracking-[0.16em] uppercase">
               {sq.product.soldOut}
             </span>
           )}
         </div>
 
         <div className="mt-3 pr-8 lg:mt-4">
-          <h3 className="text-[0.9375rem] leading-snug lg:text-base">{product.name}</h3>
-          <Price price={product.price} salePrice={product.salePrice} className="mt-1 text-sm lg:text-[0.9375rem]" />
+          <h3 className="text-[1.0625rem] leading-snug lg:text-[1.0625rem]">{product.name}</h3>
+          <Price price={product.price} salePrice={product.salePrice} className="mt-1 text-[1.25rem] lg:text-[1.25rem]" />
         </div>
       </Link>
 

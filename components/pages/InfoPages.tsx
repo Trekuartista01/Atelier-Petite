@@ -17,11 +17,11 @@ const t = sq.info;
 export function SizeGuidePage() {
   return (
     <InfoPageLayout current={routes.sizeGuide} eyebrow={t.sizeGuide.eyebrow} title={t.sizeGuide.title} intro={t.sizeGuide.intro}>
-      <h2 className="mb-6 text-[1.375rem] leading-snug lg:text-[1.625rem]">{t.sizeGuide.tableHeading}</h2>
+      <h2 className="mb-6 text-[1.5rem] leading-snug lg:text-[1.75rem]">{t.sizeGuide.tableHeading}</h2>
       <SizeGuideTable />
       <div className="mt-14 grid gap-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <MeasureTips />
-        <p className="text-[0.9375rem] leading-[1.8] text-brand-mauve sm:pt-8">{t.sizeGuide.help}</p>
+        <p className="text-[1.25rem] leading-[1.8] text-brand-mauve sm:pt-8">{t.sizeGuide.help}</p>
       </div>
     </InfoPageLayout>
   );
@@ -35,17 +35,17 @@ export async function ShippingPage() {
   return (
     <InfoPageLayout current={routes.shipping} eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
       <section aria-labelledby="shipping-methods" className="mb-14">
-        <h2 id="shipping-methods" className="text-[1.375rem] leading-snug lg:text-[1.625rem]">
+        <h2 id="shipping-methods" className="text-[1.5rem] leading-snug lg:text-[1.75rem]">
           {s.tableHeading}
         </h2>
         <span aria-hidden className="mt-4 block h-px w-6 bg-brand-rose" />
         <div className="-mx-5 mt-6 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-        <table className="w-full border-collapse text-left text-[0.875rem]">
+        <table className="w-full border-collapse text-left text-[1.25rem]">
           <caption className="sr-only">{s.tableCaption}</caption>
           <thead>
             <tr className="border-b border-brand-burgundy/30">
               {columns.map((c) => (
-                <th key={c} scope="col" className="py-3 pr-4 text-[0.6875rem] font-semibold tracking-[0.1em] uppercase last:pr-0">
+                <th key={c} scope="col" className="py-3 pr-4 text-[1rem] font-semibold tracking-[0.1em] uppercase last:pr-0">
                   {c}
                 </th>
               ))}
@@ -63,7 +63,7 @@ export async function ShippingPage() {
           </tbody>
         </table>
         </div>
-        <p className="mt-5 text-[0.9375rem] text-brand-mauve italic">{s.feeNote}</p>
+        <p className="mt-5 text-[1.25rem] text-brand-mauve italic">{s.feeNote}</p>
       </section>
       <InfoSections sections={s.sections} />
     </InfoPageLayout>
@@ -89,7 +89,7 @@ export function FaqPage() {
       <div className="space-y-14">
         {s.groups.map((g, gi) => (
           <section key={g.title} aria-labelledby={`faq-group-${gi}`}>
-            <h2 id={`faq-group-${gi}`} className="mb-4 text-[1.375rem] leading-snug lg:text-[1.625rem]">
+            <h2 id={`faq-group-${gi}`} className="mb-4 text-[1.5rem] leading-snug lg:text-[1.75rem]">
               {g.title}
             </h2>
             <Accordion
@@ -101,7 +101,7 @@ export function FaqPage() {
                   <>
                     <p className="text-brand-burgundy/85">{item.a}</p>
                     {"link" in item && (
-                      <Link href={routes[item.link]} className="label link-underline mt-4 inline-block text-[0.6875rem]">
+                      <Link href={routes[item.link]} className="label link-underline mt-4 inline-block text-[0.8125rem]">
                         {t.links[item.link]}
                       </Link>
                     )}
@@ -143,10 +143,10 @@ export function CookiePolicyPage() {
     <InfoPageLayout current={routes.cookies} eyebrow={s.eyebrow} title={s.title} intro={s.intro} updated={s.updated}>
       <InfoSections sections={s.sections} />
       <section aria-labelledby="cookie-manage" className="mt-12 border-t border-brand-burgundy/15 pt-10">
-        <h2 id="cookie-manage" className="text-[1.375rem] leading-snug">
+        <h2 id="cookie-manage" className="text-[1.5rem] leading-snug">
           {s.manageTitle}
         </h2>
-        <p className="mt-3 text-[0.9375rem] text-brand-burgundy/85">{s.manageBody}</p>
+        <p className="mt-3 text-[1.25rem] text-brand-burgundy/85">{s.manageBody}</p>
         <CookieSettingsButton className={buttonClasses("primary", "mt-6")} />
       </section>
     </InfoPageLayout>

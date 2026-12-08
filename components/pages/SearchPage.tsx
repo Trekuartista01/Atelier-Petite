@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { sq } from "@/content/sq";
+import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { getProducts } from "@/lib/data";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -14,13 +15,13 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 function Suggestions() {
   return (
     <div className="mt-10 text-center">
-      <p className="eyebrow text-[0.6875rem] text-brand-mauve">{t.suggestionsLabel}</p>
+      <p className="eyebrow text-[1rem] text-brand-mauve">{t.suggestionsLabel}</p>
       <ul className="mt-4 flex flex-wrap justify-center gap-2">
         {t.suggestions.map((s) => (
           <li key={s}>
             <Link
               href={`${routes.search}?q=${encodeURIComponent(s)}`}
-              className="inline-block border border-brand-burgundy/25 px-4 py-2 text-[0.875rem] transition-colors duration-300 hover:border-brand-burgundy hover:bg-brand-burgundy hover:text-brand-cream"
+              className="inline-block border border-brand-burgundy/25 px-4 py-2 text-[1.25rem] transition-colors duration-300 hover:border-brand-burgundy hover:bg-brand-burgundy hover:text-brand-cream"
             >
               {s}
             </Link>
@@ -41,7 +42,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
       <>
         <div className="container-site">
           <SearchForm autoFocus />
-          <p className="mt-6 text-center text-[0.9375rem] text-brand-mauve">{t.prompt}</p>
+          <p className="mt-6 text-center text-[1.25rem] text-brand-mauve">{t.prompt}</p>
           <Suggestions />
         </div>
       </>
@@ -57,10 +58,10 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
       </div>
       <section aria-labelledby="search-results" style={{ "--intro-delay": "0.15s" } as React.CSSProperties} className="intro container-site mt-14 lg:mt-20">
         <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-brand-burgundy/15 pb-4">
-          <h2 id="search-results" className="text-[1.375rem] leading-snug lg:text-[1.75rem]">
+          <h2 id="search-results" className="text-[1.5rem] leading-snug lg:text-[1.875rem]">
             {products.length ? t.resultsFor(query) : t.empty.title(query)}
           </h2>
-          <p className="shrink-0 text-[0.8125rem] text-brand-mauve" role="status">
+          <p className="shrink-0 text-[1.25rem] text-brand-mauve" role="status">
             {t.count(products.length)}
           </p>
         </div>
@@ -68,7 +69,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
           <ProductGrid products={products} />
         ) : (
           <div className="py-6 text-center">
-            <p className="text-[0.9375rem] text-brand-mauve">{t.empty.body}</p>
+            <p className="text-[1.25rem] text-brand-mauve">{t.empty.body}</p>
             <Suggestions />
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <ButtonLink href={routes.shop}>{t.empty.shop}</ButtonLink>
@@ -87,7 +88,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
 export function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="pt-12 pb-20 lg:pt-20 lg:pb-28">
-      <h1 className="mb-10 text-center text-[2.25rem] leading-[1.1] lg:mb-14 lg:text-[3.25rem]">{t.title}</h1>
+      <RevealText as="h1" text={t.title} className="mb-10 text-center text-[2.5rem] leading-[1.1] lg:mb-14 lg:text-[3.5rem]" />
       <Suspense
         fallback={
           <div className="container-site">

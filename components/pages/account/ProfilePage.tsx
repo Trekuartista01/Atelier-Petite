@@ -92,7 +92,7 @@ export function ProfilePage() {
   return (
     <div className="space-y-16">
       <AccountSection title={t.title}>
-        <p className="mb-6 text-[0.8125rem] text-brand-mauve">{t.memberSince(formatDate(user.createdAt))}</p>
+        <p className="mb-6 text-[1.25rem] text-brand-mauve">{t.memberSince(formatDate(user.createdAt))}</p>
         <form onSubmit={handleSubmit(onSubmit)} onChange={() => setNotice(null)} noValidate className="max-w-xl space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField label={f.firstName} autoComplete="given-name" error={errors.firstName?.message} {...register("firstName")} />
@@ -110,10 +110,10 @@ export function ProfilePage() {
       </AccountSection>
 
       <section aria-labelledby="danger-title" className="max-w-xl border border-brand-burgundy/20 p-6 sm:p-8">
-        <h2 id="danger-title" className="text-xl">
+        <h2 id="danger-title" className="text-[1.375rem]">
           {t.dangerTitle}
         </h2>
-        <p className="mt-3 text-[0.875rem] leading-relaxed text-brand-mauve">{t.dangerBody}</p>
+        <p className="mt-3 text-[1.25rem] leading-relaxed text-brand-mauve">{t.dangerBody}</p>
         <TextField
           wrapperClassName="mt-6"
           label={t.deleteWordLabel(t.deleteWord)}
@@ -130,7 +130,7 @@ export function ProfilePage() {
           type="button"
           onClick={() => setConfirmOpen(true)}
           disabled={!wordTyped || deleting}
-          className="label mt-6 h-11 border border-brand-burgundy px-6 text-[0.6875rem] font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-brand-burgundy"
+          className="label mt-6 h-11 border border-brand-burgundy px-6 text-[0.8125rem] font-semibold transition-colors hover:bg-brand-burgundy hover:text-brand-cream disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-brand-burgundy"
         >
           {t.dangerTitle}
         </button>

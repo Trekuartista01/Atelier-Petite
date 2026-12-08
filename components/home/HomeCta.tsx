@@ -3,6 +3,7 @@ import { routes } from "@/lib/routes";
 import { Bow } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 const t = sq.homeCta;
 
@@ -19,10 +20,8 @@ export function HomeCta() {
       <div className="container-site">
         <Reveal className="border border-brand-rose px-6 pt-11 pb-20 lg:pb-[5.5rem]">
           <Bow className="mx-auto h-[3.75rem] w-auto fill-brand-burgundy" />
-          <p className="mt-12 text-[0.9375rem] text-brand-mauve">{t.eyebrow}</p>
-          <h2 id="home-cta-title" className="mt-7 text-[2.25rem] leading-[1.15] lg:text-[2.625rem]">
-            {t.title}
-          </h2>
+          <p className="mt-12 text-[1.25rem] text-brand-mauve">{t.eyebrow}</p>
+          <RevealText as="h2" id="home-cta-title" text={t.title} className="mt-7 text-[2.5rem] leading-[1.15] lg:text-[2.875rem]" />
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href={routes.shop}>{t.primary}</ButtonLink>
             <ButtonLink href={routes.contact} variant="outline">

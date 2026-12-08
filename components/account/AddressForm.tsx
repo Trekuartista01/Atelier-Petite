@@ -91,7 +91,7 @@ export function AddressForm({ initial, submitLabel = sq.account.addresses.save, 
       <div className="flex flex-wrap gap-3 pt-2">
         <SubmitButton pending={isSubmitting}>{submitLabel}</SubmitButton>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="label h-12 px-6 text-[0.6875rem] font-semibold underline-offset-4 hover:underline">
+          <button type="button" onClick={onCancel} className="label h-12 px-6 text-[0.8125rem] font-semibold underline-offset-4 hover:underline">
             {sq.common.cancel}
           </button>
         )}

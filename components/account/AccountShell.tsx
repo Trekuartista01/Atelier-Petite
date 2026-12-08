@@ -5,6 +5,7 @@ import { Suspense, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { PiSignOutLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { useAuth, useSignOut } from "@/hooks/useAuth";
 
@@ -37,7 +38,7 @@ function AccountNav({ pathname }: { pathname: string | null }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`label block border-b-2 px-3 py-3 text-[0.6875rem] whitespace-nowrap transition-colors lg:border-b-0 lg:border-l-2 lg:px-4 ${
+                className={`label block border-b-2 px-3 py-3 text-[0.8125rem] whitespace-nowrap transition-colors lg:border-b-0 lg:border-l-2 lg:px-4 ${
                   active ? "border-brand-burgundy font-semibold" : "border-transparent text-brand-burgundy/70 hover:text-brand-burgundy"
                 }`}
               >
@@ -82,7 +83,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   if (status === "loading" || !user) {
     return (
       <div className="container-site py-24 text-center" aria-busy="true">
-        <p className="text-sm text-brand-mauve">{sq.account.loading}</p>
+        <p className="text-[1.25rem] text-brand-mauve">{sq.account.loading}</p>
       </div>
     );
   }
@@ -92,13 +93,13 @@ function Shell({ children }: { children: React.ReactNode }) {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 lg:mb-14">
         <div>
           <p className="eyebrow text-brand-mauve">{sq.account.title}</p>
-          <h1 className="mt-3 text-[2rem] leading-tight lg:text-[2.75rem]">{sq.account.greeting(user.firstName)}</h1>
+          <RevealText as="h1" text={sq.account.greeting(user.firstName)} className="mt-3 text-[2.125rem] leading-tight lg:text-[3rem]" />
         </div>
         {/* Sign out sits in the header so it is visible on every screen size (the nav scrolls sideways on mobile). */}
         <button
           type="button"
           onClick={logout}
-          className="label inline-flex h-11 items-center gap-2 border border-brand-burgundy/30 px-5 text-[0.6875rem] font-semibold transition-colors duration-300 hover:border-brand-burgundy hover:bg-brand-burgundy hover:text-brand-cream"
+          className="label inline-flex h-11 items-center gap-2 border border-brand-burgundy/30 px-5 text-[0.8125rem] font-semibold transition-colors duration-300 hover:border-brand-burgundy hover:bg-brand-burgundy hover:text-brand-cream"
         >
           <PiSignOutLight className="h-4 w-4" aria-hidden />
           {sq.account.nav.logout}
@@ -128,7 +129,7 @@ export function AccountSection({ title, action, children }: { title: string; act
   return (
     <section>
       <div className="mb-6 flex items-end justify-between gap-4 border-b border-brand-burgundy/15 pb-4 lg:mb-8">
-        <h2 className="text-[1.5rem] leading-tight lg:text-[1.875rem]">{title}</h2>
+        <h2 className="text-[1.625rem] leading-tight lg:text-[2rem]">{title}</h2>
         {action}
       </div>
       {children}

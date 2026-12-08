@@ -32,8 +32,8 @@ export function CartPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="py-10 text-center">
-            <p className="text-xl">{sq.cart.empty}</p>
-            <p className="mt-2 text-[0.9375rem] text-brand-mauve">{sq.cart.emptyBody}</p>
+            <p className="text-[1.375rem]">{sq.cart.empty}</p>
+            <p className="mt-2 text-[1.25rem] text-brand-mauve">{sq.cart.emptyBody}</p>
             <ButtonLink href={routes.shop} className="mt-8">
               {sq.cart.continueShopping}
             </ButtonLink>
@@ -53,10 +53,10 @@ export function CartPage() {
 
             <aside aria-labelledby="cart-summary-title" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
               <div className="bg-brand-blush/50 p-6 sm:p-8">
-                <h2 id="cart-summary-title" className="eyebrow text-[0.75rem]">
+                <h2 id="cart-summary-title" className="eyebrow text-[1rem]">
                   {sq.cart.summary}
                 </h2>
-                <dl className="mt-6 space-y-3 text-[0.9375rem]">
+                <dl className="mt-6 space-y-3 text-[1.25rem]">
                   <div className="flex justify-between">
                     <dt>{sq.cart.subtotal}</dt>
                     <dd>{formatPrice(subtotal)}</dd>
@@ -65,12 +65,12 @@ export function CartPage() {
                     <dt>{sq.cart.shippingCourier}</dt>
                     <dd>{formatPrice(shipping)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-lg">
+                  <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-[1.25rem]">
                     <dt>{sq.cart.total}</dt>
                     <dd>{formatPrice(total)}</dd>
                   </div>
                 </dl>
-                <p className="mt-2 text-[0.75rem] text-brand-mauve">{sq.cart.totalNote}</p>
+                <p className="mt-2 text-[1rem] text-brand-mauve">{sq.cart.totalNote}</p>
                 <ButtonLink href={routes.checkout} className="mt-6 w-full">
                   {sq.cart.checkout}
                 </ButtonLink>

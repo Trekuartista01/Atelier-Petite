@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 interface PageHeaderProps {
   eyebrow?: string;
@@ -17,11 +18,14 @@ export function PageHeader({ eyebrow, title, titleAccent, intro, align = "center
     <header className={`container-site pt-12 pb-10 lg:pt-20 lg:pb-14 ${centered ? "text-center" : ""} ${className}`}>
       <Reveal immediate>
         {eyebrow && <p className="eyebrow mb-4 text-brand-mauve">{eyebrow}</p>}
-        <h1 className="text-[2.25rem] leading-[1.1] lg:text-[3.25rem]">
-          {title}
-          {titleAccent && <em className="text-brand-mauve"> {titleAccent}</em>}
-        </h1>
-        {intro && <p className={`mt-5 max-w-[42rem] ${centered ? "mx-auto" : ""} text-[0.9375rem] leading-[1.75] text-brand-mauve lg:text-base`}>{intro}</p>}
+        <RevealText as="h1" text={title} accent={titleAccent} accentClassName="text-brand-mauve" className="text-[2.5rem] leading-[1.1] lg:text-[3.5rem]" />
+        {intro && (
+          <RevealText
+            text={intro}
+            delay={0.25}
+            className={`mt-5 max-w-[42rem] ${centered ? "mx-auto" : ""} text-[1.0625rem] leading-[1.75] text-brand-mauve lg:text-[1.0625rem]`}
+          />
+        )}
       </Reveal>
     </header>
   );

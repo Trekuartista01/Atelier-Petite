@@ -18,14 +18,14 @@ interface FilterPanelProps {
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-b border-brand-burgundy/15 py-6 first:pt-0">
-      <legend className="eyebrow float-left mb-4 w-full text-[0.6875rem]">{title}</legend>
+      <legend className="eyebrow float-left mb-4 w-full text-[1rem]">{title}</legend>
       <div className="clear-both">{children}</div>
     </fieldset>
   );
 }
 
 const chip =
-  "inline-flex min-h-10 min-w-[3.25rem] cursor-pointer items-center justify-center border px-3 text-[0.8125rem] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy";
+  "inline-flex min-h-10 min-w-[3.25rem] cursor-pointer items-center justify-center border px-3 text-[1.25rem] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy";
 
 function RadioRow({
   name,
@@ -39,7 +39,7 @@ function RadioRow({
   onSelect: () => void;
 }) {
   return (
-    <label className="group flex cursor-pointer items-center gap-3 py-1.5 text-[0.9375rem]">
+    <label className="group flex cursor-pointer items-center gap-3 py-1.5 text-[1.25rem]">
       <input type="radio" name={name} checked={checked} onChange={onSelect} onClick={checked ? onSelect : undefined} className="peer sr-only" />
       <span
         aria-hidden

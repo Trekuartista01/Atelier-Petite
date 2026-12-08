@@ -35,7 +35,7 @@ export function AddressesPage() {
         <button
           type="button"
           onClick={() => setEditing({ mode: "new" })}
-          className="label inline-flex shrink-0 items-center gap-2 text-[0.6875rem] font-semibold"
+          className="label inline-flex shrink-0 items-center gap-2 text-[0.8125rem] font-semibold"
           aria-haspopup="dialog"
         >
           <PiPlusLight className="h-4 w-4" aria-hidden />
@@ -49,34 +49,34 @@ export function AddressesPage() {
         </div>
       )}
       {sorted.length === 0 ? (
-        <p className="py-6 text-[0.9375rem] text-brand-mauve">{t.empty}</p>
+        <p className="py-6 text-[1.25rem] text-brand-mauve">{t.empty}</p>
       ) : (
         <ul className="grid gap-5 md:grid-cols-2">
           {sorted.map((a) => (
             <li key={a.id} className={`flex flex-col border p-6 ${a.isDefault ? "border-brand-burgundy" : "border-brand-burgundy/20"}`}>
               <div className="flex items-start justify-between gap-4">
-                <p className="text-[0.9375rem]">{a.fullName}</p>
-                {a.isDefault && <span className="bg-brand-blush px-2.5 py-1 text-[0.625rem] tracking-[0.14em] uppercase">{t.default}</span>}
+                <p className="text-[1.25rem]">{a.fullName}</p>
+                {a.isDefault && <span className="bg-brand-blush px-2.5 py-1 text-[1rem] tracking-[0.14em] uppercase">{t.default}</span>}
               </div>
-              <address className="mt-3 flex-1 text-[0.875rem] leading-relaxed text-brand-burgundy/80 not-italic">
+              <address className="mt-3 flex-1 text-[1.25rem] leading-relaxed text-brand-burgundy/80 not-italic">
                 {a.street}
                 <br />
                 {a.postalCode ? `${a.postalCode} ` : ""}
                 {a.city}
                 <br />
                 {a.phone}
-                {a.notes && <span className="mt-2 block text-[0.8125rem] text-brand-mauve">{a.notes}</span>}
+                {a.notes && <span className="mt-2 block text-[1.25rem] text-brand-mauve">{a.notes}</span>}
               </address>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-brand-burgundy/10 pt-4">
-                <button type="button" onClick={() => setEditing({ mode: "edit", address: a })} className="label link-underline text-[0.6875rem]">
+                <button type="button" onClick={() => setEditing({ mode: "edit", address: a })} className="label link-underline text-[0.8125rem]">
                   {sq.common.edit}
                 </button>
                 {!a.isDefault && (
-                  <button type="button" onClick={() => void setDefault(a.id).catch(() => setFailed(true))} className="label link-underline text-[0.6875rem]">
+                  <button type="button" onClick={() => void setDefault(a.id).catch(() => setFailed(true))} className="label link-underline text-[0.8125rem]">
                     {t.setDefault}
                   </button>
                 )}
-                <button type="button" onClick={() => setToDelete(a)} className="label link-underline text-[0.6875rem] text-brand-mauve">
+                <button type="button" onClick={() => setToDelete(a)} className="label link-underline text-[0.8125rem] text-brand-mauve">
                   {sq.common.delete}
                 </button>
               </div>

@@ -9,6 +9,7 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 /** /produkt/[slug]: catalog detail page. */
 export async function SinglePageOfProduct({ slug }: { slug: string }) {
@@ -35,7 +36,7 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
 
       <div className="container-site pt-5 pb-20 lg:pt-8 lg:pb-28">
         <nav aria-label={sq.product.breadcrumb} className="mb-5 lg:mb-8">
-          <ol className="flex flex-wrap items-center gap-x-2 text-[0.75rem] text-brand-mauve">
+          <ol className="flex flex-wrap items-center gap-x-2 text-[1rem] text-brand-mauve">
             <li>
               <Link href={routes.home} className="hover:text-brand-burgundy">
                 {sq.nav.home}
@@ -80,9 +81,7 @@ export async function SinglePageOfProduct({ slug }: { slug: string }) {
         <section aria-labelledby="related-title" className="rise-on-view border-t border-brand-burgundy/15 py-16 lg:py-24">
           <div className="container-site">
             <Reveal>
-              <h2 id="related-title" className="text-[1.75rem] leading-tight lg:text-[2.5rem]">
-                {sq.product.related}
-              </h2>
+              <RevealText as="h2" id="related-title" text={sq.product.related} className="text-[1.875rem] leading-tight lg:text-[2.75rem]" />
             </Reveal>
             <ProductGrid products={related} className="mt-10 lg:mt-12" />
           </div>

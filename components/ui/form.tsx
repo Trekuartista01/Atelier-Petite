@@ -10,7 +10,7 @@ import { sq } from "@/content/sq";
  */
 
 const control =
-  "h-12 w-full border bg-brand-cream px-4 text-[0.9375rem] text-brand-burgundy placeholder:text-brand-mauve/70 transition-colors duration-300 focus:border-brand-burgundy focus:outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-burgundy disabled:opacity-50";
+  "h-12 w-full border bg-brand-cream px-4 text-[1.25rem] text-brand-burgundy placeholder:text-brand-mauve/70 transition-colors duration-300 focus:border-brand-burgundy focus:outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-burgundy disabled:opacity-50";
 
 const borderFor = (error?: string) => (error ? "border-brand-mauve" : "border-brand-burgundy/30 hover:border-brand-burgundy/60");
 
@@ -27,18 +27,18 @@ interface FieldShellProps {
 function FieldShell({ id, label, error, hint, optional, children, className = "" }: FieldShellProps) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-[0.8125rem]">
+      <label htmlFor={id} className="mb-2 block text-[1.25rem]">
         {label}
         {optional && <span className="ml-1 text-brand-mauve">({sq.common.optional})</span>}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-[0.75rem] text-brand-mauve">
+        <p id={`${id}-hint`} className="mt-1.5 text-[1rem] text-brand-mauve">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-[0.8125rem] text-brand-mauve" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 text-[1.25rem] text-brand-mauve" role="alert">
           {error}
         </p>
       )}
@@ -174,7 +174,7 @@ export function CheckboxField({ label, error, className = "", ...props }: Checkb
   const id = useId();
   return (
     <div className={className}>
-      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-[0.875rem] leading-snug">
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-[1.25rem] leading-snug">
         <input
           id={id}
           type="checkbox"
@@ -186,7 +186,7 @@ export function CheckboxField({ label, error, className = "", ...props }: Checkb
         <span>{label}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 pl-8 text-[0.8125rem] text-brand-mauve" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 pl-8 text-[1.25rem] text-brand-mauve" role="alert">
           {error}
         </p>
       )}
@@ -216,7 +216,7 @@ export function SubmitButton({
 /** Small brand-tinted notice (success / form-level error). */
 export function FormNotice({ tone = "info", children }: { tone?: "info" | "error"; children: React.ReactNode }) {
   return (
-    <p role={tone === "error" ? "alert" : "status"} className={`px-4 py-3 text-[0.875rem] ${tone === "error" ? "bg-brand-pink/60" : "bg-brand-blush"}`}>
+    <p role={tone === "error" ? "alert" : "status"} className={`px-4 py-3 text-[1rem] ${tone === "error" ? "bg-brand-pink/60" : "bg-brand-blush"}`}>
       {children}
     </p>
   );

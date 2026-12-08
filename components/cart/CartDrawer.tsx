@@ -33,7 +33,7 @@ export function CartDrawer() {
       footer={
         !empty && (
           <div>
-            <dl className="space-y-1.5 text-[0.9375rem]">
+            <dl className="space-y-1.5 text-[1.25rem]">
               <div className="flex items-baseline justify-between">
                 <dt>{sq.cart.subtotal}</dt>
                 <dd>{formatPrice(subtotal)}</dd>
@@ -44,10 +44,10 @@ export function CartDrawer() {
               </div>
               <div className="flex items-baseline justify-between border-t border-brand-burgundy/15 pt-2">
                 <dt>{sq.cart.total}</dt>
-                <dd className="text-lg">{formatPrice(subtotal + shipping)}</dd>
+                <dd className="text-[1.25rem]">{formatPrice(subtotal + shipping)}</dd>
               </div>
             </dl>
-            <p className="mt-1 text-[0.75rem] text-brand-mauve">{sq.cart.totalNote}</p>
+            <p className="mt-1 text-[1rem] text-brand-mauve">{sq.cart.totalNote}</p>
             <div className="mt-4 grid gap-2">
               <ButtonLink href={routes.checkout} onNavigate={close} className="w-full">
                 {sq.cart.checkout}
@@ -62,8 +62,8 @@ export function CartDrawer() {
     >
       {empty ? (
         <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-          <p className="text-xl">{sq.cart.empty}</p>
-          <p className="mt-2 text-[0.9375rem] text-brand-mauve">{sq.cart.emptyBody}</p>
+          <p className="text-[1.375rem]">{sq.cart.empty}</p>
+          <p className="mt-2 text-[1.25rem] text-brand-mauve">{sq.cart.emptyBody}</p>
           <ButtonLink href={routes.shop} onNavigate={close} className="mt-8">
             {sq.cart.continueShopping}
           </ButtonLink>

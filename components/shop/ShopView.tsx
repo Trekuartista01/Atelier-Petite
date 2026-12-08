@@ -79,7 +79,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
                   type="button"
                   aria-pressed={active}
                   onClick={() => update({ ...optimistic, kategoria: c.slug })}
-                  className={`label h-10 border px-4 text-[0.6875rem] whitespace-nowrap transition-colors duration-300 ${
+                  className={`label h-10 border px-4 text-[0.8125rem] whitespace-nowrap transition-colors duration-300 ${
                     active ? "border-brand-burgundy bg-brand-burgundy text-brand-cream" : "border-brand-burgundy/25 hover:border-brand-burgundy"
                   }`}
                 >
@@ -96,25 +96,25 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="label inline-flex h-10 items-center gap-2 text-[0.6875rem] font-semibold lg:hidden"
+          className="label inline-flex h-10 items-center gap-2 text-[0.8125rem] font-semibold lg:hidden"
           aria-haspopup="dialog"
         >
           <PiSlidersHorizontalLight className="h-5 w-5" aria-hidden />
           {sq.shop.filtersWithCount(activeCount)}
         </button>
-        <p className="hidden text-sm text-brand-mauve lg:block" aria-live="polite">
+        <p className="hidden text-[1.25rem] text-brand-mauve lg:block" aria-live="polite">
           {isPending ? sq.shop.updating : sq.shop.results(products.length)}
         </p>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="shop-sort" className="label hidden text-[0.6875rem] text-brand-mauve sm:block">
+          <label htmlFor="shop-sort" className="label hidden text-[0.8125rem] text-brand-mauve sm:block">
             {sq.shop.sort.label}
           </label>
           <select
             id="shop-sort"
             value={optimistic.rendit}
             onChange={(e) => update({ ...optimistic, rendit: e.target.value as SortSlug })}
-            className="h-10 cursor-pointer border border-brand-burgundy/25 bg-brand-cream pr-8 pl-3 text-sm hover:border-brand-burgundy"
+            className="h-10 cursor-pointer border border-brand-burgundy/25 bg-brand-cream pr-8 pl-3 text-[1.25rem] hover:border-brand-burgundy"
           >
             <option value="te-rejat">{sq.shop.sort.newest}</option>
             <option value="cmimi-rritje">{sq.shop.sort.priceAscLabel}</option>
@@ -132,13 +132,13 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
               type="button"
               onClick={p.remove}
               aria-label={sq.shop.removeFilter(p.label)}
-              className="inline-flex h-8 items-center gap-2 bg-brand-blush px-3 text-[0.8125rem] transition-colors hover:bg-brand-pink"
+              className="inline-flex h-8 items-center gap-2 bg-brand-blush px-3 text-[1.25rem] transition-colors hover:bg-brand-pink"
             >
               {p.label}
               <PiXLight className="h-3.5 w-3.5" aria-hidden />
             </button>
           ))}
-          <button type="button" onClick={clearFilters} className="label link-underline ml-2 text-[0.6875rem]">
+          <button type="button" onClick={clearFilters} className="label link-underline ml-2 text-[0.8125rem]">
             {sq.shop.clearFilters}
           </button>
         </div>
@@ -157,7 +157,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
           <h2 id="shop-results-title" className="sr-only">
             {sq.shop.results(products.length)}
           </h2>
-          <p className="mb-6 text-sm text-brand-mauve lg:hidden" aria-live="polite">
+          <p className="mb-6 text-[1.25rem] text-brand-mauve lg:hidden" aria-live="polite">
             {sq.shop.results(products.length)}
           </p>
           <div className={`transition-opacity duration-500 ${isPending ? "opacity-50" : "opacity-100"}`}>
@@ -165,14 +165,14 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
               <ProductGrid products={products} layout="with-sidebar" />
             ) : catalogueEmpty ? (
               <div className="py-20 text-center">
-                <h2 className="text-2xl">{sq.shop.comingSoon.title}</h2>
-                <p className="mt-3 text-[0.9375rem] text-brand-mauve">{sq.shop.comingSoon.body}</p>
+                <h2 className="text-[1.625rem]">{sq.shop.comingSoon.title}</h2>
+                <p className="mt-3 text-[1.25rem] text-brand-mauve">{sq.shop.comingSoon.body}</p>
               </div>
             ) : (
               <div className="py-20 text-center">
-                <h2 className="text-2xl">{sq.shop.empty.title}</h2>
-                <p className="mt-3 text-[0.9375rem] text-brand-mauve">{sq.shop.empty.body}</p>
-                <button type="button" onClick={() => update(emptyShopState)} className="label link-underline mt-6 text-[0.6875rem] font-semibold">
+                <h2 className="text-[1.625rem]">{sq.shop.empty.title}</h2>
+                <p className="mt-3 text-[1.25rem] text-brand-mauve">{sq.shop.empty.body}</p>
+                <button type="button" onClick={() => update(emptyShopState)} className="label link-underline mt-6 text-[0.8125rem] font-semibold">
                   {sq.shop.clearFilters}
                 </button>
               </div>
@@ -190,7 +190,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
         footer={
           <div className="flex items-center gap-4">
             {activeCount > 0 && (
-              <button type="button" onClick={clearFilters} className="label link-underline shrink-0 text-[0.6875rem]">
+              <button type="button" onClick={clearFilters} className="label link-underline shrink-0 text-[0.8125rem]">
                 {sq.shop.clearFilters}
               </button>
             )}

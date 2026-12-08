@@ -25,7 +25,7 @@ export function ProductImage({ src, alt, sizes, priority, className = "" }: Prod
     return (
       <div className={`absolute inset-0 flex flex-col items-center justify-center gap-3 ${placeholderTone(src)} ${className}`}>
         <Bow className="h-8 w-auto fill-brand-rose/70" />
-        <span className="text-[0.625rem] tracking-[0.2em] text-brand-mauve uppercase">{sq.product.photoSoon}</span>
+        <span className="text-[1rem] tracking-[0.2em] text-brand-mauve uppercase">{sq.product.photoSoon}</span>
         <span className="sr-only">{alt}</span>
       </div>
     );

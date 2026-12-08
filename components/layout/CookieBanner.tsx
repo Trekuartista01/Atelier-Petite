@@ -31,10 +31,10 @@ function Toggle({
   return (
     <div className="flex items-start justify-between gap-4 py-3">
       <div>
-        <label htmlFor={id} className="text-[0.9375rem]">
+        <label htmlFor={id} className="text-[1.25rem]">
           {label}
         </label>
-        <p id={`${id}-desc`} className="mt-1 text-[0.8125rem] leading-snug text-brand-mauve">
+        <p id={`${id}-desc`} className="mt-1 text-[1.25rem] leading-snug text-brand-mauve">
           {description}
         </p>
       </div>
@@ -102,7 +102,7 @@ export function CookieBanner() {
             <h2 id={titleId} className="eyebrow text-brand-mauve">
               {sq.cookies.title}
             </h2>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed">
+            <p className="mt-3 text-[1.25rem] leading-relaxed">
               {sq.cookies.body}{" "}
               <Link href={routes.cookies} className="underline underline-offset-4 hover:no-underline">
                 {sq.cookies.policyLink}
@@ -157,7 +157,7 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setShowSettings(true)}
-                  className="tap-target label link-underline mx-auto block text-[0.6875rem]"
+                  className="tap-target label link-underline mx-auto block text-[0.8125rem]"
                 >
                   {sq.cookies.settings}
                 </button>

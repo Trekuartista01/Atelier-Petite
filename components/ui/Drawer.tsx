@@ -66,7 +66,7 @@ export function Drawer({ open, onClose, title, side = "right", footer, children,
             transition={{ duration: 0.55, ease }}
           >
             <div className="flex shrink-0 items-center justify-between border-b border-brand-burgundy/15 px-5 py-4 sm:px-7 sm:py-5">
-              <h2 id={titleId} className="eyebrow text-[0.75rem]">
+              <h2 id={titleId} className="eyebrow text-[1rem]">
                 {title}
               </h2>
               <button

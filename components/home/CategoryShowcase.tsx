@@ -4,6 +4,7 @@ import { PiArrowRightLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 
 const t = sq.home.categories;
 
@@ -14,12 +15,10 @@ export function CategoryShowcase() {
       <div className="container-site w-full">
         <Reveal className="flex items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-[0.625rem]">{t.eyebrow}</p>
-            <h2 id="categories-title" className="mt-3 text-[1.875rem] leading-tight lg:text-[2.625rem]">
-              {t.title}
-            </h2>
+            <p className="eyebrow text-[1rem]">{t.eyebrow}</p>
+            <RevealText as="h2" id="categories-title" text={t.title} className="mt-3 text-[2rem] leading-tight lg:text-[2.875rem]" />
           </div>
-          <Link href={routes.shop} className="tap-target label mb-2 shrink-0 border-b border-brand-burgundy pb-1.5 text-[0.6875rem] font-semibold transition-colors duration-300 hover:border-brand-mauve hover:text-brand-mauve">
+          <Link href={routes.shop} className="tap-target label mb-2 shrink-0 border-b border-brand-burgundy pb-1.5 text-[0.8125rem] font-semibold transition-colors duration-300 hover:border-brand-mauve hover:text-brand-mauve">
             {t.seeAll}
           </Link>
         </Reveal>
@@ -47,8 +46,8 @@ export function CategoryShowcase() {
               />
 
               <div className="absolute inset-x-0 bottom-0 px-7 pb-10 text-brand-cream">
-                <h3 className="text-[1.375rem] leading-tight tracking-[0.06em] uppercase">{card.title}</h3>
-                <span className="mt-2.5 flex items-center gap-3 text-[0.625rem] tracking-[0.16em] uppercase">
+                <h3 className="text-[1.5rem] leading-tight tracking-[0.06em] uppercase">{card.title}</h3>
+                <span className="mt-2.5 flex items-center gap-3 text-[1rem] tracking-[0.16em] uppercase">
                   {card.subtitle}
                   <PiArrowRightLight className="h-3.5 w-3.5 transition-transform duration-500 ease-[var(--ease-soft)] group-hover:translate-x-1" aria-hidden />
                 </span>

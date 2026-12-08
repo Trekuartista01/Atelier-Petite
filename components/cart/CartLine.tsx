@@ -30,18 +30,18 @@ export function CartLine({ item, onNavigate, size = "sm" }: { item: CartItem; on
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link href={href} onNavigate={onNavigate} className={`leading-snug hover:underline ${size === "lg" ? "text-base sm:text-lg" : "text-[0.9375rem]"}`}>
+            <Link href={href} onNavigate={onNavigate} className={`leading-snug hover:underline ${size === "lg" ? "text-[1.25rem] sm:text-[1.25rem]" : "text-[1.25rem]"}`}>
               {item.name}
             </Link>
-            <p className="mt-1 text-[0.8125rem] text-brand-mauve">
+            <p className="mt-1 text-[1.25rem] text-brand-mauve">
               {sq.cart.size}: {item.sizeLabel}
             </p>
           </div>
-          <p className="shrink-0 text-[0.9375rem]">{formatPrice(item.unitPrice * item.quantity)}</p>
+          <p className="shrink-0 text-[1.25rem]">{formatPrice(item.unitPrice * item.quantity)}</p>
         </div>
 
         {item.quantity > 1 && (
-          <p className="mt-1 text-[0.75rem] text-brand-mauve">
+          <p className="mt-1 text-[1rem] text-brand-mauve">
             {formatPrice(item.unitPrice)} / {sq.cart.each}
           </p>
         )}
@@ -58,7 +58,7 @@ export function CartLine({ item, onNavigate, size = "sm" }: { item: CartItem; on
             type="button"
             onClick={() => removeItem(item.variantId)}
             aria-label={sq.cart.removeItem(item.name, item.sizeLabel)}
-            className="label link-underline text-[0.6875rem]"
+            className="label link-underline text-[0.8125rem]"
           >
             {sq.cart.remove}
           </button>

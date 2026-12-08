@@ -28,7 +28,7 @@ export function QuantityStepper({ value, min = 1, max, onChange, disabled, label
       >
         <PiMinusLight className="h-4 w-4" aria-hidden />
       </button>
-      <output className="w-7 text-center text-[0.9375rem]" aria-live="polite">
+      <output className="w-7 text-center text-[1.25rem]" aria-live="polite">
         {value}
       </output>
       <button

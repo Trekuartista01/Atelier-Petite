@@ -5,6 +5,7 @@ import { formatDate } from "@/lib/format";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 import type { NavLink } from "@/components/layout/navigation";
 
 const t = sq.info;
@@ -36,11 +37,11 @@ interface InfoPageLayoutProps {
 function NavGroup({ heading, links, current }: { heading: string; links: NavLink[]; current: string }) {
   return (
     <div>
-      <h2 className="eyebrow text-[0.6875rem] text-brand-mauve">{heading}</h2>
+      <h2 className="eyebrow text-[1rem] text-brand-mauve">{heading}</h2>
       <ul className="mt-4 space-y-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} aria-current={l.href === current ? "page" : undefined} className="link-underline text-[0.9375rem] aria-[current=page]:text-brand-mauve">
+            <Link href={l.href} aria-current={l.href === current ? "page" : undefined} className="link-underline text-[1.25rem] aria-[current=page]:text-brand-mauve">
               {l.label}
             </Link>
           </li>
@@ -63,12 +64,12 @@ export function InfoPageLayout({ current, eyebrow, title, intro, updated, childr
           </nav>
 
           <div className="min-w-0">
-            {updated && <p className="mb-10 text-[0.8125rem] text-brand-mauve italic">{t.lastUpdated(formatDate(updated))}</p>}
+            {updated && <p className="mb-10 text-[1.25rem] text-brand-mauve italic">{t.lastUpdated(formatDate(updated))}</p>}
             {children}
 
             <Reveal className="mt-16 bg-brand-blush px-6 py-10 text-center sm:px-10">
-              <h2 className="text-[1.5rem] leading-tight">{t.stillQuestions.title}</h2>
-              <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-brand-mauve">{t.stillQuestions.body}</p>
+              <RevealText as="h2" text={t.stillQuestions.title} className="text-[1.625rem] leading-tight" />
+              <RevealText text={t.stillQuestions.body} delay={0.2} className="mx-auto mt-3 max-w-md text-[1.25rem] leading-relaxed text-brand-mauve" />
               <ButtonLink href={routes.contact} variant="outline" className="mt-6">
                 {t.stillQuestions.cta}
               </ButtonLink>
@@ -92,9 +93,9 @@ export function InfoSections({ sections }: { sections: readonly InfoSection[] })
     <div className="space-y-12">
       {sections.map((s) => (
         <section key={s.heading}>
-          <h2 className="text-[1.375rem] leading-snug lg:text-[1.625rem]">{s.heading}</h2>
+          <RevealText as="h2" text={s.heading} className="text-[1.5rem] leading-snug lg:text-[1.75rem]" />
           <span aria-hidden className="mt-4 block h-px w-6 bg-brand-rose" />
-          <div className="mt-5 max-w-[48rem] space-y-4 text-[0.9375rem] leading-[1.85] text-brand-burgundy/85">
+          <div className="mt-5 max-w-[48rem] space-y-4 text-[1.25rem] leading-[1.85] text-brand-burgundy/85">
             {s.body.map((p) => (
               <p key={p}>{p}</p>
             ))}

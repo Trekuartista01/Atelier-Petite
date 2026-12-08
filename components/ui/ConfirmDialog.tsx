@@ -45,10 +45,10 @@ export function ConfirmDialog({ open, title, body, confirmLabel, onConfirm, onCa
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h2 id={titleId} className="text-2xl leading-tight">
+            <h2 id={titleId} className="text-[1.625rem] leading-tight">
               {title}
             </h2>
-            <p id={bodyId} className="mt-3 text-[0.9375rem] leading-relaxed text-brand-mauve">
+            <p id={bodyId} className="mt-3 text-[1.25rem] leading-relaxed text-brand-mauve">
               {body}
             </p>
             <div className="mt-8 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

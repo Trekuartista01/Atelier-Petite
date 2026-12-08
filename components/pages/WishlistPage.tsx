@@ -36,8 +36,8 @@ export function WishlistPage({ catalog }: { catalog: Product[] }) {
   if (products.length === 0) {
     return (
       <div className="py-10 text-center">
-        <p className="text-xl">{sq.wishlist.empty}</p>
-        <p className="mt-2 text-[0.9375rem] text-brand-mauve">{sq.wishlist.emptyBody}</p>
+        <p className="text-[1.375rem]">{sq.wishlist.empty}</p>
+        <p className="mt-2 text-[1.25rem] text-brand-mauve">{sq.wishlist.emptyBody}</p>
         <ButtonLink href={routes.shop} className="mt-8">
           {sq.cart.continueShopping}
         </ButtonLink>
@@ -48,10 +48,10 @@ export function WishlistPage({ catalog }: { catalog: Product[] }) {
   return (
     <div>
       <div className="mb-8 flex items-center justify-between border-b border-brand-burgundy/15 pb-4">
-        <p className="text-sm text-brand-mauve" aria-live="polite">
+        <p className="text-[1.25rem] text-brand-mauve" aria-live="polite">
           {sq.wishlist.count(products.length)}
         </p>
-        <button type="button" onClick={clear} className="label link-underline text-[0.6875rem]">
+        <button type="button" onClick={clear} className="label link-underline text-[0.8125rem]">
           {sq.wishlist.clear}
         </button>
       </div>

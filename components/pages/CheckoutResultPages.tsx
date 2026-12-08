@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { PiWarningCircleLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
+import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { formatDate, formatPrice } from "@/lib/format";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -50,22 +51,22 @@ export function CheckoutSuccessPage() {
       <Reveal immediate className="text-center">
         <Bow className="mx-auto h-8 w-auto fill-brand-rose" />
         <p className="eyebrow mt-6 text-brand-mauve">{t.success.eyebrow}</p>
-        <h1 className="mt-3 text-[2.5rem] leading-[1.1] lg:text-[3.5rem]">{t.success.title}</h1>
-        <p className="mx-auto mt-5 max-w-[36rem] text-[0.9375rem] leading-relaxed text-brand-burgundy/80" role="status">
+        <RevealText as="h1" text={t.success.title} className="mt-3 text-[2.75rem] leading-[1.1] lg:text-[3.75rem]" />
+        <p className="mx-auto mt-5 max-w-[36rem] text-[1.25rem] leading-relaxed text-brand-burgundy/80" role="status">
           {shown ? t.success.bodyWithEmail(shown.contactEmail) : t.success.body}
         </p>
         {/* Cash-on-delivery variant: nothing has been charged yet. */}
         {cod && (
           <div className="mx-auto mt-6 max-w-[36rem] border-y border-brand-burgundy/15 py-4">
-            <p className="text-[1.125rem]">{t.success.cod}</p>
-            <p className="mt-1 text-[0.8125rem] text-brand-mauve">{t.success.codAmount(formatPrice(shown.total))}</p>
+            <p className="text-[1.25rem]">{t.success.cod}</p>
+            <p className="mt-1 text-[1.25rem] text-brand-mauve">{t.success.codAmount(formatPrice(shown.total))}</p>
           </div>
         )}
         {shown && (
           <p className="mt-8 inline-flex flex-col items-center gap-1 border border-brand-burgundy/20 px-8 py-4">
-            <span className="eyebrow text-[0.6875rem] text-brand-mauve">{t.success.orderNumber}</span>
-            <span className="text-[1.375rem] tracking-[0.06em]">{shown.orderNumber}</span>
-            <span className="text-[0.75rem] text-brand-mauve">{formatDate(shown.createdAt)}</span>
+            <span className="eyebrow text-[1rem] text-brand-mauve">{t.success.orderNumber}</span>
+            <span className="text-[1.5rem] tracking-[0.06em]">{shown.orderNumber}</span>
+            <span className="text-[1rem] text-brand-mauve">{formatDate(shown.createdAt)}</span>
           </p>
         )}
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
@@ -79,7 +80,7 @@ export function CheckoutSuccessPage() {
       {shown && (
         <section aria-labelledby="success-details" className="mt-16 grid gap-10 border-t border-brand-burgundy/15 pt-12 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-14 lg:gap-24">
           <div className="min-w-0">
-            <h2 id="success-details" className="eyebrow mb-6 text-[0.75rem]">
+            <h2 id="success-details" className="eyebrow mb-6 text-[1rem]">
               {t.success.details}
             </h2>
             <OrderSummary
@@ -96,9 +97,9 @@ export function CheckoutSuccessPage() {
               total={shown.total}
             />
           </div>
-          <dl className="space-y-6 text-[0.875rem] leading-relaxed">
+          <dl className="space-y-6 text-[1.25rem] leading-relaxed">
             <div>
-              <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.shipTo}</dt>
+              <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.shipTo}</dt>
               <dd>
                 <address className="not-italic">
                   {shown.shippingAddress.fullName}
@@ -113,7 +114,7 @@ export function CheckoutSuccessPage() {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.review.method}</dt>
+              <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.review.method}</dt>
               <dd>
                 {t.delivery.courier}
                 <br />
@@ -121,7 +122,7 @@ export function CheckoutSuccessPage() {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2 text-[0.6875rem] text-brand-mauve">{t.success.paymentMethod}</dt>
+              <dt className="eyebrow mb-2 text-[1rem] text-brand-mauve">{t.success.paymentMethod}</dt>
               <dd>
                 {sq.payment.methods[shown.paymentMethod]}
                 <br />
@@ -145,8 +146,8 @@ export function CheckoutFailedPage() {
       <Reveal immediate className="text-center">
         <PiWarningCircleLight className="mx-auto h-10 w-10 text-brand-mauve" aria-hidden />
         <p className="eyebrow mt-6 text-brand-mauve">{t.failed.eyebrow}</p>
-        <h1 className="mt-3 text-[2.25rem] leading-[1.1] lg:text-[3rem]">{t.failed.title}</h1>
-        <p className="mx-auto mt-5 max-w-[36rem] text-[0.9375rem] leading-relaxed text-brand-burgundy/80" role="alert">
+        <RevealText as="h1" text={t.failed.title} className="mt-3 text-[2.5rem] leading-[1.1] lg:text-[3.25rem]" />
+        <p className="mx-auto mt-5 max-w-[36rem] text-[1.25rem] leading-relaxed text-brand-burgundy/80" role="alert">
           {t.failed.body}
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
@@ -155,11 +156,11 @@ export function CheckoutFailedPage() {
             {t.failed.switchToCod}
           </ButtonLink>
         </div>
-        <p className="mx-auto mt-4 max-w-[30rem] text-[0.8125rem] text-brand-mauve">{t.failed.switchToCodNote}</p>
-        <Link href={routes.cart} className="label link-underline mt-8 inline-block text-[0.6875rem]">
+        <p className="mx-auto mt-4 max-w-[30rem] text-[1.25rem] text-brand-mauve">{t.failed.switchToCodNote}</p>
+        <Link href={routes.cart} className="label link-underline mt-8 inline-block text-[0.8125rem]">
           {t.failed.backToCart}
         </Link>
-        <p className="mt-10 text-[0.8125rem] text-brand-mauve">
+        <p className="mt-10 text-[1.25rem] text-brand-mauve">
           {t.failed.help}{" "}
           <Link href={routes.contact} className="underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
             {t.failed.contact}

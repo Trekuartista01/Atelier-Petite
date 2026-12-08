@@ -75,7 +75,7 @@ export function HeaderBar({ pathname }: { pathname: string | null }) {
                       <Link
                         href={link.href}
                         aria-current={active ? "page" : undefined}
-                        className={`label link-underline text-[0.75rem] whitespace-nowrap ${active ? "font-semibold" : ""}`}
+                        className={`label link-underline text-[0.875rem] whitespace-nowrap ${active ? "font-semibold" : ""}`}
                       >
                         {link.label}
                       </Link>

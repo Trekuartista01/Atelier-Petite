@@ -63,7 +63,7 @@ export function WishlistDrawer() {
           </ButtonLink>
         ) : (
           <div>
-            <p className="text-[0.8125rem] leading-relaxed text-brand-mauve">{t.guestNote}</p>
+            <p className="text-[1.25rem] leading-relaxed text-brand-mauve">{t.guestNote}</p>
             <ButtonLink href={loginHref} onNavigate={close} variant="outline" className="mt-4 w-full">
               {t.login}
             </ButtonLink>
@@ -73,8 +73,8 @@ export function WishlistDrawer() {
     >
       {ids.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-          <p className="text-xl">{t.empty}</p>
-          <p className="mt-2 text-[0.9375rem] text-brand-mauve">{t.emptyBody}</p>
+          <p className="text-[1.375rem]">{t.empty}</p>
+          <p className="mt-2 text-[1.25rem] text-brand-mauve">{t.emptyBody}</p>
           <ButtonLink href={routes.shop} onNavigate={close} className="mt-8">
             {sq.cart.continueShopping}
           </ButtonLink>
@@ -94,10 +94,10 @@ export function WishlistDrawer() {
               </Link>
               <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <Link href={routes.product(item.slug)} onNavigate={close} className="text-[0.9375rem] leading-snug hover:underline">
+                  <Link href={routes.product(item.slug)} onNavigate={close} className="text-[1.25rem] leading-snug hover:underline">
                     {item.name}
                   </Link>
-                  <Price price={item.price} salePrice={item.salePrice} className="mt-1 text-[0.875rem]" />
+                  <Price price={item.price} salePrice={item.salePrice} className="mt-1 text-[1.25rem]" />
                 </div>
                 <button
                   type="button"

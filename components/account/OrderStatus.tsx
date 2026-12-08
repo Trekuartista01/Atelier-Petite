@@ -6,7 +6,7 @@ import type { Order, OrderStatus, PaymentStatus } from "@/types/shop";
 /** The normal fulfilment path; cancelled is a terminal side-state. Payment is tracked separately (PaymentStatus). */
 const FLOW: OrderStatus[] = ["e_re", "ne_pergatitje", "e_derguar", "e_dorezuar"];
 
-const badge = "inline-flex h-7 items-center px-3 text-[0.625rem] tracking-[0.14em] whitespace-nowrap uppercase";
+const badge = "inline-flex h-7 items-center px-3 text-[0.75rem] tracking-[0.14em] whitespace-nowrap uppercase";
 
 /** Fulfilment status badge. */
 export function StatusBadge({ status }: { status: OrderStatus }) {
@@ -34,13 +34,13 @@ export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
 export function PaymentInfo({ order }: { order: Pick<Order, "paymentMethod" | "paymentStatus"> }) {
   const t = sq.account.orders;
   return (
-    <dl className="space-y-4 text-[0.9375rem]">
+    <dl className="space-y-4 text-[1.25rem]">
       <div>
-        <dt className="text-[0.75rem] text-brand-mauve">{t.paymentMethod}</dt>
+        <dt className="text-[1rem] text-brand-mauve">{t.paymentMethod}</dt>
         <dd className="mt-1">{sq.payment.methods[order.paymentMethod]}</dd>
       </div>
       <div>
-        <dt className="text-[0.75rem] text-brand-mauve">{t.paymentStatus}</dt>
+        <dt className="text-[1rem] text-brand-mauve">{t.paymentStatus}</dt>
         <dd className="mt-1.5">
           <PaymentStatusBadge status={order.paymentStatus} />
         </dd>
@@ -77,8 +77,8 @@ export function StatusTimeline({ order }: { order: Order }) {
               {done && <PiCheckLight className="h-3.5 w-3.5" />}
             </span>
             <div className="-mt-0.5">
-              <p className={done ? "text-[0.9375rem]" : "text-[0.9375rem] text-brand-burgundy/45"}>{sq.account.orderStatus[step]}</p>
-              {at && <p className="mt-0.5 text-[0.75rem] text-brand-mauve">{formatDate(at)}</p>}
+              <p className={done ? "text-[1.25rem]" : "text-[1.25rem] text-brand-burgundy/45"}>{sq.account.orderStatus[step]}</p>
+              {at && <p className="mt-0.5 text-[1rem] text-brand-mauve">{formatDate(at)}</p>}
             </div>
           </li>
         );

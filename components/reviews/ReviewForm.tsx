@@ -41,7 +41,7 @@ export function ReviewForm({ productId }: { productId: string }) {
 
   if (!user) {
     return (
-      <p className="text-[0.9375rem] text-brand-mauve">
+      <p className="text-[1.25rem] text-brand-mauve">
         {t.form.loginPrompt}{" "}
         <Link href={`${routes.login}?kthehu=${encodeURIComponent(`${pathname}#vleresimet`)}`} className="font-semibold text-brand-burgundy underline underline-offset-4">
           {t.form.login}
@@ -75,9 +75,9 @@ export function ReviewForm({ productId }: { productId: string }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-xl space-y-5">
-      <h3 className="text-[1.25rem]">{t.form.title}</h3>
+      <h3 className="text-[1.375rem]">{t.form.title}</h3>
       <fieldset aria-describedby={errors.rating ? `${ratingId}-error` : undefined}>
-        <legend className="mb-2 text-[0.8125rem]">{t.form.rating}</legend>
+        <legend className="mb-2 text-[1.25rem]">{t.form.rating}</legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer p-1 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-brand-burgundy">
@@ -95,7 +95,7 @@ export function ReviewForm({ productId }: { productId: string }) {
           ))}
         </div>
         {errors.rating && (
-          <p id={`${ratingId}-error`} role="alert" className="mt-1.5 text-[0.8125rem] text-brand-mauve">
+          <p id={`${ratingId}-error`} role="alert" className="mt-1.5 text-[1.25rem] text-brand-mauve">
             {errors.rating.message}
           </p>
         )}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { sq } from "@/content/sq";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
 import type { Banner as BannerData } from "@/types/shop";
 
 /**
@@ -35,7 +36,7 @@ export function Banner({ banner, nextSectionId }: { banner: BannerData; nextSect
 
         <a
           href={`#${nextSectionId}`}
-          className="label absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.6875rem] font-semibold lg:flex"
+          className="label absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.8125rem] font-semibold lg:flex"
           aria-label={sq.home.banner.scrollCueLabel}
         >
           {sq.home.banner.scrollCue}
@@ -56,14 +57,19 @@ function BannerCopy({ banner, headingId }: { banner: BannerData; headingId: stri
     <div className="container-site">
       <div className="max-w-[34rem]">
         <Reveal immediate delay={0.1}>
-          <h1 id={headingId} className="text-[2.5rem] leading-[1.08] uppercase sm:text-5xl lg:text-[4rem] lg:leading-[1.12]">
-            {banner.title}
-            {banner.titleAccent && <span className="block text-brand-mauve">{banner.titleAccent}</span>}
-          </h1>
+          <RevealText
+            as="h1"
+            id={headingId}
+            text={banner.title}
+            accent={banner.titleAccent}
+            accentAs="span"
+            accentClassName="block text-brand-mauve"
+            className="text-[2.75rem] leading-[1.08] uppercase sm:text-[3.25rem] lg:text-[4.25rem] lg:leading-[1.12]"
+          />
         </Reveal>
         {banner.body && (
           <Reveal immediate delay={0.25}>
-            <p className="mt-5 max-w-[26rem] text-base leading-[1.75] lg:mt-7 lg:text-[1.0625rem]">{banner.body}</p>
+            <RevealText text={banner.body} delay={0.3} className="mt-5 max-w-[26rem] text-[1.25rem] leading-[1.75] lg:mt-7 lg:text-[1.25rem]" />
           </Reveal>
         )}
         <Reveal immediate delay={0.4}>
