@@ -18,15 +18,16 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
       <span aria-hidden className="scallop-down absolute inset-x-0 top-0 [--scallop-color:var(--color-brand-cream)]" />
       <span aria-hidden className="scallop-up absolute inset-x-0 bottom-0 [--scallop-color:var(--color-brand-cream)]" />
 
-      <div className="container-site grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,43.25rem)] lg:gap-16 lg:pl-[6.3rem] lg:pr-[5.5rem]">
+      {/* Both columns grow with the screen so no wide gap opens between copy and images */}
+      <div className="container-site grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:pl-[6.3rem] lg:pr-[5.5rem] xl:gap-20">
         <Reveal>
-          {collection.eyebrow && <p className="eyebrow text-[0.75rem] text-brand-cream lg:text-[0.8125rem]">{collection.eyebrow}</p>}
-          <h2 id="featured-title" className="mt-4 text-[3.25rem] leading-[1.05] sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5rem]">
+          {collection.eyebrow && <p className="eyebrow text-[0.75rem] text-brand-cream lg:text-[0.875rem] xl:text-[0.9375rem]">{collection.eyebrow}</p>}
+          <h2 id="featured-title" className="mt-4 text-[3.25rem] leading-[1.05] sm:text-[3.75rem] lg:text-[5rem] xl:text-[6rem] 2xl:text-[6.75rem]">
             {collection.name}
             {collection.nameAccent && <em className="block text-brand-pink">{collection.nameAccent}</em>}
           </h2>
-          <p className="mt-7 max-w-[28rem] text-[1rem] leading-[1.85] text-brand-cream lg:text-[1.125rem]">{collection.description}</p>
-          <p className="mt-11 text-[0.75rem] tracking-[0.2em] text-brand-blush/80 uppercase">
+          <p className="mt-7 max-w-[32rem] text-[1rem] leading-[1.85] text-brand-cream lg:text-[1.25rem] xl:max-w-[38rem] xl:text-[1.375rem]">{collection.description}</p>
+          <p className="mt-11 text-[0.75rem] tracking-[0.2em] text-brand-blush/80 uppercase lg:text-[0.8125rem] xl:text-[0.875rem]">
             {sq.common.models(productCount)}
             {collection.season && (
               <>
@@ -40,11 +41,11 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
           </ButtonLink>
         </Reveal>
 
-        <Reveal delay={0.15} className="relative">
+        <Reveal delay={0.15} className="relative w-full lg:max-w-[60rem] lg:justify-self-end">
           <div className="grid grid-cols-2 overflow-hidden rounded-[3.5rem] lg:rounded-[7rem]">
             {images.map((img) => (
               <div key={img.src} className="relative aspect-[346/255]">
-                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 346px, 50vw" className="object-cover" />
+                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) min(30vw, 480px), 50vw" className="object-cover" />
               </div>
             ))}
           </div>

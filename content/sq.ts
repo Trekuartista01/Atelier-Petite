@@ -205,7 +205,7 @@ export const sq = {
       title: "Bli sipas kategorisë",
       seeAll: "Shiko të gjitha",
       cards: [
-        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/model-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq" },
+        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/model-red-tweed-portrait.png", alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje" },
         { title: "Koleksioni i ri", subtitle: "Dimër 2025", href: "/koleksionet/the-winter-edit", image: "/images/detail-blush-knit.jpg", alt: "Detaj i kardiganit të thurur rozë me volan" },
         { title: "Raste të veçanta", subtitle: "Veshje për ceremoni", href: "/koleksionet/raste-te-vecanta", image: "/images/detail-black-tweed.jpg", alt: "Detaj i fustanit tweed të zi me kopsa perlash" },
       ],

@@ -19,7 +19,7 @@ export function Welcome({ id }: { id: string }) {
           <div className="flex flex-col items-center motion-reduce:pt-16 motion-reduce:lg:pt-10">
             <Bow className="h-10 w-auto fill-brand-cream lg:h-12" />
             <p className="eyebrow mt-8 text-[0.8125rem] font-normal text-brand-pink lg:mt-12">{t.eyebrow}</p>
-            <h2 id={`${id}-title`} className="mt-6 max-w-[46rem] text-[1.75rem] leading-[1.3] sm:text-4xl lg:mt-8 lg:text-[2.75rem] lg:leading-[1.25]">
+            <h2 id={`${id}-title`} className="mt-6 max-w-[54rem] text-[2rem] leading-[1.3] sm:text-[2.5rem] lg:mt-8 lg:text-[3.25rem] lg:leading-[1.2] xl:text-[3.5rem]">
               {t.titleStart} <em className="text-brand-pink">{t.titleAccent}</em>
             </h2>
           </div>
