@@ -116,6 +116,8 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
   const captcha = useCaptcha();
   const [error, setError] = useState<"captcha" | "tooMany" | "generic" | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  /** The email already belongs to an account (e.g. one made with Google): no new account, no email is sent. */
+  const [existing, setExisting] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -149,13 +151,33 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
       if (error.code === "captcha_failed") return setError("captcha");
       if (isRateLimited(error.code)) return setError("tooMany");
       if (error.code === "weak_password") return setFieldError("password", { message: t.reset.weak });
-      // An existing email gets the same "check your email" answer as a new one.
-      if (error.code !== "user_already_exists" && error.code !== "email_exists") return setError("generic");
+      if (error.code === "user_already_exists" || error.code === "email_exists") return setExisting(data.email);
+      return setError("generic");
     }
+    // An email that already has a confirmed account: Supabase creates nothing and sends no email, and answers with a
+    // stand-in user that has no identities. Say so, instead of "check your email" for an email that never comes.
+    if (result?.user && (result.user.identities?.length ?? 0) === 0) return setExisting(data.email);
     // Email confirmation switched off in Supabase: signed in straight away.
     if (result?.session) return onSuccess();
     setSentTo(data.email);
   };
+
+  if (existing) {
+    return (
+      <div className="space-y-5 text-center" role="status">
+        <h2 className="text-[1.5rem]">{t.register.existsTitle}</h2>
+        <p className="text-[1.25rem] leading-relaxed text-brand-mauve">{t.register.exists(existing)}</p>
+        <div className="flex flex-col items-center gap-3 pt-1">
+          <Link href={routes.forgotPassword} className="label link-underline tap-target text-[0.8125rem] font-semibold">
+            {t.register.existsForgot}
+          </Link>
+          <Link href={routes.login} className="label link-underline tap-target text-[0.8125rem] text-brand-mauve">
+            {t.register.existsLogin}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (sentTo) {
     return (

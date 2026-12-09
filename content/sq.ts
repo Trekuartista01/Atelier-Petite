@@ -536,6 +536,11 @@ export const sq = {
       checkEmailTitle: "Kontrolloni email-in",
       checkEmail: (email: string) =>
         `Ju dërguam një lidhje konfirmimi te ${email}. Hapni atë për të aktivizuar llogarinë, pastaj hyni.`,
+      existsTitle: "Ky email ka tashmë një llogari",
+      exists: (email: string) =>
+        `Me ${email} është krijuar tashmë një llogari, ndoshta me Google. Hyni me butonin „Vazhdo me Google” më sipër, ose vendosni një fjalëkalim për të hyrë edhe me email.`,
+      existsForgot: "Vendos një fjalëkalim",
+      existsLogin: "Hyr me email dhe fjalëkalim",
     },
     forgot: {
       title: "Harrova fjalëkalimin",

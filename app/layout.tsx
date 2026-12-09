@@ -51,9 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="sq" className={`${baskerville.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-brand-cream text-brand-burgundy">
         <MotionProvider>
-          <Suspense>
-            <ScrollToTopOnNavigation />
-          </Suspense>
+          <ScrollToTopOnNavigation />
           <ShopSettingsProvider>
             <a
               href="#main"
