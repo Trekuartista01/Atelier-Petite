@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PiXLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
-import { useDialog } from "@/hooks/useDialog";
+import { useDialog, useScrollLock } from "@/hooks/useDialog";
 
 type Side = "right" | "left" | "bottom";
 
@@ -38,10 +38,19 @@ const offscreen: Record<Side, { x?: string; y?: string }> = {
 export function Drawer({ open, onClose, title, side = "right", footer, children, className = "" }: DrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  useDialog(open, onClose, ref);
+  useDialog(open, onClose, ref, { lockScroll: false });
+  // Scroll stays locked until the panel has finished sliding out: unlocking at the start brings the scrollbar
+  // back mid-animation, which shifts the page and the closing panel sideways (looked like it closed twice).
+  const [exiting, setExiting] = useState(false);
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (wasOpen.current && !open) setExiting(true);
+    wasOpen.current = open;
+  }, [open]);
+  useScrollLock(open || exiting);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => setExiting(false)}>
       {open && (
         <div className="fixed inset-0 z-[60]">
           <motion.div

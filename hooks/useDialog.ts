@@ -7,6 +7,19 @@ const FOCUSABLE =
 
 let scrollLocks = 0;
 
+/** Locks page scroll while `active` (shared counter, so overlapping overlays don't unlock each other). */
+export function useScrollLock(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    scrollLocks += 1;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      scrollLocks = Math.max(0, scrollLocks - 1);
+      if (scrollLocks === 0) document.documentElement.style.overflow = "";
+    };
+  }, [active]);
+}
+
 /**
  * Shared behaviour for overlays (mobile menu, drawers, modals):
  * Escape to close, focus trapped inside, page scroll locked,
@@ -57,18 +70,11 @@ export function useDialog(
 
     document.addEventListener("keydown", onKeyDown);
 
-    if (lockScroll) {
-      scrollLocks += 1;
-      document.documentElement.style.overflow = "hidden";
-    }
-
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      if (lockScroll) {
-        scrollLocks = Math.max(0, scrollLocks - 1);
-        if (scrollLocks === 0) document.documentElement.style.overflow = "";
-      }
       previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [open, containerRef, lockScroll]);
+  }, [open, containerRef]);
+
+  useScrollLock(open && lockScroll);
 }

@@ -6,7 +6,9 @@ import { HeroVideo } from "./HeroVideo";
 import type { Banner as BannerData } from "@/types/shop";
 
 /** The hero is a short looping video (twirling tulle skirt); its first frame is the poster and the LCP image. */
-const HERO_VIDEO = "/videos/hero-twirl.mp4";
+const HERO_VIDEO = "/videos/hero-twirl.mp4"; // 1920×1080, ~2.2 MB
+/** Portrait phones only see a slice of the frame: an 810×1080 crop of it (same 60% framing), ~1.5 MB. */
+const HERO_VIDEO_MOBILE = "/videos/hero-twirl-mobile.mp4";
 const HERO_POSTER = "/images/hero-twirl-poster.jpg";
 
 /**
@@ -28,7 +30,7 @@ export function Banner({ banner }: { banner: BannerData }) {
           // Mobile: centre on the skirt. Desktop: anchored left, which keeps the girl as far right of the copy as the frame allows.
           className="object-cover object-[60%_center] lg:object-left"
         />
-        <HeroVideo src={HERO_VIDEO} className="absolute inset-0 h-full w-full object-cover object-[60%_center] lg:object-left" />
+        <HeroVideo src={HERO_VIDEO} mobileSrc={HERO_VIDEO_MOBILE} className="absolute inset-0 h-full w-full object-cover object-[60%_center] lg:object-left" />
         {/* Soft cream wash on the left for legibility of the copy (desktop) */}
         <div
           aria-hidden
