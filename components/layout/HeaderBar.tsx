@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import { PiListLight, PiMagnifyingGlassLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
@@ -14,33 +14,47 @@ import { isActive, mainNav } from "./navigation";
 
 /**
  * Header bar. `pathname` is null in the Suspense fallback (unknown during prerender).
- * On the homepage (desktop only) it is transparent over the Banner and turns solid on scroll.
- * On mobile it stays solid: the narrow hero crop puts the girl right under the logo.
+ * On the homepage it is transparent over the hero ([data-hero] in Banner) and fills in
+ * once the page has scrolled past half of the hero.
  */
+function pastHalfHero(y: number) {
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (!hero) return y > 24;
+  const top = hero.getBoundingClientRect().top + y;
+  return y > top + hero.offsetHeight / 2;
+}
+
 export function HeaderBar({ pathname }: { pathname: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(pastHalfHero(y)));
 
   const overBanner = pathname === routes.home;
+  // Opening the page part-way down (reload, back) has no scroll event yet.
+  useEffect(() => {
+    if (!overBanner) return;
+    const raf = requestAnimationFrame(() => setScrolled(pastHalfHero(window.scrollY)));
+    return () => cancelAnimationFrame(raf);
+  }, [overBanner]);
   const transparent = overBanner && !scrolled && !searchOpen;
 
   return (
     <header
       // Negative margin on the homepage lets the Banner slide under the sticky header.
-      className={`sticky top-0 z-50 ${overBanner ? "lg:-mb-[var(--header-h)]" : ""}`}
+      className={`sticky top-0 z-50 ${overBanner ? "-mb-[var(--header-h)]" : ""}`}
     >
       <div
-        className={`border-b transition-[background-color,border-color] duration-500 ease-[var(--ease-soft)] ${
+        // While transparent, a soft cream fade (::before) keeps the logo and links legible over the video.
+        className={`relative border-b transition-[background-color,border-color] duration-500 ease-[var(--ease-soft)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[160%] before:bg-gradient-to-b before:from-brand-cream/85 before:via-brand-cream/45 before:to-transparent before:transition-opacity before:duration-500 ${transparent ? "before:opacity-100" : "before:opacity-0"} ${
           transparent
-            ? "border-brand-burgundy/15 bg-brand-cream lg:border-transparent lg:bg-transparent"
+            ? "border-transparent bg-transparent"
             : "border-brand-burgundy/15 bg-brand-cream"
         }`}
       >
-        <div className="container-site grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+        <div className="container-site relative grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
           {/* Left: menu + search (mobile) / main nav (desktop) */}
           <div className="flex items-center justify-self-start">
             <div className="-ml-2.5 flex items-center xl:hidden">

@@ -17,7 +17,7 @@ const HERO_POSTER = "/images/hero-twirl-poster.jpg";
 export function Banner({ banner }: { banner: BannerData }) {
   return (
     <section aria-labelledby="banner-title" className="relative bg-brand-cream">
-      <div className="relative h-[68svh] min-h-[26rem] w-full overflow-hidden lg:h-[calc(100svh-2.5rem)] lg:max-h-[60rem] lg:min-h-[44rem]">
+      <div data-hero className="relative h-[calc(68svh+var(--header-h))] min-h-[30rem] w-full overflow-hidden lg:h-[calc(100svh-2.5rem)] lg:max-h-[60rem] lg:min-h-[44rem]">
         <Image
           src={HERO_POSTER}
           alt={banner.imageAlt}
