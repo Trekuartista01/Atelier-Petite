@@ -2,7 +2,7 @@ import { sq } from "@/content/sq";
 
 const t = sq.sizeGuideTable;
 
-/** Size chart from 12 months to 10 years (age → tops and skirts sizes). Used in the PDP drawer and on /udhezuesi-i-madhesive. */
+/** Size chart from 12 months to 10 years (age → tops size). Used in the PDP drawer and on /udhezuesi-i-madhesive. */
 export function SizeGuideTable({ highlight }: { highlight?: string }) {
   return (
     <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
@@ -10,7 +10,7 @@ export function SizeGuideTable({ highlight }: { highlight?: string }) {
         <caption className="sr-only">{t.tableCaption}</caption>
         <thead>
           <tr className="border-b border-brand-burgundy/30">
-            {[t.columns.age, t.columns.tops, t.columns.skirts].map((c) => (
+            {[t.columns.age, t.columns.tops].map((c) => (
               <th key={c} scope="col" className="py-3 pr-3 align-bottom text-[1rem] leading-snug font-semibold tracking-[0.1em] uppercase last:pr-0 sm:pr-4 sm:text-[1rem]">
                 {c}
               </th>
@@ -25,8 +25,7 @@ export function SizeGuideTable({ highlight }: { highlight?: string }) {
                 <th scope="row" className="py-3 pr-3 pl-0 font-normal whitespace-nowrap sm:pr-4">
                   {row.age}
                 </th>
-                <td className="py-3 pr-3 text-brand-burgundy/80 sm:pr-4">{row.tops}</td>
-                <td className="py-3 text-brand-burgundy/80">{row.skirts}</td>
+                <td className="py-3 text-brand-burgundy/80">{row.tops}</td>
               </tr>
             );
           })}
