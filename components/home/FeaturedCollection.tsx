@@ -1,15 +1,15 @@
-import Image from "next/image";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { Bow } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { FeaturedGallery } from "@/components/home/FeaturedGallery";
 import { RevealText } from "@/components/ui/RevealText";
 import type { Collection } from "@/types/shop";
 
 /**
  * "The Winter Edit" on a rose band with scalloped top and bottom edges:
- * copy left, a 2×2 detail grid with large rounded corners right, the bow sitting on its centre.
+ * copy left, a 2×2 detail grid with large rounded corners right, divided by cream lines with the bow at its centre
+ * (lines and bow animate in on scroll: FeaturedGallery).
  */
 export function FeaturedCollection({ collection, productCount }: { collection: Collection; productCount: number }) {
   const images = collection.gallery.slice(0, 4);
@@ -47,14 +47,7 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
         </Reveal>
 
         <Reveal delay={0.15} className="relative w-full lg:max-w-[60rem] lg:justify-self-end">
-          <div className="grid grid-cols-2 overflow-hidden rounded-[3.5rem] lg:rounded-[7rem]">
-            {images.map((img) => (
-              <div key={img.src} className="relative aspect-[346/255]">
-                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) min(30vw, 480px), 50vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
-          <Bow className="absolute top-1/2 left-1/2 h-auto w-[20%] max-w-[8.75rem] -translate-x-1/2 -translate-y-1/2 fill-white drop-shadow-[0_2px_6px_rgba(59,7,16,0.25)]" />
+          <FeaturedGallery images={images} />
         </Reveal>
       </div>
     </section>
