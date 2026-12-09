@@ -24,7 +24,7 @@ export const sq = {
     },
     collections: {
       title: "Koleksionet",
-      description: "Zbuloni koleksionet e Atelier Petite: Xmas collection për festat dhe Petite collection për çdo ditë.",
+      description: "Zbuloni koleksionet e Atelier Petite: Festive Collection për festat dhe Basic Vintage Collection për çdo ditë.",
     },
     shop: {
       title: "Modelet",
@@ -199,8 +199,8 @@ export const sq = {
       titleAccent: "momentet që mbahen mend.",
       values: ["Elegancë", "Cilësi", "Përzgjedhje e kujdesshme", "Momente të veçanta"],
     },
-    // The homepage feature keeps its own title; the collection itself is named "Xmas collection".
-    featured: { name: "The Xmas", nameAccent: "Edit" },
+    // The homepage feature keeps its own title; the collection itself is named "Festive Collection".
+    featured: { name: "The Festive", nameAccent: "Edit" },
     categories: {
       eyebrow: "Kategoritë",
       title: "Bli sipas kategorisë",
@@ -208,7 +208,7 @@ export const sq = {
       cards: [
         { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/cat-modelet-blush-tutu.jpg", alt: "Vajzë me kardigan rozë të thurur, fund tyli dhe çizme dimri" },
         { title: "Koleksioni i ri", subtitle: "Dimër 2026", href: "/koleksionet/the-winter-edit", image: "/images/cat-xmas-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje" },
-        { title: "Për çdo ditë", subtitle: "Petite collection", href: "/koleksionet/petite-collection", image: "/images/everyday-pink-cardigan.jpg", alt: "Kardigan rozë i thurur me kopsa perlash, fjongo krem dhe etiketën Atelier Petite" },
+        { title: "Për çdo ditë", subtitle: "Basic Vintage Collection", href: "/koleksionet/petite-collection", image: "/images/everyday-pink-cardigan.jpg", alt: "Kardigan rozë i thurur me kopsa perlash, fjongo krem dhe etiketën Atelier Petite" },
       ],
     },
     details: {
@@ -779,7 +779,7 @@ export const sq = {
       eyebrow: "Filozofia jonë",
       title: "Çdo detaj, i menduar me kujdes",
       paragraphs: [
-        "Çdo krijim i Atelier Petite ndërthur estetikën, cilësinë dhe vëmendjen ndaj detajeve. Përmes materialeve të përzgjedhura, harmonisë së ngjyrave dhe dizajneve unike, krijojmë veshje elegante, chic dhe me identitet të veçantë. Veshje që tërheqin vëmendjen natyrshëm dhe lënë përshtypje përmes finesës, hijeshisë dhe klasit.",
+        "Atelier Petite, ku klasi fillon me hapat e vegjël. Frymëzuar nga bukuria e gjërave të vogla, çdo krijim merr jetë përmes materialeve të përzgjedhura me kujdes, nuancave që plotësojnë njëra-tjetrën dhe detajeve që i japin veshjes shpirt. Një ndërthurje e finesës klasike me ëmbëlsinë e fëmijërisë, ku eleganca vjen natyrshëm dhe çdo veshje mbart diçka të veçantë. Krijime për çastet e bukura të së sotmes, që nesër bëhen kujtime të dashura.",
       ],
       image: "/images/about-pink-bow.jpg",
       alt: "Fjongo saten rozë mbi pëlhurë me push dhe paljeta",
@@ -791,8 +791,8 @@ export const sq = {
     identity: {
       eyebrow: "Më shumë se veshje",
       body: "Atelier Petite është më shumë se një brend veshjesh për vajza. Është një identitet i ndërtuar mbi elegancën, finesën dhe bukurinë e detajeve — për vogëlushet që meritojnë të ndihen të veçanta.",
-      image: "/images/detail-red-plaid.jpg",
-      alt: "Detaj i xhaketës kareto me pompon kadifeje mbi fund tyli",
+      image: "/images/about-girls-dancing.jpg",
+      alt: "Dy vajza që vallëzojnë me kardiganë të thurur, të kuq e të zi, dhe funde tyli krem e të zeza",
     },
     accent: "Fait avec amour",
     cta: {

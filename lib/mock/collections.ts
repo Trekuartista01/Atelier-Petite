@@ -5,8 +5,8 @@ export const mockCollections: Collection[] = [
   {
     id: "col-1",
     slug: "the-winter-edit",
-    name: "Xmas",
-    nameAccent: "collection",
+    name: "Festive",
+    nameAccent: "Collection",
     eyebrow: "Koleksion i veçantë",
     description:
       "Tweed, tyl dhe kadife në nuancat e dimrit — modele për festat, të zgjedhura një nga një.",
@@ -24,8 +24,8 @@ export const mockCollections: Collection[] = [
   {
     id: "col-3",
     slug: "petite-collection",
-    name: "Petite",
-    nameAccent: "collection",
+    name: "Basic Vintage",
+    nameAccent: "Collection",
     eyebrow: "Për çdo ditë",
     description:
       "Pambuk i butë dhe triko delikate për ditët e zakonshme — rehati, thjeshtësi dhe detaje të vogla që bëjnë diferencën.",
