@@ -11,6 +11,8 @@ import type { ShopSettings } from "@/types/shop";
 export async function getShopSettings(): Promise<ShopSettings> {
   "use cache";
   cacheTag(CATALOGUE_TAG);
-  cacheLife("minutes");
+  // "hours" like the catalogue: the revalidate-settings webhook clears it as soon as the row changes. A
+  // shorter life ("minutes") made the root layout refetch the row during prerendering ("Blocking Route").
+  cacheLife("hours");
   return fetchSettings();
 }

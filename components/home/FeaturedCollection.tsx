@@ -26,8 +26,8 @@ export function FeaturedCollection({ collection, productCount }: { collection: C
           <RevealText
             as="h2"
             id="featured-title"
-            text={collection.name}
-            accent={collection.nameAccent}
+            text={sq.home.featured.name}
+            accent={sq.home.featured.nameAccent}
             accentClassName="block text-brand-pink"
             className="mt-4 text-[3.25rem] leading-[1.05] sm:text-[3.75rem] lg:text-[5rem] xl:text-[6rem] 2xl:text-[6.75rem]"
           />

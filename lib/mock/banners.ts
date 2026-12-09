@@ -18,7 +18,7 @@ export const mockBanners: Banner[] = [
     id: "ban-2",
     placement: "home_feature",
     eyebrow: "Koleksion i veçantë",
-    title: "The Winter",
+    title: "The Xmas",
     titleAccent: "Edit",
     body: "Tweed, tyl dhe kadife në nuancat e dimrit — modele për festat, të zgjedhura një nga një.",
     ctaLabel: "Zbulo koleksionin",

@@ -3,7 +3,8 @@
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatPrice } from "@/lib/format";
-import { shippingFee } from "@/lib/cart";
+import { formatShipping, shippingFee } from "@/lib/cart";
+import { FreeShippingNote } from "./FreeShippingNote";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { useHydrated } from "@/hooks/useHydrated";
 import { selectCartCount, selectCartSubtotal, useCartStore } from "@/store/cart";
@@ -33,6 +34,7 @@ export function CartDrawer() {
       footer={
         !empty && (
           <div>
+            <FreeShippingNote subtotal={subtotal} onShop={close} className="mb-4" />
             <dl className="space-y-1.5 text-[1.25rem]">
               <div className="flex items-baseline justify-between">
                 <dt>{sq.cart.subtotal}</dt>
@@ -40,7 +42,7 @@ export function CartDrawer() {
               </div>
               <div className="flex items-baseline justify-between">
                 <dt>{sq.cart.shippingCourier}</dt>
-                <dd>{formatPrice(shipping)}</dd>
+                <dd>{formatShipping(shipping)}</dd>
               </div>
               <div className="flex items-baseline justify-between border-t border-brand-burgundy/15 pt-2">
                 <dt>{sq.cart.total}</dt>

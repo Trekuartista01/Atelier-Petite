@@ -5,6 +5,7 @@ import { PiArrowLeftLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatDate, formatPrice } from "@/lib/format";
+import { formatShipping } from "@/lib/cart";
 import type { Order } from "@/types/shop";
 import { PaymentInfo, PaymentStatusBadge, StatusBadge, StatusTimeline } from "@/components/account/OrderStatus";
 import { ProductImage } from "@/components/product/ProductImage";
@@ -73,10 +74,8 @@ export function OrderDetailPage({ order }: { order: Order }) {
                 <dd>{formatPrice(order.subtotal)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt>
-                  {sq.cart.shipping} <span className="text-[1.25rem] text-brand-mauve">({t.courier})</span>
-                </dt>
-                <dd>{formatPrice(order.shippingFee)}</dd>
+                <dt>{sq.cart.shipping}</dt>
+                <dd>{formatShipping(order.shippingFee)}</dd>
               </div>
               <div className="flex justify-between border-t border-brand-burgundy/20 pt-3 text-[1.25rem]">
                 <dt>{sq.cart.total}</dt>

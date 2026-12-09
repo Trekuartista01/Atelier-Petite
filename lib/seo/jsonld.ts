@@ -54,18 +54,17 @@ export function websiteJsonLd() {
   };
 }
 
-/** Flat Express fee to Kosovo; 48h exchange-only policy (refunds only where the law requires). */
+/** Delivery fee to Kosovo (2–3 working days); 48h exchange-only policy (refunds only where the law requires). */
 function offerPolicies(shopSettings: ShopSettings) {
   return {
     shippingDetails: {
       "@type": "OfferShippingDetails",
       shippingRate: { "@type": "MonetaryAmount", value: euros(shopSettings.shippingFee), currency: shopSettings.currency },
       shippingDestination: shopSettings.countries.map((c) => ({ "@type": "DefinedRegion", addressCountry: c })),
-      // TODO(client): confirm handling/transit days with Express.
       deliveryTime: {
         "@type": "ShippingDeliveryTime",
         handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 3, unitCode: "DAY" },
       },
     },
     hasMerchantReturnPolicy: {

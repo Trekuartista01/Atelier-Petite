@@ -20,11 +20,11 @@ export const sq = {
     default: {
       title: "Atelier Petite — Veshje elegante për vajza 2–10 vjeç",
       description:
-        "Veshje të zgjedhura me kujdes për vajza 2–10 vjeç. Tweed, kadife dhe tyl për momentet që mbahen mend. Dërgesa me Express në gjithë Kosovën.",
+        "Veshje të zgjedhura me kujdes për vajza 2–10 vjeç. Tweed, kadife dhe tyl për momentet që mbahen mend. Dërgesa në gjithë Kosovën për 2–3 ditë pune.",
     },
     collections: {
       title: "Koleksionet",
-      description: "Zbuloni koleksionet e Atelier Petite: The Winter Edit, veshje për raste të veçanta dhe Petite collection për çdo ditë.",
+      description: "Zbuloni koleksionet e Atelier Petite: Xmas collection për festat dhe Petite collection për çdo ditë.",
     },
     shop: {
       title: "Modelet",
@@ -53,7 +53,7 @@ export const sq = {
     addresses: { title: "Adresat", description: "Adresat tuaja të ruajtura për dërgesë." },
     wishlist: { title: "Lista e dëshirave", description: "Artikujt që keni ruajtur për më vonë." },
     sizeGuide: { title: "Udhëzuesi i madhësive", description: "Tabela e madhësive për vajza 2–10 vjeç: gjatësia, gjoksi dhe beli." },
-    shipping: { title: "Dërgesa", description: "Dërgesa me Express në gjithë Kosovën: kostoja dhe afatet." },
+    shipping: { title: "Dërgesa", description: "Dërgesa në gjithë Kosovën për 2–3 ditë pune: kostoja, dërgesa falas dhe afatet." },
     exchanges: { title: "Ndërrimet", description: "Si të ndërroni një artikull brenda 48 orëve nga pranimi i porosisë." },
     faq: { title: "Pyetje të shpeshta", description: "Përgjigje për pyetjet më të shpeshta rreth porosive, dërgesës dhe madhësive." },
     privacy: { title: "Politika e privatësisë", description: "Si i mbledhim dhe i mbrojmë të dhënat tuaja personale." },
@@ -66,7 +66,8 @@ export const sq = {
   /* Global chrome */
   /* ---------------------------------------------------------------- */
   announcement: {
-    delivery: "Dërgesa me Express në gjithë Kosovën",
+    delivery: "Dërgesa në gjithë Kosovën",
+    freeShipping: (amount: string) => `Dërgesë falas për porositë mbi ${amount}`,
     payment: "Pagesë me kartelë ose para në dorë",
     paymentCod: "Pagesë me para në dorë",
   },
@@ -106,7 +107,7 @@ export const sq = {
     shopLinks: {
       girls: "Modelet",
       newCollection: "Koleksioni i ri",
-      specialOccasions: "Raste të veçanta",
+      everyday: "Për çdo ditë",
     },
     helpLinks: {
       shipping: "Dërgesa",
@@ -198,14 +199,16 @@ export const sq = {
       titleAccent: "momentet që mbahen mend.",
       values: ["Elegancë", "Cilësi", "Përzgjedhje e kujdesshme", "Momente të veçanta"],
     },
+    // The homepage feature keeps its own title; the collection itself is named "Xmas collection".
+    featured: { name: "The Xmas", nameAccent: "Edit" },
     categories: {
       eyebrow: "Kategoritë",
       title: "Bli sipas kategorisë",
       seeAll: "Shiko të gjitha",
       cards: [
-        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/model-red-tweed-portrait.png", alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje" },
-        { title: "Koleksioni i ri", subtitle: "Dimër 2025", href: "/koleksionet/the-winter-edit", image: "/images/detail-blush-knit.jpg", alt: "Detaj i kardiganit të thurur rozë me volan" },
-        { title: "Raste të veçanta", subtitle: "Veshje për ceremoni", href: "/koleksionet/raste-te-vecanta", image: "/images/detail-black-tweed.jpg", alt: "Detaj i fustanit tweed të zi me kopsa perlash" },
+        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/cat-modelet-blush-tutu.jpg", alt: "Vajzë me kardigan rozë të thurur, fund tyli dhe çizme dimri" },
+        { title: "Koleksioni i ri", subtitle: "Dimër 2026", href: "/koleksionet/the-winter-edit", image: "/images/cat-xmas-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje" },
+        { title: "Për çdo ditë", subtitle: "Petite collection", href: "/koleksionet/petite-collection", image: "/images/everyday-pink-cardigan.jpg", alt: "Kardigan rozë i thurur me kopsa perlash, fjongo krem dhe etiketën Atelier Petite" },
       ],
     },
     details: {
@@ -216,7 +219,7 @@ export const sq = {
       // TODO(client): detail-gold-button.jpg and detail-green-tulle.jpg are low-res crops from the design mockup; replace with the original photos.
       items: [
         { title: "Tweed me fjongo kadifeje", body: "Tweed i butë i zbukuruar me fjongo kadifeje që i japin veshjes një prekje elegante.", image: "/images/detail-red-tweed.jpg", alt: "Tweed i kuq me fjongo kadifeje" },
-        { title: "Triko me volan delikate", body: "Triko i butë me volane të holla dhe një lule të vogël, i këndshëm në lëkurë.", image: "/images/detail-blush-knit.jpg", alt: "Triko rozë me volan dhe lule të punuar me grep" },
+        { title: "Triko me volan delikate", body: "Triko i butë me volane të holla dhe një lule të vogël, i këndshëm në lëkurë.", image: "/images/detail-ruffle-knit.jpg", alt: "Triko rozë me volan dhe lule të punuara me grep" },
         { title: "Kopsa të arta", body: "Kopsa të bukura mbi material, një detaj i vogël që i jep karakter veshjes.", image: "/images/detail-gold-button.jpg", alt: "Kopsë e artë mbi triko të kuqe" },
         { title: "Kadife dhe tyl me shkëlqim", body: "Kadife e gjelbër e thellë me tyl që shkëlqen lehtë, e përkryer për ditët e festave.", image: "/images/detail-green-tulle.jpg", alt: "Fustan kadifeje i gjelbër me fund tyli me shkëlqim" },
       ],
@@ -262,8 +265,8 @@ export const sq = {
       material: "Materiali",
       care: "Kujdesi",
       delivery: "Dërgesa & ndërrimet",
-      deliveryBody: (fee: string) =>
-        `Dërgesa bëhet me Express, vetëm brenda Kosovës. Kostoja e dërgesës është ${fee} për çdo porosi.`,
+      deliveryBody: (fee: string, freeFrom: string | null) =>
+        `Dërgojmë vetëm brenda Kosovës, për 2–3 ditë pune. Kostoja e dërgesës është ${fee}${freeFrom ? `, falas për porositë mbi ${freeFrom}` : ""}.`,
       exchangeBody:
         "Ofrojmë vetëm ndërrime, jo rimbursime (përveç kur ligji për mbrojtjen e konsumatorit e kërkon). Ndërrimi është i mundur brenda 48 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar.",
       exchangeLink: "Politika e ndërrimeve",
@@ -275,7 +278,7 @@ export const sq = {
     sizeOption: (size: string, status: string) => `${size}, ${status}`,
     addedTo: (name: string, size: string) => `${name} (${size}) u shtua në shportë.`,
     viewCart: "Shiko shportën",
-    shippingNote: "Dërgesa me Express në gjithë Kosovën",
+    shippingNote: "Dërgesa në gjithë Kosovën për 2–3 ditë pune",
     exchangeNote: "Ndërrim brenda 48 orëve nga pranimi",
     maxQuantity: (n: number) => `Maksimumi për këtë madhësi: ${n}`,
     gallery: {
@@ -391,7 +394,10 @@ export const sq = {
     each: "copa",
     subtotal: "Nëntotali",
     shipping: "Dërgesa",
-    shippingCourier: "Dërgesa me Express",
+    shippingCourier: "Dërgesa",
+    free: "Falas",
+    freeShippingLeft: { before: "Shtoni edhe", after: "dhe dërgesa është FALAS!", cta: "Shiko modelet" },
+    freeShippingReached: "Dërgesa juaj është falas!",
     total: "Totali",
     totalNote: "Çmimet përfshijnë TVSH-në.",
     checkout: "Vazhdo te pagesa",
@@ -432,10 +438,9 @@ export const sq = {
       none: "Nuk keni ende adresa të ruajtura. Shtoni adresën ku dëshironi ta merrni porosinë.",
     },
     delivery: {
-      intro: "Porosinë jua sjell korrieri Express, në çdo qytet të Kosovës.",
-      courier: "Express",
-      // TODO(client): confirm the delivery time agreed with Express.
-      time: "1–3 ditë pune",
+      intro: "Porosinë jua sjellim në çdo qytet të Kosovës.",
+      courier: "Dërgesë në adresë",
+      time: "2–3 ditë pune",
       kosovoOnly: "Për momentin dërgojmë vetëm brenda Kosovës.",
     },
     payment: {
@@ -643,7 +648,6 @@ export const sq = {
       shippingTo: "Adresa e dërgesës",
       contact: "Kontakti",
       summary: "Përmbledhja",
-      courier: "Express",
       payment: "Pagesa",
       paymentMethod: "Mënyra",
       paymentStatus: "Statusi i pagesës",
@@ -878,16 +882,17 @@ export const sq = {
       help: "Nuk jeni të sigurt? Na shkruani moshën, gjatësinë dhe masat e vajzës dhe ju këshillojmë me kënaqësi.",
     },
 
-    // TODO(client): confirm dispatch cut-off time and delivery times with Express.
+    // TODO(client): confirm the dispatch cut-off time.
     shipping: {
       eyebrow: "Ndihmë",
       title: "Dërgesa",
-      intro: "Dërgojmë në gjithë Kosovën me korrierin Express. Çdo porosi përgatitet me kujdes në Prishtinë dhe niset brenda një dite pune.",
-      tableHeading: "Dërgesa me Express",
-      tableCaption: "Korrieri, kostoja dhe afati i dërgesës",
-      columns: { courier: "Korrieri", area: "Zona", fee: "Kostoja", time: "Afati" },
+      intro: "Dërgojmë në gjithë Kosovën. Çdo porosi përgatitet me kujdes në Prishtinë dhe arrin te ju për 2–3 ditë pune.",
+      tableHeading: "Kostoja dhe afati",
+      tableCaption: "Kostoja dhe afati i dërgesës",
+      columns: { courier: "Dërgesa", area: "Zona", fee: "Kostoja", time: "Afati" },
       area: "Gjithë Kosova",
-      feeNote: "Kostoja e dërgesës vlen për çdo porosi, pavarësisht shumës.",
+      feeNote: (freeFrom: string | null) =>
+        freeFrom ? `Dërgesa është falas për porositë mbi ${freeFrom}.` : "Kostoja e dërgesës vlen për çdo porosi, pavarësisht shumës.",
       sections: [
         {
           heading: "Kur niset porosia",
@@ -898,14 +903,14 @@ export const sq = {
         {
           heading: "Pagesa në dorëzim",
           body: [
-            "Nëse zgjidhni pagesën me para në dorë, shumën e plotë (artikujt dhe dërgesa) ia paguani korrierit të Express-it në para të gatshme kur ta pranoni porosinë.",
+            "Nëse zgjidhni pagesën me para në dorë, shumën e plotë (artikujt dhe dërgesa) ia paguani korrierit në para të gatshme kur ta pranoni porosinë.",
           ],
         },
         {
           heading: "Ndjekja e porosisë",
           body: [
             "Kur porosia niset, ju dërgojmë një email me numrin e dërgesës. Statusin e porosisë mund ta shihni edhe te llogaria juaj, në faqen “Porositë e mia”.",
-            "Korrieri i Express-it ju telefonon para dorëzimit. Ju lutemi sigurohuni që numri i telefonit në porosi është i saktë.",
+            "Korrieri ju telefonon para dorëzimit. Ju lutemi sigurohuni që numri i telefonit në porosi është i saktë.",
           ],
         },
         {
@@ -973,15 +978,15 @@ export const sq = {
             // Launch: cash on delivery only. When card payments go live, restore the card answers
             // (Visa / Mastercard on the bank's secure page; we never see or store card details).
             { q: "Si mund të paguaj?", a: "Për momentin pagesa bëhet me para në dorë, kur ta pranoni porosinë nga korrieri. Pagesa me kartelë vjen së shpejti. Nuk ofrojmë pagesë me këste." },
-            { q: "Si funksionon pagesa me para në dorë?", a: "Zgjidhni “Para në dorë” në hapin e pagesës. Shumën e plotë, përfshirë dërgesën, ia paguani korrierit të Express-it në para të gatshme kur ta pranoni porosinë." },
+            { q: "Si funksionon pagesa me para në dorë?", a: "Zgjidhni “Para në dorë” në hapin e pagesës. Shumën e plotë, përfshirë dërgesën, ia paguani korrierit në para të gatshme kur ta pranoni porosinë." },
             { q: "A mund ta ndryshoj ose anuloj porosinë?", a: "Po, nëse porosia nuk është nisur ende. Na shkruani sa më shpejt me numrin e porosisë dhe ju ndihmojmë." },
           ],
         },
         {
           title: "Dërgesa",
           items: [
-            { q: "Kush e dërgon porosinë?", a: "Të gjitha porositë i dërgon korrieri Express, në çdo qytet të Kosovës. Korrieri ju telefonon para dorëzimit.", link: "shipping" },
-            { q: "Sa kushton dërgesa?", a: "Kostoja e dërgesës është e njëjtë për çdo porosi, pavarësisht shumës, dhe shfaqet në shportë dhe në hapin e pagesës.", link: "shipping" },
+            { q: "Sa zgjat dërgesa?", a: "Porosia arrin për 2–3 ditë pune, në çdo qytet të Kosovës. Korrieri ju telefonon para dorëzimit.", link: "shipping" },
+            { q: "Sa kushton dërgesa?", a: "Dërgesa është falas për porositë mbi 50 €. Për porositë më të vogla kostoja e dërgesës shfaqet në shportë dhe në hapin e pagesës.", link: "shipping" },
             { q: "A dërgoni jashtë Kosovës?", a: "Për momentin dërgojmë vetëm brenda Kosovës." },
           ],
         },
@@ -1161,7 +1166,7 @@ export const sq = {
         courier: "Korrieri",
         address: "Adresa",
         notes: "Shënime",
-        tracking: "Numri i dërgesës (Express)",
+        tracking: "Numri i dërgesës",
         trackingSave: "Ruaj numrin",
         fulfilment: "Ecuria e porosisë",
         payment: "Pagesa",
@@ -1194,7 +1199,7 @@ export const sq = {
     },
     shipping: {
       title: "Dërgesat",
-      intro: "Porositë për t’ia dorëzuar Express-it dhe ato që janë në rrugë.",
+      intro: "Porositë për t’u nisur dhe ato që janë në rrugë.",
       toShip: "Për t’u nisur",
       inTransit: "Në rrugë",
       codTotal: (amount: string) => `Para në dorë për t’u mbledhur: ${amount}`,
@@ -1277,7 +1282,7 @@ export const sq = {
     settings: {
       title: "Cilësimet",
       shippingFee: "Kostoja e dërgesës (€)",
-      shippingFeeHint: "Vlen për çdo porosi (korrieri Express).",
+      shippingFeeHint: "Vlen për porositë nën shumën e dërgesës falas.",
       applePay: "Aktivizo Apple Pay në pagesë",
       applePayHint: "Aktivizojeni vetëm pasi banka ta ketë konfiguruar Apple Pay.",
       milestoneNote: "Demo: këto cilësime ruhen këtu, por dyqani lexon ende lib/mock/settings.ts deri në Milestone 2.",

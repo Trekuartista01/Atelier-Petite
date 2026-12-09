@@ -10,7 +10,7 @@ import { shopConfig } from "@/lib/config";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { pixelPayload, trackPixel } from "@/lib/analytics/meta-pixel";
 import { routes } from "@/lib/routes";
-import { effectivePrice, formatPrice } from "@/lib/format";
+import { effectivePrice, formatPrice, formatPriceShort } from "@/lib/format";
 import { variantStockState, type StockState } from "@/lib/product";
 import { selectLineQuantity, useCartStore } from "@/store/cart";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -191,7 +191,10 @@ export function ProductPurchase({ product }: { product: Product }) {
             title: sq.product.accordions.delivery,
             content: (
               <div className="space-y-3">
-                <p>{sq.product.accordions.deliveryBody(formatPrice(shopSettings.shippingFee))}</p>
+                <p>{sq.product.accordions.deliveryBody(
+                    formatPrice(shopSettings.shippingFee),
+                    shopSettings.freeShippingThreshold != null ? formatPriceShort(shopSettings.freeShippingThreshold) : null,
+                  )}</p>
                 <p>{sq.product.accordions.exchangeBody}</p>
                 <Link href={routes.exchanges} className="label link-underline inline-block text-[0.8125rem]">
                   {sq.product.accordions.exchangeLink}

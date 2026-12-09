@@ -1,5 +1,6 @@
 import { sq } from "@/content/sq";
 import { formatPrice } from "@/lib/format";
+import { formatShipping } from "@/lib/cart";
 import { ProductImage } from "@/components/product/ProductImage";
 
 export interface SummaryLine {
@@ -47,7 +48,7 @@ export function OrderSummary({ lines, subtotal, shipping, total }: OrderSummaryP
         </div>
         <div className="flex justify-between">
           <dt>{sq.cart.shippingCourier}</dt>
-          <dd>{formatPrice(shipping)}</dd>
+          <dd>{formatShipping(shipping)}</dd>
         </div>
         <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-[1.25rem]">
           <dt>{sq.cart.total}</dt>

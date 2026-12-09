@@ -17,6 +17,11 @@ export function formatPrice(cents: number): string {
   return `${sign}${intPart},${rest}${NBSP}€`;
 }
 
+/** Whole amounts without cents ("50 €"), others as formatPrice: for thresholds in running text. */
+export function formatPriceShort(cents: number): string {
+  return cents % 100 === 0 ? formatPrice(cents).replace(",00", "") : formatPrice(cents);
+}
+
 const MONTHS = [
   "janar",
   "shkurt",

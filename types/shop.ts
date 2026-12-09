@@ -234,8 +234,10 @@ export interface AdminNotification {
 
 /** Shop-wide settings (Milestone 2: a Supabase `settings` row). Money in euro cents. */
 export interface ShopSettings {
-  /** Flat fee applied to every order. Courier: Express. */
+  /** Delivery fee, charged on orders below freeShippingThreshold. */
   shippingFee: number;
+  /** Orders whose subtotal reaches this amount ship free; null = no free shipping. */
+  freeShippingThreshold: number | null;
   currency: "EUR";
   /** Countries we deliver to. */
   countries: CountryCode[];

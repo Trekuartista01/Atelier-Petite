@@ -13,7 +13,7 @@ import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { formatPrice } from "@/lib/format";
-import { availablePaymentMethods, shippingFee } from "@/lib/cart";
+import { availablePaymentMethods, formatShipping, shippingFee } from "@/lib/cart";
 import { pixelPayload, trackPixel, type PixelItem } from "@/lib/analytics/meta-pixel";
 import { checkoutContactSchema, type CheckoutContactInput } from "@/lib/validation/checkout";
 import { useAuth } from "@/hooks/useAuth";
@@ -261,7 +261,7 @@ function AddressStep({
   );
 }
 
-/** One courier (Express), one flat fee: nothing to choose, just confirm. */
+/** One delivery option (free from the threshold up): nothing to choose, just confirm. */
 function DeliveryStep({ fee, onDone }: { fee: number; onDone: () => void }) {
   return (
     <div>
@@ -271,7 +271,7 @@ function DeliveryStep({ fee, onDone }: { fee: number; onDone: () => void }) {
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-4 text-[1.25rem]">
             <span>{t.delivery.courier}</span>
-            <span>{formatPrice(fee)}</span>
+            <span>{formatShipping(fee)}</span>
           </p>
           <p className="mt-1 text-[1.25rem] text-brand-mauve">{t.delivery.time}</p>
           <p className="mt-1 text-[1.25rem] text-brand-mauve">{t.delivery.kosovoOnly}</p>

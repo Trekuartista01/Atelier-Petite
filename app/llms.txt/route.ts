@@ -1,7 +1,7 @@
 import { sq } from "@/content/sq";
 import { shopConfig } from "@/lib/config";
 import { getCategories, getCollections, getProducts, getShopSettings } from "@/lib/data";
-import { formatPrice, effectivePrice } from "@/lib/format";
+import { formatPrice, formatPriceShort, effectivePrice } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 
@@ -24,7 +24,7 @@ export async function GET() {
     "## Facts",
     "- Audience: girls aged 2–10 (sizes 2 vjeç to 10 vjeç). No baby or boys' clothing.",
     `- Categories: ${categories.map((c) => c.name).join(", ")}. "Komplete" are curated skirt + top sets sold as one product.`,
-    `- Delivery: Kosovo only, by the courier Express. Flat shipping fee ${formatPrice(settings.shippingFee)} on every order, no free-shipping threshold.`,
+    `- Delivery: Kosovo only, 2–3 working days. Shipping fee ${formatPrice(settings.shippingFee)}${settings.freeShippingThreshold != null ? `, free on orders of ${formatPriceShort(settings.freeShippingThreshold)} or more` : " on every order"}.`,
     settings.cardPaymentsEnabled
       ? `- Payment: card (Visa / Mastercard, debit or credit, entered on the bank's secure page)${settings.applePayEnabled ? ", Apple Pay" : ""}, or cash on delivery. No instalments.`
       : "- Payment: cash on delivery only (card payment coming soon). No instalments.",

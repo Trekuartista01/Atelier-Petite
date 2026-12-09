@@ -27,7 +27,7 @@ export const footerNav = {
   shop: [
     { label: sq.footer.shopLinks.girls, href: routes.shop },
     { label: sq.footer.shopLinks.newCollection, href: routes.collection("the-winter-edit") },
-    { label: sq.footer.shopLinks.specialOccasions, href: routes.collection("raste-te-vecanta") },
+    { label: sq.footer.shopLinks.everyday, href: routes.collection("petite-collection") },
   ],
   help: [
     { label: sq.footer.helpLinks.shipping, href: routes.shipping },

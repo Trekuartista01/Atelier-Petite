@@ -3,7 +3,8 @@
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { formatPrice } from "@/lib/format";
-import { shippingFee } from "@/lib/cart";
+import { formatShipping, shippingFee } from "@/lib/cart";
+import { FreeShippingNote } from "@/components/cart/FreeShippingNote";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { useHydrated } from "@/hooks/useHydrated";
 import { selectCartCount, selectCartSubtotal, useCartStore } from "@/store/cart";
@@ -17,7 +18,7 @@ export function CartPage() {
   const items = useCartStore((s) => s.items);
   const count = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
-  // Flat fee (Express) on every order.
+  // Free from the settings threshold up (shippingFee).
   const shipping = shippingFee(subtotal, useShopSettings());
   const total = subtotal + shipping;
 
@@ -56,6 +57,7 @@ export function CartPage() {
                 <h2 id="cart-summary-title" className="eyebrow text-[1rem]">
                   {sq.cart.summary}
                 </h2>
+                <FreeShippingNote subtotal={subtotal} className="mt-5" />
                 <dl className="mt-6 space-y-3 text-[1.25rem]">
                   <div className="flex justify-between">
                     <dt>{sq.cart.subtotal}</dt>
@@ -63,7 +65,7 @@ export function CartPage() {
                   </div>
                   <div className="flex justify-between">
                     <dt>{sq.cart.shippingCourier}</dt>
-                    <dd>{formatPrice(shipping)}</dd>
+                    <dd>{formatShipping(shipping)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between border-t border-brand-burgundy/20 pt-4 text-[1.25rem]">
                     <dt>{sq.cart.total}</dt>

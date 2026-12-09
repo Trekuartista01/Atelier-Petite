@@ -1,5 +1,6 @@
 import { sq } from "@/content/sq";
 import { formatPrice } from "@/lib/format";
+import { formatShipping } from "@/lib/cart";
 import { absoluteUrl } from "@/lib/site";
 import type { PaymentMethod, PaymentStatus } from "@/types/shop";
 
@@ -45,7 +46,7 @@ function itemsTable(o: EmailOrder) {
     .join("");
   return `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
 <tr><td style="padding:6px 0">${esc(sq.cart.subtotal)}</td><td style="text-align:right">${formatPrice(o.subtotal)}</td></tr>
-<tr><td style="padding:6px 0">${esc(sq.cart.shippingCourier)}</td><td style="text-align:right">${formatPrice(o.shippingFee)}</td></tr>
+<tr><td style="padding:6px 0">${esc(sq.cart.shippingCourier)}</td><td style="text-align:right">${formatShipping(o.shippingFee)}</td></tr>
 <tr><td style="padding:8px 0;font-size:16px;border-top:1px solid #3b0710">${esc(sq.cart.total)}</td><td style="text-align:right;font-size:16px;border-top:1px solid #3b0710">${formatPrice(o.total)}</td></tr>
 </table>`;
 }
@@ -63,7 +64,7 @@ export function adminNewOrderEmail(o: EmailOrder) {
     html: wrap(`<h1 style="font-weight:normal;font-size:24px;margin:0 0 8px">Porosi e re ${esc(o.orderNumber)}</h1>
 <p style="margin:0 0 20px;font-size:14px">${paymentLine(o)}${cod ? ` · <strong>Mblidh ${formatPrice(o.total)} në dorëzim</strong>` : ""}</p>
 ${itemsTable(o)}
-<h2 style="font-weight:normal;font-size:16px;margin:24px 0 8px">Dërgesa (Express)</h2>
+<h2 style="font-weight:normal;font-size:16px;margin:24px 0 8px">Dërgesa</h2>
 <p style="font-size:14px;line-height:1.6;margin:0">${address(o)}</p>
 <p style="font-size:14px;margin:16px 0 0">${esc(o.contactEmail)}</p>
 <p style="margin:28px 0 0"><a href="${absoluteUrl(`/admin/porosite/${o.id}`)}" style="display:inline-block;background:#3b0710;color:#fff5ee;padding:12px 24px;text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase">Hap porosinë</a></p>`),
@@ -82,7 +83,7 @@ ${cod ? `<p style="font-size:15px;line-height:1.6;margin:0 0 8px;background:#ffd
 ${itemsTable(o)}
 <h2 style="font-weight:normal;font-size:16px;margin:24px 0 8px">${esc(sq.checkout.review.shipTo)}</h2>
 <p style="font-size:14px;line-height:1.6;margin:0">${address(o)}</p>
-<p style="font-size:14px;line-height:1.6;margin:20px 0 0">Porosinë jua sjell korrieri Express. Ju njoftojmë kur të niset.</p>
+<p style="font-size:14px;line-height:1.6;margin:20px 0 0">Porosia arrin për 2–3 ditë pune. Ju njoftojmë kur të niset.</p>
 <p style="font-size:13px;line-height:1.6;margin:16px 0 0;color:#a35d5b">Ndërrim brenda 48 orëve nga pranimi: <a href="${absoluteUrl("/nderrimet")}" style="color:#3b0710">kushtet</a>.</p>`),
   };
 }

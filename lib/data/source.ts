@@ -266,6 +266,7 @@ export async function fetchApprovedReviews(productId: string): Promise<Review[]>
  */
 const NO_DATABASE_SETTINGS: ShopSettings = {
   shippingFee: 0,
+  freeShippingThreshold: null,
   currency: "EUR",
   countries: ["XK"],
   cardPaymentsEnabled: false,
@@ -274,6 +275,7 @@ const NO_DATABASE_SETTINGS: ShopSettings = {
 
 interface SettingsRow {
   shipping_fee: number;
+  free_shipping_threshold: number | null;
   currency: "EUR";
   countries: CountryCode[];
   card_payments_enabled: boolean;
@@ -290,7 +292,7 @@ export async function fetchSettings(): Promise<ShopSettings> {
   if (!supabase) return withoutDatabase(() => mockSettings, NO_DATABASE_SETTINGS);
   const { data, error } = await supabase
     .from("settings")
-    .select("shipping_fee, currency, countries, card_payments_enabled, apple_pay_enabled")
+    .select("shipping_fee, free_shipping_threshold, currency, countries, card_payments_enabled, apple_pay_enabled")
     .maybeSingle<SettingsRow>();
   if (error || !data) {
     console.error(`settings: ${error ? error.message : "no row in public.settings (run supabase/seed.sql)"}`);
@@ -298,6 +300,7 @@ export async function fetchSettings(): Promise<ShopSettings> {
   }
   return {
     shippingFee: data.shipping_fee,
+    freeShippingThreshold: data.free_shipping_threshold,
     currency: data.currency,
     countries: data.countries,
     cardPaymentsEnabled: data.card_payments_enabled,

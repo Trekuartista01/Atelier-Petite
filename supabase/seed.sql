@@ -6,9 +6,9 @@
 
 -- The single settings row. The storefront reads it for the fee and payment options, and
 -- place_order() refuses every order (settings_missing) until it exists.
--- Shipping fee 300 = 3,00 € (confirmed by the client; amounts are in cents). Flat, every order.
-insert into public.settings (id, shipping_fee, currency, countries, card_payments_enabled, apple_pay_enabled)
-values (true, 300, 'EUR', array['XK'], false, false)
+-- Shipping fee 300 = 3,00 € (amounts are in cents); free from 5000 = 50,00 €.
+insert into public.settings (id, shipping_fee, free_shipping_threshold, currency, countries, card_payments_enabled, apple_pay_enabled)
+values (true, 300, 5000, 'EUR', array['XK'], false, false)
 on conflict (id) do nothing;
 
 -- Categories for girls 2–10 (the slugs are used in shop links: /modelet?kategoria=fustane).

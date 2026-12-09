@@ -2,7 +2,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import Link from "next/link";
 import { getShopSettings } from "@/lib/data/settings";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatPriceShort } from "@/lib/format";
 import { InfoPageLayout, InfoSections } from "@/components/info/InfoPageLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo/jsonld";
@@ -63,7 +63,7 @@ export async function ShippingPage() {
           </tbody>
         </table>
         </div>
-        <p className="mt-5 text-[1.25rem] text-brand-mauve italic">{s.feeNote}</p>
+        <p className="mt-5 text-[1.25rem] text-brand-mauve italic">{s.feeNote(shopSettings.freeShippingThreshold != null ? formatPriceShort(shopSettings.freeShippingThreshold) : null)}</p>
       </section>
       <InfoSections sections={s.sections} />
     </InfoPageLayout>
