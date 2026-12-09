@@ -140,7 +140,8 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
       options: {
         // Read by the handle_new_user trigger. Never put role (or anything used for permissions) here:
         // user_metadata is editable by the user.
-        data: { first_name: data.firstName, last_name: data.lastName, phone: data.phone || null },
+        // terms_accepted_at: when the shopper ticked "Pranoj kushtet…", kept on the account as a record of consent.
+        data: { first_name: data.firstName, last_name: data.lastName, phone: data.phone || null, terms_accepted_at: new Date().toISOString() },
         emailRedirectTo: emailLinkCallbackUrl(returnTo()),
         ...captcha.options,
       },
@@ -210,7 +211,22 @@ export function RegisterForm({ onSuccess, returnTo = defaultReturnTo }: AuthForm
         {...register("confirmPassword")}
       />
       <div className="space-y-3 pt-1">
-        <CheckboxField label={t.register.terms} error={errors.acceptTerms?.message} {...register("acceptTerms")} />
+        <CheckboxField
+          label={
+            <>
+              {t.register.terms.before}{" "}
+              <Link href={routes.terms} target="_blank" className="underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
+                {t.register.terms.termsLink}
+              </Link>{" "}
+              {t.register.terms.middle}{" "}
+              <Link href={routes.privacy} target="_blank" className="underline decoration-brand-burgundy/40 underline-offset-4 hover:decoration-brand-burgundy">
+                {t.register.terms.privacyLink}
+              </Link>
+            </>
+          }
+          error={errors.acceptTerms?.message}
+          {...register("acceptTerms")}
+        />
       </div>
       {captcha.widget}
       {error && <FormNotice tone="error">{error === "captcha" ? t.captchaRequired : error === "tooMany" ? t.tooManyAttempts : t.genericError}</FormNotice>}

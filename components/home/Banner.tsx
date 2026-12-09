@@ -2,7 +2,12 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
+import { HeroVideo } from "./HeroVideo";
 import type { Banner as BannerData } from "@/types/shop";
+
+/** The hero is a short looping video (twirling tulle skirt); its first frame is the poster and the LCP image. */
+const HERO_VIDEO = "/videos/hero-twirl.mp4";
+const HERO_POSTER = "/images/hero-twirl-poster.jpg";
 
 /**
  * Homepage hero. Sits under the transparent sticky header.
@@ -14,15 +19,16 @@ export function Banner({ banner }: { banner: BannerData }) {
     <section aria-labelledby="banner-title" className="relative bg-brand-cream">
       <div className="relative h-[68svh] min-h-[26rem] w-full overflow-hidden lg:h-[calc(100svh-2.5rem)] lg:max-h-[60rem] lg:min-h-[44rem]">
         <Image
-          src={banner.image}
+          src={HERO_POSTER}
           alt={banner.imageAlt}
           fill
           priority
           quality={85}
           sizes="100vw"
-          // Mobile: centre on the girl. Desktop: centred, so the skirt stays clear of the copy on the cream left side of the photo.
-          className="object-cover object-[72%_center] lg:object-center"
+          // Mobile: centre on the skirt. Desktop: anchored left, which keeps the girl as far right of the copy as the frame allows.
+          className="object-cover object-[60%_center] lg:object-left"
         />
+        <HeroVideo src={HERO_VIDEO} className="absolute inset-0 h-full w-full object-cover object-[60%_center] lg:object-left" />
         {/* Soft cream wash on the left for legibility of the copy (desktop) */}
         <div
           aria-hidden

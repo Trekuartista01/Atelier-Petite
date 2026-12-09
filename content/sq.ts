@@ -536,8 +536,7 @@ export const sq = {
       submit: "Krijo llogarinë",
       hasAccount: "Keni tashmë llogari?",
       toLogin: "Hyr",
-      // TODO(client): link these to the final legal pages once the texts are ready.
-      terms: "Pranoj kushtet e përdorimit dhe politikën e privatësisë",
+      terms: { before: "Pranoj", termsLink: "kushtet e përdorimit", middle: "dhe", privacyLink: "politikën e privatësisë" },
       checkEmailTitle: "Kontrolloni email-in",
       checkEmail: (email: string) =>
         `Ju dërguam një lidhje konfirmimi te ${email}. Hapni atë për të aktivizuar llogarinë, pastaj hyni.`,
@@ -774,17 +773,16 @@ export const sq = {
     titleAccent: "nuk njeh moshë",
     intro:
       "Atelier Petite është një brend i dedikuar veshjeve elegante për vajza të moshës 2 deri në 10 vjeç, i krijuar me bindjen se stili, klasi dhe eleganca nuk njohin moshë.",
-    heroImage: "/images/model-plaid-tutu.jpg",
-    heroAlt: "Vajzë me xhaketë kareto dhe fund tyli bordo",
+    heroImage: "/images/about-label.jpg",
+    heroAlt: "Etiketa Atelier Petite e qepur në qafën e një triko krem të thurur",
     story: {
       eyebrow: "Filozofia jonë",
       title: "Çdo detaj, i menduar me kujdes",
       paragraphs: [
-        "Çdo krijim i Atelier Petite është një ndërthurje e kujdesshme e estetikës, cilësisë dhe vëmendjes ndaj detajeve. Nga përzgjedhja e materialeve, harmonizimi i ngjyrave e deri te elementet më delikate dekorative, çdo detaj është menduar për të krijuar veshje me karakter, hijeshi dhe identitet të veçantë.",
-        "Atelier Petite nuk synon thjesht të veshë, por të lërë përshtypje. Koleksionet tona dallohen për elegancën e rafinuar, stilin chic dhe dizajnet unike, që bien në sy pa pasur nevojë për teprim. Janë veshje që tërheqin vëmendjen natyrshëm, përmes finesës, harmonisë dhe klasit që përcjellin.",
+        "Çdo krijim i Atelier Petite ndërthur estetikën, cilësinë dhe vëmendjen ndaj detajeve. Përmes materialeve të përzgjedhura, harmonisë së ngjyrave dhe dizajneve unike, krijojmë veshje elegante, chic dhe me identitet të veçantë. Veshje që tërheqin vëmendjen natyrshëm dhe lënë përshtypje përmes finesës, hijeshisë dhe klasit.",
       ],
-      image: "/images/model-red-tweed.jpg",
-      alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje",
+      image: "/images/about-pink-bow.jpg",
+      alt: "Fjongo saten rozë mbi pëlhurë me push dhe paljeta",
     },
     belief: {
       eyebrow: "Ne besojmë",
@@ -818,9 +816,6 @@ export const sq = {
       email: "Email",
       phone: "Telefoni",
       address: "Adresa",
-      hours: "Orari",
-      // TODO(client): real opening / support hours.
-      hoursValue: ["E hënë – e premte: 09:00 – 18:00", "E shtunë: 10:00 – 15:00"],
       instagram: "Instagram",
     },
     form: {
@@ -882,7 +877,6 @@ export const sq = {
       help: "Nuk jeni të sigurt? Na shkruani moshën, gjatësinë dhe masat e vajzës dhe ju këshillojmë me kënaqësi.",
     },
 
-    // TODO(client): confirm the dispatch cut-off time.
     shipping: {
       eyebrow: "Ndihmë",
       title: "Dërgesa",
@@ -894,12 +888,6 @@ export const sq = {
       feeNote: (freeFrom: string | null) =>
         freeFrom ? `Dërgesa është falas për porositë mbi ${freeFrom}.` : "Kostoja e dërgesës vlen për çdo porosi, pavarësisht shumës.",
       sections: [
-        {
-          heading: "Kur niset porosia",
-          body: [
-            "Porositë e konfirmuara deri në orën 14:00 të një dite pune nisen të njëjtën ditë. Porositë pas kësaj ore, ose gjatë fundjavës, nisen ditën e ardhshme të punës.",
-          ],
-        },
         {
           heading: "Pagesa në dorëzim",
           body: [
@@ -924,7 +912,7 @@ export const sq = {
       ],
     },
 
-    // Policy confirmed by the client. TODO(client): who pays the courier for an exchange, and how the item is sent back.
+    // Policy confirmed by the client: exchanges only, within 48 hours; the customer pays the courier both ways.
     exchanges: {
       eyebrow: "Ndihmë",
       title: "Ndërrimet",
@@ -953,6 +941,12 @@ export const sq = {
             "Brenda 48 orëve nga pranimi, na shkruani përmes faqes së kontaktit ose me email, me numrin e porosisë dhe artikullin që dëshironi të ndërroni.",
             "Ju konfirmojmë ndërrimin dhe ju tregojmë si ta dërgoni artikullin.",
             "Pasi e marrim dhe e kontrollojmë artikullin, ju dërgojmë madhësinë ose artikullin e ri.",
+          ],
+        },
+        {
+          heading: "Kostoja e dërgesës për ndërrim",
+          body: [
+            "Kostoja e korrierit për ndërrimin, si për dërgimin e artikullit te ne ashtu edhe për dërgimin e artikullit të ri te ju, paguhet nga klienti.",
           ],
         },
         {
@@ -1003,7 +997,7 @@ export const sq = {
         {
           title: "Ndërrimet dhe dhuratat",
           items: [
-            { q: "A mund ta ndërroj një artikull?", a: "Po, brenda 48 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar.", link: "exchanges" },
+            { q: "A mund ta ndërroj një artikull?", a: "Po, brenda 48 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar. Kostoja e korrierit për ndërrimin paguhet nga klienti.", link: "exchanges" },
             { q: "A mund ta kthej një artikull dhe të marr paratë?", a: "Ofrojmë vetëm ndërrime, jo rimbursime, përveç kur rimbursimi kërkohet nga ligji për mbrojtjen e konsumatorit. Kjo nuk i kufizon të drejtat tuaja ligjore, si e drejta e tërheqjes ose të drejtat për produktet me defekt.", link: "exchanges" },
             { q: "A mund ta dërgoj porosinë si dhuratë?", a: "Po. Shkruani te shënimet për korrierin se është dhuratë dhe nuk vendosim faturë brenda pakos. Çdo porosi vjen e mbështjellë me kujdes." },
           ],

@@ -1,4 +1,4 @@
-import { PiEnvelopeSimpleLight, PiInstagramLogoLight, PiMapPinLight, PiPhoneLight, PiClockLight } from "react-icons/pi";
+import { PiEnvelopeSimpleLight, PiInstagramLogoLight, PiMapPinLight, PiPhoneLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { shopConfig } from "@/lib/config";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -50,17 +50,6 @@ export function ContactPage() {
                   </div>
                 </li>
               ))}
-              <li className="flex gap-4">
-                <PiClockLight className="mt-0.5 h-5 w-5 shrink-0 text-brand-mauve" aria-hidden />
-                <div>
-                  <p className="text-[1rem] tracking-[0.08em] text-brand-mauve uppercase">{t.details.hours}</p>
-                  {t.details.hoursValue.map((line) => (
-                    <p key={line} className="mt-1 text-[1.25rem]">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </li>
             </ul>
           </Reveal>
         </div>
