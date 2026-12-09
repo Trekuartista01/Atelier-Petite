@@ -19,6 +19,7 @@ import type {
   ShopSettings,
   SizeLabel,
 } from "@/types/shop";
+import { SIZE_LABELS } from "@/types/shop";
 
 /*
  * The ONE place that knows the catalogue's table and column names (the shared Supabase project,
@@ -80,7 +81,7 @@ const PRODUCT_COLUMNS = `id, slug, name, description, material, care, price, sal
   product_collections (collection:collections (slug)),
   product_variants (id, size_label, age_group, stock, sku)`;
 
-const SIZE_ORDER = (s: SizeLabel) => parseInt(s, 10);
+const SIZE_ORDER = (s: SizeLabel) => SIZE_LABELS.indexOf(s);
 
 /** Storage paths ("products/x.jpg") → public URLs; full URLs and site paths ("/images/…") pass through. */
 function imageUrl(src: string): string {

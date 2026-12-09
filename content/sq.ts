@@ -52,7 +52,7 @@ export const sq = {
     orderDetail: { title: "Detajet e porosisë", description: "Statusi dhe detajet e porosisë suaj." },
     addresses: { title: "Adresat", description: "Adresat tuaja të ruajtura për dërgesë." },
     wishlist: { title: "Lista e dëshirave", description: "Artikujt që keni ruajtur për më vonë." },
-    sizeGuide: { title: "Udhëzuesi i madhësive", description: "Tabela e madhësive për vajza 2–10 vjeç: gjatësia, gjoksi dhe beli." },
+    sizeGuide: { title: "Udhëzuesi i madhësive", description: "Tabela e madhësive për vajza nga 12 muaj deri në 10 vjeç: madhësitë e bluzave dhe fundeve sipas moshës." },
     shipping: { title: "Dërgesa", description: "Dërgesa në gjithë Kosovën për 2–3 ditë pune: kostoja, dërgesa falas dhe afatet." },
     exchanges: { title: "Ndërrimet", description: "Si të ndërroni një artikull brenda 24 orëve nga pranimi i porosisë." },
     faq: { title: "Pyetje të shpeshta", description: "Përgjigje për pyetjet më të shpeshta rreth porosive, dërgesës dhe madhësive." },
@@ -355,27 +355,24 @@ export const sq = {
   sizeGuideTable: {
     title: "Udhëzuesi i madhësive",
     intro: "Masat janë orientuese. Nëse fëmija është mes dy madhësive, ju këshillojmë madhësinë më të madhe.",
-    columns: { size: "Madhësia", height: "Gjatësia (cm)", chest: "Gjoksi (cm)", waist: "Beli (cm)" },
+    columns: { age: "Mosha", tops: "Bluzat", skirts: "Fundet" },
     howToMeasure: "Si të matni",
     measureTips: [
       { title: "Gjatësia", body: "Matni fëmijën zbathur, me shpinë drejt pas murit, nga taban deri në majë të kokës." },
-      { title: "Gjoksi", body: "Matni rreth pjesës më të gjerë të gjoksit, nën krahë, me metër të lirshëm." },
-      { title: "Beli", body: "Matni rreth pjesës më të ngushtë të belit, mbi kërthizë, pa e shtrënguar metrin." },
     ],
     viewFullGuide: "Hap udhëzuesin e plotë",
-    tableCaption: "Masat sipas madhësisë",
-    // TODO(client): placeholder values. Replace with the brand's real size chart (height, chest, waist).
+    tableCaption: "Madhësitë e bluzave dhe fundeve sipas moshës",
+    // The client's chart (received 2026-12-09). `sizes`: the shop sizes a row covers, to highlight it on the product page.
     rows: [
-      { size: "2 vjeç", height: "86–92", chest: "52", waist: "50" },
-      { size: "3 vjeç", height: "92–98", chest: "54", waist: "51" },
-      { size: "4 vjeç", height: "98–104", chest: "56", waist: "52" },
-      { size: "5 vjeç", height: "104–110", chest: "58", waist: "53" },
-      { size: "6 vjeç", height: "110–116", chest: "60", waist: "54" },
-      { size: "7 vjeç", height: "116–122", chest: "62", waist: "55" },
-      { size: "8 vjeç", height: "122–128", chest: "64", waist: "57" },
-      { size: "9 vjeç", height: "128–134", chest: "67", waist: "59" },
-      { size: "10 vjeç", height: "134–140", chest: "70", waist: "61" },
-    ],
+      { age: "12–18 muaj", tops: "80", skirts: "XS", sizes: ["12–18 muaj"] },
+      { age: "2 vjeç", tops: "90", skirts: "XS", sizes: ["2 vjeç"] },
+      { age: "3–4 vjeç", tops: "100", skirts: "S", sizes: ["3 vjeç", "4 vjeç"] },
+      { age: "4–5 vjeç", tops: "110", skirts: "S", sizes: ["4 vjeç", "5 vjeç"] },
+      { age: "6–7 vjeç", tops: "120", skirts: "M", sizes: ["6 vjeç", "7 vjeç"] },
+      { age: "7–8 vjeç", tops: "130", skirts: "M", sizes: ["7 vjeç", "8 vjeç"] },
+      { age: "8–9 vjeç", tops: "140", skirts: "L", sizes: ["8 vjeç", "9 vjeç"] },
+      { age: "9–10 vjeç", tops: "150", skirts: "L", sizes: ["9 vjeç", "10 vjeç"] },
+    ] as { age: string; tops: string; skirts: string; sizes: readonly string[] }[],
   },
 
   /* ---------------------------------------------------------------- */
@@ -735,6 +732,7 @@ export const sq = {
   },
 
   ageGroups: {
+    "12-18m": "12–18 muaj",
     "2-4v": "2–4 vjeç",
     "5-7v": "5–7 vjeç",
     "8-10v": "8–10 vjeç",
@@ -987,7 +985,7 @@ export const sq = {
           title: "Madhësitë dhe produktet",
           items: [
             { q: "Për çfarë moshe janë veshjet?", a: "Atelier Petite krijon veshje për vajza nga 2 deri në 10 vjeç. Jo çdo model vjen në të gjitha madhësitë; madhësitë e disponueshme shfaqen te faqja e produktit." },
-            { q: "Si ta zgjedh madhësinë e duhur?", a: "Shikoni udhëzuesin e madhësive, ku masat janë sipas moshës, gjatësisë, gjoksit dhe belit. Nëse vajza është mes dy madhësive, zgjidhni më të madhen.", link: "sizeGuide" },
+            { q: "Si ta zgjedh madhësinë e duhur?", a: "Shikoni udhëzuesin e madhësive, ku madhësitë e bluzave dhe fundeve janë sipas moshës. Nëse vajza është mes dy madhësive, zgjidhni më të madhen.", link: "sizeGuide" },
             { q: "Çfarë janë kompletet?", a: "Kompletet janë kombinime të zgjedhura nga ne të një fundi dhe një bluze, që shiten si një produkt i vetëm, me madhësitë dhe stokun e vet." },
             { q: "Si t’i kujdesem veshjeve?", a: "Materiali dhe udhëzimet e kujdesit gjenden te faqja e çdo produkti dhe në etiketën e veshjes. Për tweed-in dhe kadifen ju këshillojmë pastrim kimik ose larje me dorë në ujë të ftohtë." },
             { q: "A do të ketë sërish në stok një madhësi që ka mbaruar?", a: "Disa modele i rimbushim, të tjerat janë në sasi të kufizuar. Na shkruani dhe ju njoftojmë nëse madhësia kthehet." },

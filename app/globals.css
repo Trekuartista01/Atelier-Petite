@@ -75,6 +75,17 @@
 }
 
 @layer components {
+  /* Red diagonal slash across an unavailable size on the product page (bottom-left → top-right, any box size). */
+  .size-slash {
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      #b3261e calc(50% - 0.75px),
+      #b3261e calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+  }
+
   /* Full-width page container: 20px mobile, 32px tablet, 56px desktop gutter from the screen edge */
   .container-site {
     margin-inline: auto;

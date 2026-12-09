@@ -22,10 +22,18 @@ export function isPlaceholderImage(src: string): boolean {
   return src.startsWith("/placeholder/");
 }
 
-/** Age bucket for a size label ("2 vjeç" → "2-4v"). */
+const BABY_SIZE: SizeLabel = "12–18 muaj";
+
+/** Age bucket for a size label ("2 vjeç" → "2-4v", "12–18 muaj" → "12-18m"). */
 export function ageGroupFor(size: SizeLabel): AgeGroup {
+  if (size === BABY_SIZE) return "12-18m";
   const age = parseInt(size, 10);
   return age <= 4 ? "2-4v" : age <= 7 ? "5-7v" : "8-10v";
+}
+
+/** Size part of a SKU: "2 vjeç" → "02Y", "12–18 muaj" → "1218M". */
+export function sizeSkuCode(size: SizeLabel): string {
+  return size === BABY_SIZE ? "1218M" : `${size.split(" ")[0].padStart(2, "0")}Y`;
 }
 
 /** "Fustan tweed me fjongo" → "fustan-tweed-me-fjongo" (ASCII, URL-safe). */

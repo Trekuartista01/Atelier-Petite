@@ -14,7 +14,7 @@ import { effectivePrice, formatPrice, formatPriceShort } from "@/lib/format";
 import { variantStockState, type StockState } from "@/lib/product";
 import { selectLineQuantity, useCartStore } from "@/store/cart";
 import { useHydrated } from "@/hooks/useHydrated";
-import type { Product } from "@/types/shop";
+import { SIZE_LABELS, type Product } from "@/types/shop";
 import { Accordion } from "@/components/ui/Accordion";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Price } from "./Price";
@@ -104,14 +104,16 @@ export function ProductPurchase({ product }: { product: Product }) {
           </button>
         </div>
         <div className="clear-both mt-4 flex flex-wrap gap-2">
-          {product.variants.map((v) => {
-            const state = variantStockState(v);
+          {/* Every size the shop sells is listed; one the product doesn't have, or has none left of, is crossed out in red and can't be picked. */}
+          {SIZE_LABELS.map((size) => {
+            const v = product.variants.find((x) => x.sizeLabel === size);
+            const state: StockState = v ? variantStockState(v) : "out";
             const out = state === "out";
-            const checked = v.id === variantId;
+            const checked = v != null && v.id === variantId;
             return (
               <label
-                key={v.id}
-                className={`relative inline-flex min-h-11 min-w-[4.25rem] items-center justify-center border px-3 text-[1rem] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy ${
+                key={size}
+                className={`relative inline-flex min-h-11 min-w-[4.25rem] items-center justify-center overflow-hidden border px-3 text-[1rem] whitespace-nowrap transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-burgundy ${
                   out
                     ? "cursor-not-allowed border-brand-burgundy/15 text-brand-burgundy/35"
                     : checked
@@ -122,16 +124,15 @@ export function ProductPurchase({ product }: { product: Product }) {
                 <input
                   type="radio"
                   name={`${groupId}-size`}
-                  value={v.id}
+                  value={v?.id ?? size}
                   checked={checked}
                   disabled={out}
-                  onChange={() => selectVariant(v.id)}
-                  aria-label={sq.product.sizeOption(v.sizeLabel, stockText(state, v.stock))}
+                  onChange={() => v && selectVariant(v.id)}
+                  aria-label={sq.product.sizeOption(size, stockText(state, v?.stock ?? 0))}
                   className="sr-only"
                 />
-                <span aria-hidden className={out ? "line-through decoration-1" : ""}>
-                  {v.sizeLabel}
-                </span>
+                <span aria-hidden>{size}</span>
+                {out && <span aria-hidden className="size-slash pointer-events-none absolute inset-0" />}
               </label>
             );
           })}

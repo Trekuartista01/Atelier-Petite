@@ -1,27 +1,16 @@
-import type { AgeGroup, Product, SizeLabel, Variant } from "@/types/shop";
+import type { Product, SizeLabel, Variant } from "@/types/shop";
+import { ageGroupFor, sizeSkuCode } from "@/lib/product";
 
 /* Helpers to keep the mock catalogue readable. */
 
-const AGE_GROUP: Record<SizeLabel, AgeGroup> = {
-  "2 vjeç": "2-4v",
-  "3 vjeç": "2-4v",
-  "4 vjeç": "2-4v",
-  "5 vjeç": "5-7v",
-  "6 vjeç": "5-7v",
-  "7 vjeç": "5-7v",
-  "8 vjeç": "8-10v",
-  "9 vjeç": "8-10v",
-  "10 vjeç": "8-10v",
-};
-
 /** "4 vjeç" → "04Y" */
-const skuSize = (size: SizeLabel) => `${size.split(" ")[0].padStart(2, "0")}Y`;
+const skuSize = sizeSkuCode;
 
 function variants(code: string, sizes: [SizeLabel, number][]): Variant[] {
   return sizes.map(([sizeLabel, stock]) => ({
     id: `${code}-${skuSize(sizeLabel)}`.toLowerCase(),
     sizeLabel,
-    ageGroup: AGE_GROUP[sizeLabel],
+    ageGroup: ageGroupFor(sizeLabel),
     stock,
     sku: `AP-${code}-${skuSize(sizeLabel)}`,
   }));

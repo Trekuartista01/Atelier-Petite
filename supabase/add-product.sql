@@ -6,7 +6,7 @@
 -- 2. Change the values in the block below (marked ← ) and run it in SQL Editor.
 -- 3. The product shows on the site within a few minutes.
 --
--- Prices are in CENTS: 4990 = 49,90 €. Sizes are '2 vjeç' … '10 vjeç'.
+-- Prices are in CENTS: 4990 = 49,90 €. Sizes are '12–18 muaj' (with an en dash), then '2 vjeç' … '10 vjeç'.
 -- Run it again with another slug for the next product.
 -- ===========================================================================
 
@@ -37,13 +37,14 @@ begin
   returning id into v_product;
 
   for v_size in select jsonb_object_keys(v_stock) loop
-    v_years := split_part(v_size, ' ', 1)::integer;
+    -- '12–18 muaj' is the only size in months; it counts as 1 year for the SKU and has its own age group.
+    v_years := case when v_size = '12–18 muaj' then 1 else split_part(v_size, ' ', 1)::integer end;
     insert into public.product_variants (product_id, size_label, age_group, stock, sku)
     values (
       v_product, v_size::public.size_label,
-      case when v_years <= 4 then '2-4v' when v_years <= 7 then '5-7v' else '8-10v' end,
+      case when v_size = '12–18 muaj' then '12-18m' when v_years <= 4 then '2-4v' when v_years <= 7 then '5-7v' else '8-10v' end,
       (v_stock ->> v_size)::integer,
-      upper(v_slug) || '-' || v_years || 'V'
+      upper(v_slug) || '-' || case when v_size = '12–18 muaj' then '1218M' else v_years || 'V' end
     );
   end loop;
 

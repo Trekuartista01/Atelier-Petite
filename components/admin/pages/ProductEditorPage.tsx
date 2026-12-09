@@ -6,7 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { PiArrowLeftLight, PiTrashLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
-import { ageGroupFor, slugify } from "@/lib/product";
+import { ageGroupFor, sizeSkuCode, slugify } from "@/lib/product";
 import { useAdminStore } from "@/store/admin";
 import { SIZE_LABELS, type Category, type Collection, type Product, type SizeLabel } from "@/types/shop";
 import { ProductImage } from "@/components/product/ProductImage";
@@ -23,7 +23,7 @@ interface EditorProps {
 
 type SizeState = Record<SizeLabel, { offered: boolean; stock: string }>;
 
-const skuSize = (size: SizeLabel) => `${size.split(" ")[0].padStart(2, "0")}Y`;
+const skuSize = sizeSkuCode;
 /** "fustan-tweed-me-fjongo" → "FTMF" */
 const codeFrom = (slug: string) =>
   slug

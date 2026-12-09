@@ -22,7 +22,7 @@ export async function GET() {
     sq.about.intro,
     "",
     "## Facts",
-    "- Audience: girls aged 2–10 (sizes 2 vjeç to 10 vjeç). No baby or boys' clothing.",
+    "- Audience: girls from 12 months to 10 years (sizes 12–18 muaj, then 2 vjeç to 10 vjeç). No boys' clothing.",
     `- Categories: ${categories.map((c) => c.name).join(", ")}. "Komplete" are curated skirt + top sets sold as one product.`,
     `- Delivery: Kosovo only, 2–3 working days. Shipping fee ${formatPrice(settings.shippingFee)}${settings.freeShippingThreshold != null ? `, free on orders of ${formatPriceShort(settings.freeShippingThreshold)} or more` : " on every order"}.`,
     settings.cardPaymentsEnabled

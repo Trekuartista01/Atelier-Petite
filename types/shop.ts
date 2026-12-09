@@ -9,11 +9,12 @@
 /** ISO-8601 timestamp string (what Supabase returns for timestamptz). */
 export type ISODateString = string;
 
-/** Age buckets used to group sizes. The shop is for girls aged 2–10 only. */
-export type AgeGroup = "2-4v" | "5-7v" | "8-10v";
+/** Age buckets used to group sizes. The shop is for girls from 12 months to 10 years. */
+export type AgeGroup = "12-18m" | "2-4v" | "5-7v" | "8-10v";
 
 /** Every size the shop sells, in catalogue order. A product only has some of them. */
 export const SIZE_LABELS = [
+  "12–18 muaj",
   "2 vjeç",
   "3 vjeç",
   "4 vjeç",
