@@ -1,4 +1,4 @@
-import { PiEnvelopeSimpleLight, PiInstagramLogoLight, PiMapPinLight, PiPhoneLight } from "react-icons/pi";
+import { PiEnvelopeSimpleLight, PiInstagramLogoLight, PiMapPinLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { shopConfig } from "@/lib/config";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -14,7 +14,6 @@ const c = shopConfig.contact;
 export function ContactPage() {
   const details = [
     { icon: PiEnvelopeSimpleLight, label: t.details.email, value: c.email, href: `mailto:${c.email}` },
-    { icon: PiPhoneLight, label: t.details.phone, value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}` },
     { icon: PiMapPinLight, label: t.details.address, value: c.address },
     { icon: PiInstagramLogoLight, label: t.details.instagram, value: `@${c.instagram}`, href: c.instagramUrl, external: true },
   ];

@@ -53,11 +53,6 @@ export async function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${shopConfig.contact.phone.replace(/\s/g, "")}`} className="link-underline">
-                    {shopConfig.contact.phone}
-                  </a>
-                </li>
-                <li>
                   <a
                     href={shopConfig.contact.instagramUrl}
                     target="_blank"

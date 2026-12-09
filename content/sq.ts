@@ -54,7 +54,7 @@ export const sq = {
     wishlist: { title: "Lista e dëshirave", description: "Artikujt që keni ruajtur për më vonë." },
     sizeGuide: { title: "Udhëzuesi i madhësive", description: "Tabela e madhësive për vajza 2–10 vjeç: gjatësia, gjoksi dhe beli." },
     shipping: { title: "Dërgesa", description: "Dërgesa në gjithë Kosovën për 2–3 ditë pune: kostoja, dërgesa falas dhe afatet." },
-    exchanges: { title: "Ndërrimet", description: "Si të ndërroni një artikull brenda 48 orëve nga pranimi i porosisë." },
+    exchanges: { title: "Ndërrimet", description: "Si të ndërroni një artikull brenda 24 orëve nga pranimi i porosisë." },
     faq: { title: "Pyetje të shpeshta", description: "Përgjigje për pyetjet më të shpeshta rreth porosive, dërgesës dhe madhësive." },
     privacy: { title: "Politika e privatësisë", description: "Si i mbledhim dhe i mbrojmë të dhënat tuaja personale." },
     terms: { title: "Kushtet e përdorimit", description: "Kushtet e përdorimit të faqes dhe të blerjes në Atelier Petite." },
@@ -268,7 +268,7 @@ export const sq = {
       deliveryBody: (fee: string, freeFrom: string | null) =>
         `Dërgojmë vetëm brenda Kosovës, për 2–3 ditë pune. Kostoja e dërgesës është ${fee}${freeFrom ? `, falas për porositë mbi ${freeFrom}` : ""}.`,
       exchangeBody:
-        "Ofrojmë vetëm ndërrime, jo rimbursime (përveç kur ligji për mbrojtjen e konsumatorit e kërkon). Ndërrimi është i mundur brenda 48 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar.",
+        "Ofrojmë vetëm ndërrime, jo rimbursime (përveç kur ligji për mbrojtjen e konsumatorit e kërkon). Ndërrimi është i mundur brenda 24 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar.",
       exchangeLink: "Politika e ndërrimeve",
     },
     related: "Mund t’ju pëlqejë gjithashtu",
@@ -279,7 +279,7 @@ export const sq = {
     addedTo: (name: string, size: string) => `${name} (${size}) u shtua në shportë.`,
     viewCart: "Shiko shportën",
     shippingNote: "Dërgesa në gjithë Kosovën për 2–3 ditë pune",
-    exchangeNote: "Ndërrim brenda 48 orëve nga pranimi",
+    exchangeNote: "Ndërrim brenda 24 orëve nga pranimi",
     maxQuantity: (n: number) => `Maksimumi për këtë madhësi: ${n}`,
     gallery: {
       previous: "Fotoja e mëparshme",
@@ -814,7 +814,6 @@ export const sq = {
     details: {
       heading: "Na gjeni",
       email: "Email",
-      phone: "Telefoni",
       address: "Adresa",
       instagram: "Instagram",
     },
@@ -912,11 +911,11 @@ export const sq = {
       ],
     },
 
-    // Policy confirmed by the client: exchanges only, within 48 hours; the customer pays the courier both ways.
+    // Policy confirmed by the client: exchanges only, within 24 hours; the customer pays the courier both ways.
     exchanges: {
       eyebrow: "Ndihmë",
       title: "Ndërrimet",
-      intro: "Nëse madhësia nuk përshtatet, artikullin mund ta ndërroni brenda 48 orëve nga pranimi i porosisë.",
+      intro: "Nëse madhësia nuk përshtatet, artikullin mund ta ndërroni brenda 24 orëve nga pranimi i porosisë.",
       sections: [
         {
           heading: "Vetëm ndërrime",
@@ -926,7 +925,7 @@ export const sq = {
         },
         {
           heading: "Kushtet",
-          body: ["Ndërrimi është i mundur brenda 48 orëve nga pranimi i porosisë, nëse artikulli është:"],
+          body: ["Ndërrimi është i mundur brenda 24 orëve nga pranimi i porosisë, nëse artikulli është:"],
           list: [
             "i papërdorur,",
             "i padëmtuar,",
@@ -938,7 +937,7 @@ export const sq = {
           heading: "Si të kërkoni një ndërrim",
           body: ["Ndërrimi është i thjeshtë:"],
           list: [
-            "Brenda 48 orëve nga pranimi, na shkruani përmes faqes së kontaktit ose me email, me numrin e porosisë dhe artikullin që dëshironi të ndërroni.",
+            "Brenda 24 orëve nga pranimi, na shkruani përmes faqes së kontaktit ose me email, me numrin e porosisë dhe artikullin që dëshironi të ndërroni.",
             "Ju konfirmojmë ndërrimin dhe ju tregojmë si ta dërgoni artikullin.",
             "Pasi e marrim dhe e kontrollojmë artikullin, ju dërgojmë madhësinë ose artikullin e ri.",
           ],
@@ -997,7 +996,7 @@ export const sq = {
         {
           title: "Ndërrimet dhe dhuratat",
           items: [
-            { q: "A mund ta ndërroj një artikull?", a: "Po, brenda 48 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar. Kostoja e korrierit për ndërrimin paguhet nga klienti.", link: "exchanges" },
+            { q: "A mund ta ndërroj një artikull?", a: "Po, brenda 24 orëve nga pranimi i porosisë, nëse artikulli është i papërdorur, i padëmtuar, me etiketat origjinale dhe në gjendjen në të cilën është dorëzuar. Kostoja e korrierit për ndërrimin paguhet nga klienti.", link: "exchanges" },
             { q: "A mund ta kthej një artikull dhe të marr paratë?", a: "Ofrojmë vetëm ndërrime, jo rimbursime, përveç kur rimbursimi kërkohet nga ligji për mbrojtjen e konsumatorit. Kjo nuk i kufizon të drejtat tuaja ligjore, si e drejta e tërheqjes ose të drejtat për produktet me defekt.", link: "exchanges" },
             { q: "A mund ta dërgoj porosinë si dhuratë?", a: "Po. Shkruani te shënimet për korrierin se është dhuratë dhe nuk vendosim faturë brenda pakos. Çdo porosi vjen e mbështjellë me kujdes." },
           ],

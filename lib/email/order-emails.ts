@@ -84,6 +84,6 @@ ${itemsTable(o)}
 <h2 style="font-weight:normal;font-size:16px;margin:24px 0 8px">${esc(sq.checkout.review.shipTo)}</h2>
 <p style="font-size:14px;line-height:1.6;margin:0">${address(o)}</p>
 <p style="font-size:14px;line-height:1.6;margin:20px 0 0">Porosia arrin për 2–3 ditë pune. Ju njoftojmë kur të niset.</p>
-<p style="font-size:13px;line-height:1.6;margin:16px 0 0;color:#a35d5b">Ndërrim brenda 48 orëve nga pranimi: <a href="${absoluteUrl("/nderrimet")}" style="color:#3b0710">kushtet</a>.</p>`),
+<p style="font-size:13px;line-height:1.6;margin:16px 0 0;color:#a35d5b">Ndërrim brenda 24 orëve nga pranimi: <a href="${absoluteUrl("/nderrimet")}" style="color:#3b0710">kushtet</a>.</p>`),
   };
 }

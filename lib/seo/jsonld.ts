@@ -26,7 +26,6 @@ export function organizationJsonLd(shopSettings: ShopSettings) {
     logo: absoluteUrl("/logo/logo-main-color.svg"),
     image: absoluteUrl("/images/hero-banner.jpg"),
     email: shopConfig.contact.email,
-    telephone: shopConfig.contact.phone,
     address: { "@type": "PostalAddress", addressLocality: "Prishtinë", addressCountry: "XK" },
     areaServed: shopSettings.countries.map((c) => ({ "@type": "Country", name: c === "XK" ? "Kosovë" : c })),
     currenciesAccepted: shopSettings.currency,

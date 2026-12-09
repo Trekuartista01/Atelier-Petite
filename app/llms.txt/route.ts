@@ -28,8 +28,8 @@ export async function GET() {
     settings.cardPaymentsEnabled
       ? `- Payment: card (Visa / Mastercard, debit or credit, entered on the bank's secure page)${settings.applePayEnabled ? ", Apple Pay" : ""}, or cash on delivery. No instalments.`
       : "- Payment: cash on delivery only (card payment coming soon). No instalments.",
-    "- Exchanges: within 48 hours of receiving the order, if the item is unused, undamaged, with original tags and in the condition delivered. Exchanges only, no refunds except where consumer-protection law requires one; legal rights are not limited.",
-    `- Based in ${shopConfig.contact.address}. Contact: ${shopConfig.contact.email}, ${shopConfig.contact.phone}, Instagram @${shopConfig.contact.instagram}.`,
+    "- Exchanges: within 24 hours of receiving the order, if the item is unused, undamaged, with original tags and in the condition delivered. Exchanges only, no refunds except where consumer-protection law requires one; legal rights are not limited.",
+    `- Based in ${shopConfig.contact.address}. Contact: ${shopConfig.contact.email}, Instagram @${shopConfig.contact.instagram}.`,
     "- Prices are in euro and include VAT. Site language: Albanian (sq).",
     "",
     "## Key pages",
