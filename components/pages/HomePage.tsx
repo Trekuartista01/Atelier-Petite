@@ -13,7 +13,7 @@ export async function HomePage() {
 
   return (
     <>
-      {hero && <Banner banner={hero} nextSectionId="mire-se-vini" />}
+      {hero && <Banner banner={hero} />}
       <Welcome id="mire-se-vini" />
       <CategoryShowcase />
       {featured && <FeaturedCollection collection={featured} productCount={featuredProducts.length} />}

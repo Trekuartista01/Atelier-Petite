@@ -10,7 +10,7 @@ export const mockBanners: Banner[] = [
     ctaLabel: "Zbulo koleksionin",
     ctaHref: "/koleksionet/the-winter-edit",
     image: "/images/hero-banner.jpg",
-    imageAlt: "Vajzë me fustan tweed të kuq me fjongo kadifeje, e ulur në një kolltuk të bardhë",
+    imageAlt: "Vajzë me bluzë të thurur rozë dhe fund me shtresa tyli që rrotullohet",
     isActive: true,
     sortOrder: 1,
   },

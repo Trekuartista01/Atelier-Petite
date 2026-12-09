@@ -191,8 +191,6 @@ export const sq = {
   /* ---------------------------------------------------------------- */
   home: {
     banner: {
-      scrollCue: "Zbulo",
-      scrollCueLabel: "Zbulo më shumë: kalo te seksioni tjetër",
     },
     welcome: {
       eyebrow: "Mirë se vini",

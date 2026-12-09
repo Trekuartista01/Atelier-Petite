@@ -30,11 +30,8 @@ export function Welcome({ id }: { id: string }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[var(--header-h)] bg-brand-burgundy text-brand-cream">
       <BowReveal decor={<CornerOrnaments />}>
-        <div className="container-site flex flex-col items-center py-16 text-center lg:py-20 motion-reduce:pt-0 motion-reduce:pb-20 motion-reduce:lg:pb-28">
-          {/* Continues the hero's scroll-cue line (only in the static layout, where it sits under the hero) */}
-          <span aria-hidden className="hidden h-[4.5rem] w-px bg-brand-rose/70 motion-reduce:lg:block" />
-
-          <div className="flex flex-col items-center motion-reduce:pt-16 motion-reduce:lg:pt-10">
+        <div className="container-site flex flex-col items-center py-16 text-center lg:py-20 motion-reduce:pb-20 motion-reduce:lg:pb-28">
+          <div className="flex flex-col items-center motion-reduce:pt-4">
             <Bow className="h-11 w-auto fill-brand-cream lg:h-14" />
             <p className="eyebrow mt-8 text-[1.125rem] font-normal lg:text-[1.25rem] text-brand-pink lg:mt-12">{t.eyebrow}</p>
             <RevealText

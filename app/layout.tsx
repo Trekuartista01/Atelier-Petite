@@ -15,6 +15,7 @@ import { SupabaseAuthSync } from "@/components/auth/SupabaseAuthSync";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { ShopChrome } from "@/components/layout/ShopChrome";
+import { ScrollToTopOnNavigation } from "@/components/layout/ScrollToTopOnNavigation";
 import { ShopSettingsProvider } from "@/components/providers/ShopSettingsProvider";
 import { getShopSettings } from "@/lib/data/settings";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
@@ -50,6 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="sq" className={`${baskerville.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-brand-cream text-brand-burgundy">
         <MotionProvider>
+          <Suspense>
+            <ScrollToTopOnNavigation />
+          </Suspense>
           <ShopSettingsProvider>
             <a
               href="#main"
