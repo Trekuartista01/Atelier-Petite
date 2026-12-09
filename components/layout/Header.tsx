@@ -1,11 +1,11 @@
 "use client";
 
 import { Suspense } from "react";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/use-page-path";
 import { HeaderBar } from "./HeaderBar";
 
 function HeaderWithPathname() {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   return <HeaderBar pathname={pathname} />;
 }
 

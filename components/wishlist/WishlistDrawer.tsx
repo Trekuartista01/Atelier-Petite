@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/use-page-path";
 import { PiXLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
@@ -23,7 +23,7 @@ const t = sq.wishlist;
  */
 export function WishlistDrawer() {
   const hydrated = useHydrated();
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const isOpen = useWishlistStore((s) => s.isOpen);
   const close = useWishlistStore((s) => s.closeDrawer);
   const ids = useWishlistStore((s) => s.productIds);
