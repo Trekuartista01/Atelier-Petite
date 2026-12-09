@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { sq } from "@/content/sq";
 import { Bow } from "@/components/brand/Logo";
-import { BowReveal } from "@/components/home/BowReveal";
 import { RevealText } from "@/components/ui/RevealText";
 
 const t = sq.home.welcome;
@@ -23,15 +22,17 @@ function CornerOrnaments() {
 }
 
 /**
- * "Mirë se vini" brand statement on burgundy with bow-wreath ornaments in two corners, revealed by a big bow that
- * grows as you scroll (BowReveal). Without motion (prefers-reduced-motion) it's a plain section.
+ * "Mirë se vini" brand statement on burgundy with bow-wreath ornaments in two corners. A plain section: no scroll animation.
  */
 export function Welcome({ id }: { id: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[var(--header-h)] bg-brand-burgundy text-brand-cream">
-      <BowReveal decor={<CornerOrnaments />}>
-        <div className="container-site flex flex-col items-center py-16 text-center lg:py-20 motion-reduce:pb-20 motion-reduce:lg:pb-28">
-          <div className="flex flex-col items-center motion-reduce:pt-4">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative scroll-mt-[var(--header-h)] overflow-hidden bg-brand-burgundy text-brand-cream">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <CornerOrnaments />
+      </div>
+      <div className="relative">
+        <div className="container-site flex flex-col items-center pt-20 pb-20 text-center lg:pt-24 lg:pb-28">
+          <div className="flex flex-col items-center">
             <Bow className="h-11 w-auto fill-brand-cream lg:h-14" />
             <p className="eyebrow mt-8 text-[1.125rem] font-normal lg:text-[1.25rem] text-brand-pink lg:mt-12">{t.eyebrow}</p>
             <RevealText
@@ -53,7 +54,7 @@ export function Welcome({ id }: { id: string }) {
             ))}
           </ul>
         </div>
-      </BowReveal>
+      </div>
     </section>
   );
 }
