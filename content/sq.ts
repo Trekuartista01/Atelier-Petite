@@ -20,7 +20,7 @@ export const sq = {
     default: {
       title: "Atelier Petite — Veshje elegante për vajza 2–10 vjeç",
       description:
-        "Veshje të zgjedhura me kujdes për vajza 2–10 vjeç. Tweed, kadife dhe tyl për momentet që mbahen mend. Dërgesa në gjithë Kosovën për 2–3 ditë pune.",
+        "Veshje të zgjedhura me kujdes për momentet më të bukura të fëmijëve tuaj.",
     },
     collections: {
       title: "Koleksionet",
@@ -305,7 +305,7 @@ export const sq = {
     applyFilters: "Shfaq rezultatet",
     filterLabels: {
       category: "Kategoria",
-      size: "Mosha / madhësia",
+      size: "Mosha",
       collection: "Koleksioni",
       price: "Çmimi",
     },

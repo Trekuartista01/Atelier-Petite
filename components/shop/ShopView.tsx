@@ -12,12 +12,12 @@ import {
   serializeShopParams,
   sizeToSlug,
   type ShopFilterState,
-  type SortSlug,
 } from "@/lib/shop-filters";
 import type { Category, Product } from "@/types/shop";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Drawer } from "@/components/ui/Drawer";
 import { FilterPanel, type FilterOptions } from "./FilterPanel";
+import { SortMenu } from "./SortMenu";
 
 interface ShopViewProps {
   products: Product[];
@@ -107,21 +107,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
           {isPending ? sq.shop.updating : sq.shop.results(products.length)}
         </p>
 
-        <div className="flex min-w-0 items-center gap-3">
-          <label htmlFor="shop-sort" className="label hidden text-[0.8125rem] text-brand-mauve sm:block">
-            {sq.shop.sort.label}
-          </label>
-          <select
-            id="shop-sort"
-            value={optimistic.rendit}
-            onChange={(e) => update({ ...optimistic, rendit: e.target.value as SortSlug })}
-            className="h-10 max-w-full min-w-0 cursor-pointer border border-brand-burgundy/25 bg-brand-cream pr-8 pl-3 text-[1rem] hover:border-brand-burgundy sm:text-[1.25rem]"
-          >
-            <option value="te-rejat">{sq.shop.sort.newest}</option>
-            <option value="cmimi-rritje">{sq.shop.sort.priceAscLabel}</option>
-            <option value="cmimi-zbritje">{sq.shop.sort.priceDescLabel}</option>
-          </select>
-        </div>
+        <SortMenu value={optimistic.rendit} onChange={(rendit) => update({ ...optimistic, rendit })} />
       </div>
 
       {/* Active filter pills */}
@@ -148,7 +134,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
       <div className="mt-8 lg:mt-10 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[16.5rem_minmax(0,1fr)] xl:gap-16">
         {/* Desktop sidebar */}
         <aside aria-label={sq.shop.filters} className="hidden lg:block">
-          <div className="sticky top-[calc(var(--header-h)+2rem)]">
+          <div className="sticky top-[calc(var(--header-h)+2rem)] -mx-1 max-h-[calc(100svh-var(--header-h)-4rem)] overflow-y-auto overscroll-contain px-1 [scrollbar-width:thin]">
             <FilterPanel state={optimistic} options={options} onChange={update} />
           </div>
         </aside>

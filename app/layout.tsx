@@ -37,7 +37,8 @@ export const metadata: Metadata = {
     siteName: sq.site.name,
     title: sq.meta.default.title,
     description: sq.meta.default.description,
-    images: [{ url: "/images/hero-banner.jpg", width: 1440, height: 672, alt: sq.site.tagline }],
+    // Logo centred in the middle 630px, so apps that crop the preview to a square still show all of it.
+    images: [{ url: "/images/share-logo.png", width: 1200, height: 630, alt: sq.site.name }],
   },
 };
 

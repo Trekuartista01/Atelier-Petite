@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { sq } from "@/content/sq";
 import { getCategories, getCollections, getProductFilterOptions, getProducts } from "@/lib/data";
 import { parseShopParams, toProductFilters } from "@/lib/shop-filters";
+import { SIZE_LABELS } from "@/types/shop";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProductGridSkeleton } from "@/components/product/ProductGrid";
 import { ShopView } from "@/components/shop/ShopView";
@@ -25,7 +26,7 @@ async function ShopResults({ searchParams }: { searchParams: SearchParams }) {
       state={state}
       categories={categories.map(({ slug, name }) => ({ slug, name }))}
       options={{
-        sizes: filterOptions.sizes,
+        sizes: SIZE_LABELS,
         collections: collections.map(({ slug, name, nameAccent }) => ({ slug, name, nameAccent })),
       }}
     />
