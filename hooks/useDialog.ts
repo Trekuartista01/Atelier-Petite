@@ -12,10 +12,18 @@ export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return;
     scrollLocks += 1;
-    document.documentElement.style.overflow = "hidden";
+    if (scrollLocks === 1) {
+      // Fill the space of the disappearing scrollbar so the page behind doesn't jump sideways.
+      const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+      document.documentElement.style.overflow = "hidden";
+    }
     return () => {
       scrollLocks = Math.max(0, scrollLocks - 1);
-      if (scrollLocks === 0) document.documentElement.style.overflow = "";
+      if (scrollLocks === 0) {
+        document.documentElement.style.overflow = "";
+        document.body.style.paddingRight = "";
+      }
     };
   }, [active]);
 }

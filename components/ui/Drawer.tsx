@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { PiXLight } from "react-icons/pi";
 import { sq } from "@/content/sq";
 import { useDialog, useScrollLock } from "@/hooks/useDialog";
+import { useHydrated } from "@/hooks/useHydrated";
 
 type Side = "right" | "left" | "bottom";
 
@@ -34,7 +36,11 @@ const offscreen: Record<Side, { x?: string; y?: string }> = {
   bottom: { y: "100%" },
 };
 
-/** Modal side/bottom sheet: scrim, slide-in panel, Escape/focus-trap/scroll-lock via useDialog. */
+/**
+ * Modal side/bottom sheet: scrim, slide-in panel, Escape/focus-trap/scroll-lock via useDialog.
+ * Rendered into <body>: inside a sticky or animated parent (the product column), `fixed` would be relative to that
+ * parent and the z-index trapped under the header.
+ */
 export function Drawer({ open, onClose, title, side = "right", footer, children, className = "" }: DrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -42,14 +48,18 @@ export function Drawer({ open, onClose, title, side = "right", footer, children,
   // Scroll stays locked until the panel has finished sliding out: unlocking at the start brings the scrollbar
   // back mid-animation, which shifts the page and the closing panel sideways (looked like it closed twice).
   const [exiting, setExiting] = useState(false);
-  const wasOpen = useRef(open);
-  useEffect(() => {
-    if (wasOpen.current && !open) setExiting(true);
-    wasOpen.current = open;
-  }, [open]);
+  // Set while rendering, not in an effect, so the lock never drops between "open" and "exiting".
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    setExiting(!open);
+  }
   useScrollLock(open || exiting);
 
-  return (
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+
+  return createPortal(
     <AnimatePresence onExitComplete={() => setExiting(false)}>
       {open && (
         <div className="fixed inset-0 z-[60]">
@@ -92,6 +102,7 @@ export function Drawer({ open, onClose, title, side = "right", footer, children,
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
