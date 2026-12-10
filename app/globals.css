@@ -67,6 +67,13 @@
     color: var(--color-brand-burgundy);
   }
 
+  /* Hand cursor on everything clickable (Tailwind 4 leaves buttons with the arrow) */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
   /* Visible, on-brand focus ring for keyboard users */
   :focus-visible {
     outline: 1px solid var(--color-brand-burgundy);
