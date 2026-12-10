@@ -18,7 +18,7 @@ export const sq = {
   /* ---------------------------------------------------------------- */
   meta: {
     default: {
-      title: "Atelier Petite — Veshje elegante për vajza 2–10 vjeç",
+      title: "Atelier Petite — Ku klasi fillon me hapat e vegjël",
       description:
         "Veshje të zgjedhura me kujdes për momentet më të bukura të fëmijëve tuaj.",
     },
