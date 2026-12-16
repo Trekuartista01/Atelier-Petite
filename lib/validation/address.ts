@@ -20,4 +20,7 @@ export const addressSchema = z.object({
   isDefault: z.boolean(),
 });
 
+/** Guest checkout: the same address, typed for one order and never saved. */
+export const guestAddressSchema = addressSchema.omit({ isDefault: true });
+
 export type AddressInput = z.infer<typeof addressSchema>;

@@ -1,6 +1,7 @@
 import "server-only";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { imageUrl } from "@/lib/supabase/image-url";
 import { mockProducts } from "@/lib/mock/products";
 import { mockCollections } from "@/lib/mock/collections";
 import { mockCategories } from "@/lib/mock/categories";
@@ -82,13 +83,6 @@ const PRODUCT_COLUMNS = `id, slug, name, description, material, care, price, sal
   product_variants (id, size_label, age_group, stock, sku)`;
 
 const SIZE_ORDER = (s: SizeLabel) => SIZE_LABELS.indexOf(s);
-
-/** Storage paths ("products/x.jpg") → public URLs; full URLs and site paths ("/images/…") pass through. */
-function imageUrl(src: string): string {
-  if (!src || src.startsWith("/") || /^https?:\/\//.test(src)) return src;
-  const supabase = getPublicSupabase();
-  return supabase ? supabase.storage.from("product-images").getPublicUrl(src).data.publicUrl : src;
-}
 
 const toProduct = (r: ProductRow): Product => ({
   id: r.id,

@@ -45,6 +45,8 @@ export function CheckoutSuccessPage() {
 
   const shown = hydrated ? order : null;
   const cod = shown?.paymentMethod === "para_ne_dore";
+  // A guest order has no user, so there is no order page to link to.
+  const guest = shown !== null && !shown.userId;
 
   return (
     <div className="container-site pt-14 pb-20 lg:pt-20 lg:pb-28">
@@ -69,9 +71,10 @@ export function CheckoutSuccessPage() {
             <span className="text-[1rem] text-brand-mauve">{formatDate(shown.createdAt)}</span>
           </p>
         )}
+        {guest && <p className="mx-auto mt-5 max-w-[30rem] text-[1.25rem] text-brand-mauve">{t.success.guestNote}</p>}
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href={routes.orders}>{t.success.viewOrders}</ButtonLink>
-          <ButtonLink href={routes.shop} variant="outline">
+          {!guest && <ButtonLink href={routes.orders}>{t.success.viewOrders}</ButtonLink>}
+          <ButtonLink href={routes.shop} variant={guest ? "primary" : "outline"}>
             {t.success.continueShopping}
           </ButtonLink>
         </div>

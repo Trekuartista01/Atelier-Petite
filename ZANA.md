@@ -83,6 +83,16 @@ from `place_order()`, which re-reads prices and stock.
 - Cash on delivery: when the courier has collected the money, set `payment_status = 'e_paguar'`
   (`paid_at` is filled in automatically).
 
+**Guest orders (no account).** Customers can order without an account. Those orders have
+`orders.user_id = null`, so there is no `profiles` row to join (use a left join, or they disappear from
+your list). Always show the customer from the order itself: `shipping_*`, `contact_email`,
+`contact_phone`. Status, stock and cancelling work as for any other order. Guests can't see the status on
+the site.
+
+In the database, `place_order()` (signed in) keeps its signature and `place_guest_order()` (guests, called
+only by the storefront's server) is new. Both use the internal `create_order()`. Orders only ever come
+from these two.
+
 ## 4. Images
 
 Upload to the public Storage bucket **`product-images`** (e.g. `products/fustan-tweed-1.jpg`) and store
@@ -102,7 +112,18 @@ x-webhook-secret: <REVALIDATE_SECRET>
 (Or rely on the Supabase Database Webhook "catalogue-changed" from `SUPABASE_SETUP.md`, which does the same.)
 
 **Order emails are sent by the storefront**, not by your admin: `/api/webhooks/order-created` emails
-the customer's confirmation and the "Porosi e re" notice. Don't send your own, or customers get two.
+the customer's confirmation and the "Porosi e re" notice, and `/api/webhooks/order-status` emails the
+customer when you change the status. Don't send your own, or customers get two.
+
+| You set `status` to | The customer gets |
+|---|---|
+| `ne_pergatitje` | nothing |
+| `e_derguar` | "Porosia është nisur", with the tracking number and the amount to pay |
+| `e_dorezuar` | "Porosia u dorëzua", with the 24-hour exchange reminder |
+| `e_anuluar` | "Porosia u anulua" |
+
+- Save `tracking_number` **before or together with** `e_derguar`; added later, it isn't in the email.
+- Each email goes out once per order, as soon as the status is saved. It can't be taken back.
 
 ## 6. Card payment later (about 2 weeks): your checkout
 
@@ -114,7 +135,8 @@ The code is already in the storefront and switched off. To switch it on:
 2. `update public.settings set card_payments_enabled = true;` (plus `apple_pay_enabled` if wanted).
 
 Then a **card** order is created on the storefront as before and the customer is sent to your URL.
-Cash-on-delivery orders still end on the storefront's success page.
+Cash-on-delivery orders still end on the storefront's success page. Guests can only pay cash on delivery,
+so every card order has a `user_id`.
 
 Your checkout must:
 - **load the order by `order_id` from the database** and check it belongs to the signed-in customer;

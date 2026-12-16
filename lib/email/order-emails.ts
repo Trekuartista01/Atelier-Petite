@@ -2,11 +2,12 @@ import { sq } from "@/content/sq";
 import { formatPrice } from "@/lib/format";
 import { formatShipping } from "@/lib/cart";
 import { absoluteUrl } from "@/lib/site";
-import type { PaymentMethod, PaymentStatus } from "@/types/shop";
+import { shopConfig } from "@/lib/config";
+import type { OrderStatus, PaymentMethod, PaymentStatus } from "@/types/shop";
 
 /*
  * Order emails (plain, inline-styled HTML so every mail client renders them).
- * All dynamic values are escaped. Sent by app/api/webhooks/order-created.
+ * All dynamic values are escaped. Sent by app/api/webhooks/order-created and order-status.
  * Colours are the brand tokens from globals.css written as hex: email clients don't support CSS variables.
  */
 
@@ -25,6 +26,7 @@ export interface EmailOrder {
   postalCode?: string | null;
   notes?: string | null;
   contactEmail: string;
+  trackingNumber?: string | null;
   items: { name: string; size: string; quantity: number; unitPrice: number }[];
 }
 
@@ -87,3 +89,63 @@ ${itemsTable(o)}
 <p style="font-size:13px;line-height:1.6;margin:16px 0 0;color:#a35d5b">Ndërrim brenda 24 orëve nga pranimi: <a href="${absoluteUrl("/nderrimet")}" style="color:#3b0710">kushtet</a>.</p>`),
   };
 }
+
+/* ---------------------------- Status changes (to the customer) ---------------------------- */
+
+const h1 = (text: string) => `<h1 style="font-weight:normal;font-size:26px;margin:0 0 12px">${esc(text)}</h1>`;
+const p = (html: string) => `<p style="font-size:15px;line-height:1.6;margin:0 0 8px">${html}</p>`;
+const note = (html: string) => `<p style="font-size:15px;line-height:1.6;margin:12px 0;background:#ffdcdc;padding:10px 12px">${html}</p>`;
+const small = (html: string) => `<p style="font-size:13px;line-height:1.6;margin:20px 0 0;color:#a35d5b">${html}</p>`;
+const link = (href: string, text: string) => `<a href="${href}" style="color:#3b0710">${esc(text)}</a>`;
+const contactLink = () => link(`mailto:${shopConfig.contact.email}`, shopConfig.contact.email);
+
+/** What the courier still has to collect: cash on delivery that isn't paid yet. */
+const owesCourier = (o: EmailOrder) => o.paymentMethod === "para_ne_dore" && o.paymentStatus !== "e_paguar";
+
+/** "e_derguar": on its way. */
+function shippedEmail(o: EmailOrder) {
+  return {
+    subject: `Porosia ${o.orderNumber} është nisur`,
+    html: wrap(`${h1("Porosia juaj është nisur")}
+${p(`Përshëndetje ${esc(o.fullName.split(" ")[0])}, porosia <strong>${esc(o.orderNumber)}</strong> është rrugës për te ju. Korrieri ju telefonon para dorëzimit.`)}
+${o.trackingNumber ? p(`Numri i dërgesës: <strong>${esc(o.trackingNumber)}</strong>`) : ""}
+${owesCourier(o) ? note(`Shuma për t’u paguar korrierit: <strong>${formatPrice(o.total)}</strong>, në para të gatshme.`) : ""}
+${itemsTable(o)}
+<h2 style="font-weight:normal;font-size:16px;margin:24px 0 8px">${esc(sq.checkout.review.shipTo)}</h2>
+<p style="font-size:14px;line-height:1.6;margin:0">${address(o)}</p>
+${small(`Nëse adresa ose numri i telefonit nuk është i saktë, na shkruani sa më shpejt: ${contactLink()}.`)}`),
+  };
+}
+
+/** "e_dorezuar": delivered. */
+function deliveredEmail(o: EmailOrder) {
+  return {
+    subject: `Porosia ${o.orderNumber} u dorëzua`,
+    html: wrap(`${h1("Porosia juaj u dorëzua")}
+${p(`Faleminderit, ${esc(o.fullName.split(" ")[0])}! Porosia <strong>${esc(o.orderNumber)}</strong> u dorëzua. Shpresojmë t’ju pëlqejë.`)}
+${note(`Nëse madhësia nuk përshtatet, artikullin mund ta ndërroni brenda 24 orëve nga pranimi: ${link(absoluteUrl("/nderrimet"), "si bëhet ndërrimi")}.`)}
+${itemsTable(o)}
+${small(`Nuk e keni pranuar porosinë ose keni një pyetje? Na shkruani: ${contactLink()}.`)}`),
+  };
+}
+
+/** "e_anuluar": cancelled. */
+function cancelledEmail(o: EmailOrder) {
+  return {
+    subject: `Porosia ${o.orderNumber} u anulua`,
+    html: wrap(`${h1("Porosia juaj u anulua")}
+${p(`Përshëndetje ${esc(o.fullName.split(" ")[0])}, porosia <strong>${esc(o.orderNumber)}</strong> u anulua dhe nuk do të dërgohet.`)}
+${owesCourier(o) ? p("Nuk keni asgjë për të paguar.") : ""}
+${itemsTable(o)}
+${small(`Nëse nuk e keni kërkuar ju anulimin ose keni një pyetje, na shkruani: ${contactLink()}.`)}`),
+  };
+}
+
+/** Statuses that email the customer. "e_re" is the confirmation above; "ne_pergatitje" sends nothing on purpose. */
+const statusEmails = { e_derguar: shippedEmail, e_dorezuar: deliveredEmail, e_anuluar: cancelledEmail };
+
+export type StatusWithEmail = keyof typeof statusEmails;
+
+export const isStatusWithEmail = (status: OrderStatus): status is StatusWithEmail => status in statusEmails;
+
+export const orderStatusEmail = (status: StatusWithEmail, order: EmailOrder) => statusEmails[status](order);

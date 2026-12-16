@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PiCaretDownLight, PiCheckLight, PiLockSimpleLight, PiPlusLight, PiTruckLight } from "react-icons/pi";
@@ -11,17 +11,19 @@ import { sq } from "@/content/sq";
 import { RollText } from "@/components/ui/RollText";
 import { RevealText } from "@/components/ui/RevealText";
 import { routes } from "@/lib/routes";
+import { shopConfig } from "@/lib/config";
 import { useShopSettings } from "@/components/providers/ShopSettings";
 import { formatPrice } from "@/lib/format";
 import { availablePaymentMethods, formatShipping, shippingFee } from "@/lib/cart";
 import { pixelPayload, trackPixel, type PixelItem } from "@/lib/analytics/meta-pixel";
 import { checkoutContactSchema, type CheckoutContactInput } from "@/lib/validation/checkout";
+import type { AddressInput } from "@/lib/validation/address";
 import { useAuth } from "@/hooks/useAuth";
 import { useHydrated } from "@/hooks/useHydrated";
 import { useAuthStore } from "@/store/auth";
 import { selectCartSubtotal, useCartStore } from "@/store/cart";
 import { useCheckoutStore } from "@/store/checkout";
-import { placeOrderAction, type PlaceOrderError } from "@/app/pagesa/actions";
+import { placeGuestOrderAction, placeOrderAction, type PlaceOrderError } from "@/app/pagesa/actions";
 import type { Address, CartItem, PaymentMethod, UserProfile } from "@/types/shop";
 import { AddressForm } from "@/components/account/AddressForm";
 import { CardMarks } from "@/components/checkout/PaymentMarks";
@@ -261,6 +263,16 @@ function AddressStep({
   );
 }
 
+/** Guest: one address for this order, kept in the checkout only (never saved). */
+function GuestAddressStep({ initial, onDone }: { initial: Partial<AddressInput>; onDone: (data: AddressInput) => void }) {
+  return (
+    <div>
+      <p className="mb-6 text-[1.25rem] text-brand-mauve">{t.address.guest}</p>
+      <AddressForm initial={initial} hideDefault submitLabel={t.continue} onSubmit={onDone} />
+    </div>
+  );
+}
+
 /** One delivery option (free from the threshold up): nothing to choose, just confirm. */
 function DeliveryStep({ fee, onDone }: { fee: number; onDone: () => void }) {
   return (
@@ -330,17 +342,21 @@ function PaymentStep({
 /* Flow                                                                       */
 /* -------------------------------------------------------------------------- */
 
-function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: CartItem[]; subtotal: number }) {
+/** `user` null = guest: typed address, cash on delivery only, simple bot checks (placeGuestOrderAction). */
+function CheckoutSteps({ user, items, subtotal }: { user: UserProfile | null; items: CartItem[]; subtotal: number }) {
   const router = useRouter();
   const addresses = useAuthStore((s) => s.addresses);
   const placeOrder = useCheckoutStore((s) => s.placeOrder);
   const rootRef = useRef<HTMLDivElement>(null);
   const settings = useShopSettings();
-  const methods = availablePaymentMethods(settings);
+  const methods: PaymentMethod[] = user ? availablePaymentMethods(settings) : ["para_ne_dore"];
+  const trapRef = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
 
   const [step, setStep] = useState<Step>("contact");
-  const [contact, setContact] = useState<CheckoutContactInput>({ email: user.email, phone: user.phone ?? "" });
+  const [contact, setContact] = useState<CheckoutContactInput>({ email: user?.email ?? "", phone: user?.phone ?? "" });
   const [addressId, setAddressId] = useState<string | null>(() => (addresses.find((a) => a.isDefault) ?? addresses[0])?.id ?? null);
+  const [guestAddress, setGuestAddress] = useState<AddressInput | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() => initialPaymentMethod(methods));
   const [terms, setTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
@@ -350,12 +366,16 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
   const finalizeCheckout = useCheckoutStore((s) => s.finalize);
 
   // A removed address can't stay selected.
-  const address = addresses.find((a) => a.id === addressId) ?? null;
+  const savedAddress = addresses.find((a) => a.id === addressId) ?? null;
+  const address = user ? savedAddress : guestAddress;
   const fee = shippingFee(subtotal, settings);
   const online = paysOnline(paymentMethod);
 
   // Meta Pixel: checkout started (once per checkout run; no-op without marketing consent).
   const initialItems = useRef(items);
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
   useEffect(() => {
     trackPixel("InitiateCheckout", pixelPayload(toPixelItems(initialItems.current)));
   }, []);
@@ -383,12 +403,19 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
     setOrderError(null);
     // The server re-reads prices, shipping and stock (place_order), creates the order in the shared
     // orders table and returns where to send the customer next (Zana's shop, see app/pagesa/actions.ts).
-    const result = await placeOrderAction({
-      items: items.map((i) => ({ variantId: i.variantId, quantity: i.quantity })),
-      addressId: address.id,
-      paymentMethod,
-      contact,
-    }).catch(() => null);
+    const lines = items.map((i) => ({ variantId: i.variantId, quantity: i.quantity }));
+    const request =
+      user && savedAddress
+        ? placeOrderAction({ items: lines, addressId: savedAddress.id, paymentMethod, contact })
+        : guestAddress &&
+          placeGuestOrderAction({
+            items: lines,
+            address: guestAddress,
+            contact,
+            trap: trapRef.current?.value ?? "",
+            elapsedMs: performance.now() - openedAt.current,
+          });
+    const result = await Promise.resolve(request).catch(() => null);
     if (!result?.ok) {
       setOrderError(result?.error ?? "generic");
       setPaying(false);
@@ -436,13 +463,23 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
         onEdit={() => goTo("address")}
         summary={address && <AddressLines address={address} />}
       >
-        <AddressStep
-          addresses={addresses}
-          selectedId={address?.id ?? null}
-          onSelect={setAddressId}
-          onDone={() => goTo("delivery")}
-          defaults={{ fullName: `${user.firstName} ${user.lastName}`.trim(), phone: contact.phone }}
-        />
+        {user ? (
+          <AddressStep
+            addresses={addresses}
+            selectedId={savedAddress?.id ?? null}
+            onSelect={setAddressId}
+            onDone={() => goTo("delivery")}
+            defaults={{ fullName: `${user.firstName} ${user.lastName}`.trim(), phone: contact.phone }}
+          />
+        ) : (
+          <GuestAddressStep
+            initial={guestAddress ?? { phone: contact.phone }}
+            onDone={(data) => {
+              setGuestAddress(data);
+              goTo("delivery");
+            }}
+          />
+        )}
       </StepSection>
 
       <StepSection
@@ -518,10 +555,16 @@ function CheckoutSteps({ user, items, subtotal }: { user: UserProfile; items: Ca
             }}
             error={termsError ? sq.validation.terms : undefined}
           />
+          {/* Hidden from people, screen readers and the Tab key; a name browsers don't autofill. */}
+          {!user && (
+            <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <input ref={trapRef} type="text" name="order_reference_2" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
+          )}
           {orderError && (
             <p role="alert" className="border border-brand-burgundy/30 bg-brand-blush/40 px-4 py-3 text-[1.25rem] text-brand-burgundy">
               {t.orderErrors[orderError]}
-              {(orderError === "out_of_stock" || orderError === "unavailable" || orderError === "invalid") && (
+              {(orderError === "out_of_stock" || orderError === "unavailable" || orderError === "invalid" || orderError === "guest_limit") && (
                 <>
                   {" "}
                   <Link href={routes.cart} className="link-underline">
@@ -613,7 +656,16 @@ function CheckoutLayout({ items, subtotal, fee, children }: { items: CartItem[];
   );
 }
 
-export function CheckoutPage() {
+function CheckoutSkeleton() {
+  return (
+    <div aria-hidden className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem]">
+      <div className="h-96 animate-pulse bg-brand-blush/40" />
+      <div className="hidden h-96 animate-pulse bg-brand-blush/40 lg:block" />
+    </div>
+  );
+}
+
+function CheckoutBody() {
   const hydrated = useHydrated();
   const { user, status } = useAuth();
   const items = useCartStore((s) => s.items);
@@ -621,25 +673,20 @@ export function CheckoutPage() {
   const completed = useCheckoutStore((s) => s.completed);
   const pendingClear = useCheckoutStore((s) => s.pendingClear);
   const router = useRouter();
-  const signedOut = hydrated && status !== "loading" && !user;
+  // Chosen on the sign-in page ("Vazhdo si guest"). A signed-in shopper always gets the account checkout.
+  const guest = useSearchParams().get("mysafir") === "1";
+  const signedOut = hydrated && status !== "loading" && !user && !guest;
 
-  // Accounts are required. proxy.ts already sends logged-out visitors to /hyr before this page loads;
+  // Neither signed in nor a guest: to the sign-in page. proxy.ts already does this before the page loads;
   // this covers a session that ends while the page is open. The cart (localStorage) is kept, and the
   // login page returns here (?kthehu=, checked by safeReturnPath).
   useEffect(() => {
     if (signedOut) router.replace(`${routes.login}?kthehu=${encodeURIComponent(window.location.pathname + window.location.search)}`);
   }, [signedOut, router]);
 
-  let body: React.ReactNode = null;
-  if (!hydrated || status === "loading" || signedOut) {
-    body = (
-      <div aria-hidden className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem]">
-        <div className="h-96 animate-pulse bg-brand-blush/40" />
-        <div className="hidden h-96 animate-pulse bg-brand-blush/40 lg:block" />
-      </div>
-    );
-  } else if (items.length === 0 && !pendingClear) {
-    body = (
+  if (!hydrated || status === "loading" || signedOut) return <CheckoutSkeleton />;
+  if (items.length === 0 && !pendingClear) {
+    return (
       <div className="py-10 text-center">
         <p className="text-[1.375rem]">{t.emptyTitle}</p>
         <p className="mt-2 text-[1.25rem] text-brand-mauve">{t.emptyBody}</p>
@@ -648,11 +695,26 @@ export function CheckoutPage() {
         </ButtonLink>
       </div>
     );
-  } else if (user) {
-    // Keyed by completed orders: after a purchase the next checkout starts from step 1.
-    body = <CheckoutSteps key={`${user.id}-${completed}`} user={user} items={items} subtotal={subtotal} />;
   }
+  // Said before the first step, not after the last one. The server checks it again.
+  if (!user && items.reduce((n, i) => n + i.quantity, 0) > shopConfig.guestMaxPieces) {
+    return (
+      <div className="py-10 text-center">
+        <p className="mx-auto max-w-xl text-[1.375rem]">{t.orderErrors.guest_limit}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <ButtonLink href={routes.cart}>{t.orderErrors.backToCart}</ButtonLink>
+          <ButtonLink href={`${routes.login}?kthehu=${encodeURIComponent(routes.checkout)}`} variant="outline">
+            {sq.auth.login.submit}
+          </ButtonLink>
+        </div>
+      </div>
+    );
+  }
+  // Keyed by completed orders: after a purchase the next checkout starts from step 1.
+  return <CheckoutSteps key={`${user?.id ?? "guest"}-${completed}`} user={user} items={items} subtotal={subtotal} />;
+}
 
+export function CheckoutPage() {
   return (
     <div className="intro container-site pt-8 pb-20 max-md:px-6 sm:max-md:px-10 lg:pt-14 lg:pb-28">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 lg:mb-12">
@@ -667,7 +729,10 @@ export function CheckoutPage() {
           </Link>
         </div>
       </header>
-      {body}
+      {/* useSearchParams needs a boundary; the heading stays static. */}
+      <Suspense fallback={<CheckoutSkeleton />}>
+        <CheckoutBody />
+      </Suspense>
     </div>
   );
 }

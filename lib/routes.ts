@@ -13,6 +13,12 @@ export const routes = {
   checkout: "/pagesa",
   /** Failed-payment fallback: checkout with cash on delivery preselected. */
   checkoutCashOnDelivery: "/pagesa?menyra=para-ne-dore",
+  /** Checkout without an account. Keeps the other parameters of the checkout URL the shopper came from. */
+  guestCheckout: (checkout = "/pagesa") => {
+    const params = new URLSearchParams(checkout.split("#")[0].split("?")[1]);
+    params.set("mysafir", "1");
+    return `/pagesa?${params}`;
+  },
   checkoutSuccess: "/pagesa/sukses",
   checkoutFailed: "/pagesa/deshtoi",
   login: "/hyr",

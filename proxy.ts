@@ -13,8 +13,9 @@ type CookieToSet = { name: string; value: string; options: Parameters<NextRespon
  *  1. Refreshes the Supabase session (getUser) and writes the refreshed cookies to both the
  *     request (so Server Components see them) and the response (so the browser stores them).
  *  2. Passes the current path to server code (PATHNAME_HEADER) for "come back after login" links.
- *  3. A logged-out visitor on /llogaria or /pagesa (checkout needs an account) gets a real 307 to
- *     /hyr?kthehu=<this page>, and comes back here after signing in (password, Google or email link).
+ *  3. A logged-out visitor on /llogaria or /pagesa gets a real 307 to /hyr?kthehu=<this page>, and
+ *     comes back here after signing in (password, Google or email link). From checkout they can also
+ *     continue as a guest there: /pagesa?mysafir=1 is let through.
  *
  *  4. Production: /admin is retired (lib/admin/retired.ts). Redirect to Zana's admin
  *     (NEXT_PUBLIC_ADMIN_URL), or 404 when it isn't set.
@@ -57,9 +58,10 @@ export async function proxy(request: NextRequest) {
   const isAccount = pathname === routes.account || pathname.startsWith(`${routes.account}/`);
   // Only the checkout itself: /pagesa/sukses and /pagesa/deshtoi stay reachable.
   const isCheckout = pathname === routes.checkout;
+  const isGuestCheckout = isCheckout && request.nextUrl.searchParams.get("mysafir") === "1";
 
   let response: NextResponse;
-  if ((isAccount || isCheckout) && !hasUser) {
+  if ((isAccount || (isCheckout && !isGuestCheckout)) && !hasUser) {
     const back = safeReturnPath(currentPath, routes.account);
     response = NextResponse.redirect(new URL(`${routes.login}?kthehu=${encodeURIComponent(back)}`, request.url));
   } else {

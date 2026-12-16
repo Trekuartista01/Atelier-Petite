@@ -432,6 +432,7 @@ export const sq = {
       useThis: "Dërgo këtu",
       saveAndUse: "Ruaj dhe vazhdo",
       savedNote: "Adresa e re ruhet edhe në llogarinë tuaj.",
+      guest: "Shkruani adresën ku dëshironi ta merrni porosinë.",
       none: "Nuk keni ende adresa të ruajtura. Shtoni adresën ku dëshironi ta merrni porosinë.",
     },
     delivery: {
@@ -475,6 +476,7 @@ export const sq = {
       invalid: "Shporta ka artikuj që nuk mund të porositen më. Kontrolloni shportën dhe provoni përsëri.",
       address: "Adresa e zgjedhur nuk u gjet. Zgjidhni ose shtoni një adresë tjetër.",
       too_many: "Shumë përpjekje radhazi. Prisni disa minuta dhe provoni përsëri.",
+      guest_limit: "Pa llogari mund të porosisni deri në 10 copë. Për më shumë, hyni në llogari ose hiqni disa artikuj nga shporta.",
       generic: "Porosia nuk u dërgua. Provoni përsëri pas pak.",
       backToCart: "Shko te shporta",
     },
@@ -493,6 +495,7 @@ export const sq = {
       orderNumber: "Numri i porosisë",
       details: "Detajet e porosisë",
       viewOrders: "Shiko porositë e mia",
+      guestNote: "Ruajeni numrin e porosisë. Ju duhet nëse na shkruani për këtë porosi.",
       continueShopping: "Vazhdo blerjet",
     },
     failed: {
@@ -513,7 +516,7 @@ export const sq = {
   /* ---------------------------------------------------------------- */
   auth: {
     /** On /hyr and /regjistrohu when the shopper came from checkout (?kthehu=/pagesa). */
-    checkoutNotice: "Për të përfunduar porosinë ju duhet një llogari, kështu mund ta ndiqni porosinë dhe t’i ruani adresat. Shporta juaj ju pret.",
+    continueAsGuest: "Vazhdo si guest",
     login: {
       title: "Mirë se u kthyet",
       intro: "Hyni në llogarinë tuaj për të ndjekur porositë dhe për të paguar më shpejt.",
@@ -894,7 +897,7 @@ export const sq = {
         {
           heading: "Ndjekja e porosisë",
           body: [
-            "Kur porosia niset, ju dërgojmë një email me numrin e dërgesës. Statusin e porosisë mund ta shihni edhe te llogaria juaj, në faqen “Porositë e mia”.",
+            "Kur porosia niset, ju dërgojmë një email me numrin e dërgesës. Nëse keni porositur me llogari, statusin mund ta shihni edhe te faqja “Porositë e mia”.",
             "Korrieri ju telefonon para dorëzimit. Ju lutemi sigurohuni që numri i telefonit në porosi është i saktë.",
           ],
         },
@@ -965,7 +968,7 @@ export const sq = {
         {
           title: "Porositë dhe pagesa",
           items: [
-            { q: "A më duhet llogari për të blerë?", a: "Mund të shfletoni dhe ta mbushni shportën pa llogari. Për të përfunduar porosinë ju duhet një llogari, kështu mund ta ndiqni porosinë dhe t’i ruani adresat për herën tjetër." },
+            { q: "A më duhet llogari për të blerë?", a: "Jo. Mund të porositni si guest, vetëm me email, numër telefoni dhe adresë. Me llogari mund ta ndiqni porosinë dhe t’i ruani adresat për herën tjetër." },
             // Launch: cash on delivery only. When card payments go live, restore the card answers
             // (Visa / Mastercard on the bank's secure page; we never see or store card details).
             { q: "Si mund të paguaj?", a: "Për momentin pagesa bëhet me para në dorë, kur ta pranoni porosinë nga korrieri. Pagesa me kartelë vjen së shpejti. Nuk ofrojmë pagesë me këste." },
@@ -1015,6 +1018,7 @@ export const sq = {
           body: ["Mbledhim vetëm të dhënat që nevojiten për t’ju shërbyer:"],
           list: [
             "të dhënat e llogarisë: emri, mbiemri, email-i dhe telefoni,",
+            "kur porositni si guest: emri, email-i, telefoni dhe adresa e dërgesës për atë porosi,",
             "adresat e dërgesës që ruani,",
             "historinë e porosive,",
             "mesazhet që na dërgoni përmes formularit të kontaktit,",
@@ -1035,7 +1039,7 @@ export const sq = {
       updated: "2026-11-24",
       sections: [
         { heading: "Të përgjithshme", body: ["Faqja atelierpetite.shop drejtohet nga Atelier Petite, Prishtinë, Kosovë. Blerjet në këtë faqe janë të disponueshme vetëm për dërgesë brenda Kosovës."] },
-        { heading: "Llogaria", body: ["Për të përfunduar një porosi ju duhet një llogari. Jeni përgjegjës për saktësinë e të dhënave dhe për ruajtjen e fjalëkalimit tuaj."] },
+        { heading: "Llogaria", body: ["Mund të porositni me llogari ose si guest. Jeni përgjegjës për saktësinë e të dhënave që jepni dhe, nëse keni llogari, për ruajtjen e fjalëkalimit tuaj."] },
         { heading: "Produktet dhe çmimet", body: ["Përpiqemi që fotot dhe përshkrimet të jenë sa më të sakta. Ngjyrat mund të duken pak ndryshe në ekrane të ndryshme. Të gjitha çmimet janë në euro dhe përfshijnë TVSH-në."] },
         { heading: "Porosia dhe pagesa", body: ["Për momentin pagesa bëhet me para në dorë gjatë pranimit të porosisë. Porosia konsiderohet e pranuar pasi t’ju kemi dërguar email-in e konfirmimit. Nëse një artikull nuk është më në stok, ju njoftojmë para dërgesës."] },
         { heading: "Dërgesa dhe ndërrimet", body: ["Kushtet e dërgesës dhe të ndërrimeve përshkruhen në faqet “Dërgesa” dhe “Ndërrimet”, të cilat janë pjesë e këtyre kushteve."] },

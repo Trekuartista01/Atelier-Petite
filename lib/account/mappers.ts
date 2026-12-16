@@ -1,3 +1,4 @@
+import { imageUrl } from "@/lib/supabase/image-url";
 import type { Address, Order, OrderItem, UserProfile } from "@/types/shop";
 
 /* Supabase rows (snake_case) → app types (camelCase). Safe on server and client. */
@@ -108,7 +109,7 @@ export const toOrder = (r: OrderRow): Order => ({
     productName: i.product_name,
     productSlug: i.product_slug,
     sizeLabel: i.size_label,
-    image: i.image,
+    image: imageUrl(i.image),
     unitPrice: i.unit_price,
     quantity: i.quantity,
   })),

@@ -60,24 +60,34 @@ function SwitchLink({ text, label, href }: { text: string; label: string; href: 
 }
 
 /**
- * Explains the detour when the shopper was sent here from checkout. The cart stays as it was.
+ * "Vazhdo si guest", above the sign-in options, only when the shopper was sent here from checkout. The cart
+ * stays as it was.
  * useSearchParams (not window.location): on an in-app redirect this renders before the address bar updates.
  */
-function CheckoutNoticeInner() {
+function GuestCheckoutInner() {
   const back = safeReturnPath(useSearchParams().get("kthehu"), "");
   if (back !== routes.checkout && !back.startsWith(`${routes.checkout}?`)) return null;
   return (
-    <div className="mb-7">
-      <FormNotice>{t.checkoutNotice}</FormNotice>
-    </div>
+    <>
+      <ButtonLink href={routes.guestCheckout(back)} variant="outline" className="w-full">
+        {t.continueAsGuest}
+      </ButtonLink>
+      {googleSignInAvailable ? (
+        <div className="h-4" />
+      ) : (
+        <div className="my-7">
+          <OrDivider />
+        </div>
+      )}
+    </>
   );
 }
 
 /** Suspense keeps the rest of the page static (search params are request-time). */
-function CheckoutNotice() {
+function GuestCheckout() {
   return (
     <Suspense fallback={null}>
-      <CheckoutNoticeInner />
+      <GuestCheckoutInner />
     </Suspense>
   );
 }
@@ -86,8 +96,8 @@ export function LoginPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.login.title} intro={t.login.intro}>
-      <CheckoutNotice />
       <AuthCallbackError />
+      <GuestCheckout />
       {googleSignInAvailable && (
         <>
           <GoogleButton />
@@ -106,7 +116,7 @@ export function RegisterPage() {
   const done = useReturnNavigation();
   return (
     <AuthCard title={t.register.title} intro={t.register.intro} wide>
-      <CheckoutNotice />
+      <GuestCheckout />
       {googleSignInAvailable && (
         <>
           <GoogleButton />

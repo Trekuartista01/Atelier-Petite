@@ -4,6 +4,8 @@
  */
 export const shopConfig = {
   maxQuantityPerLine: 10,
+  /** Most pieces in one order without an account (all sizes together): one fake order can't empty the stock. */
+  guestMaxPieces: 10,
   /** Show "Vetëm X të mbetura" at or below this stock. */
   lowStockThreshold: 3,
   // TODO(client): confirm business details.

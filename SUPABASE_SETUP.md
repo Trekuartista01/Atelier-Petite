@@ -78,16 +78,22 @@ the browser talks to Supabase directly)
 - Put the Turnstile **site key** in Vercel as `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (login, sign-up and
   forgot-password then show the check). Turn both on together: CAPTCHA on in Supabase without the
   site key in Vercel blocks every login.
+- Guest checkout doesn't use Turnstile. It has its own checks in `app/pagesa/actions.ts`: limits per
+  connection and phone number, a hidden field, a minimum time, and at most 10 pieces per order.
 
 ## 6. Database webhooks (Database → Webhooks)
 
 | Name | Table / events | URL | Header |
 |---|---|---|---|
 | order-created | `orders`, Insert | `https://atelierpetite.shop/api/webhooks/order-created` | `x-webhook-secret: <ORDER_WEBHOOK_SECRET>` |
+| order-status | `orders`, Update | `https://atelierpetite.shop/api/webhooks/order-status` | `x-webhook-secret: <ORDER_WEBHOOK_SECRET>` |
 | catalogue-changed | `products`, `product_variants`, `product_collections`, `collections`, `categories`, `banners`, `settings`; Insert, Update, Delete | `https://atelierpetite.shop/api/revalidate` | `x-webhook-secret: <REVALIDATE_SECRET>` |
 
-Both are POST. The first emails Zana about each new order. The second makes changes from her admin
-show on the site right away (otherwise within minutes).
+All are POST. Set the timeout of the two order webhooks to 5000 ms (sending an email can take longer than
+the default second). `order-created` emails the shop and the customer about a new order. `order-status`
+emails the customer when an order is on its way, delivered or cancelled; create it only after the migration
+`…_order_status_emails.sql` is applied and the site is deployed. `catalogue-changed` makes changes from
+Zana's admin show on the site right away (otherwise within minutes).
 
 ## 7. Keys for Vercel
 
@@ -95,8 +101,8 @@ Settings → API:
 - Project URL → `NEXT_PUBLIC_SUPABASE_URL`
 - anon / publishable key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - service_role / secret key → `SUPABASE_SERVICE_ROLE_KEY`. **Server only: never in a `NEXT_PUBLIC_`
-  variable, never in chat or in git.** The site uses it for the shared rate limits, account deletion
-  and the order email.
+  variable, never in chat or in git.** The site uses it for guest orders, the shared rate limits,
+  account deletion and the order email.
 
 The full list of variables is in `.env.example`.
 
@@ -108,6 +114,7 @@ The shop sends two kinds of email, both through **Resend** (resend.com) from `at
 |---|---|---|
 | Sign-up confirmation, password reset, email change | Supabase Auth | SMTP settings + templates (step 3, 4) |
 | Order confirmation to the customer, "Porosi e re" to the shop | the storefront (`/api/webhooks/order-created`) | Vercel keys + webhook (step 5) |
+| On its way, delivered, cancelled (to the customer) | the storefront (`/api/webhooks/order-status`) | Vercel keys + webhook (step 5) |
 
 1. **Resend account** → Domains → Add `atelierpetite.shop`. Resend shows DNS records (SPF, DKIM, and
    optionally DMARC). Add them where the domain's DNS is managed (the registrar, or Vercel → Domains if
@@ -137,7 +144,8 @@ The shop sends two kinds of email, both through **Resend** (resend.com) from `at
    - `ORDER_WEBHOOK_SECRET` = a long random value (e.g. from a password generator)
    - `SUPABASE_SERVICE_ROLE_KEY` (already needed for other things)
 
-   Then the **order-created** webhook from section 6, with the same `ORDER_WEBHOOK_SECRET` in its header.
+   Then the **order-created** and **order-status** webhooks from section 6, both with the same
+   `ORDER_WEBHOOK_SECRET` in their header.
 6. **Test**: sign up with a new address → the Albanian confirmation email arrives; "Forgot password" →
    the reset email arrives; place an order → the customer and the shop both get an email.
 

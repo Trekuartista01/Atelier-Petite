@@ -16,6 +16,10 @@ import { createSupabaseAdminClient } from "@/lib/server/supabase-admin";
 
 export const LIMITS = {
   placeOrder: { limit: 10, windowSeconds: 10 * 60 },
+  /** Guest checkout, per IP. Not lower: mobile networks put many shoppers behind one IP. */
+  guestOrder: { limit: 10, windowSeconds: 10 * 60 },
+  /** Guest checkout, per phone number (normalised). */
+  guestOrderPhone: { limit: 3, windowSeconds: 60 * 60 },
   resetPassword: { limit: 5, windowSeconds: 15 * 60 },
   deleteAccount: { limit: 3, windowSeconds: 60 * 60 },
   accountWrite: { limit: 30, windowSeconds: 60 },
