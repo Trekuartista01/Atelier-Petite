@@ -37,7 +37,7 @@
   }
   @media (min-width: 1024px) {
     :root {
-      --header-h: 5.75rem;
+      --header-h: 5rem;
     }
   }
 
@@ -93,7 +93,7 @@
     );
   }
 
-  /* Full-width page container: 20px mobile, 32px tablet, 56px desktop gutter from the screen edge */
+  /* Full-width page container: 20px mobile, 32px tablet, 52px desktop gutter from the screen edge */
   .container-site {
     margin-inline: auto;
     width: 100%;
@@ -106,7 +106,7 @@
   }
   @media (min-width: 1024px) {
     .container-site {
-      padding-inline: 3.5rem; /* 56px site gutter */
+      padding-inline: 3.25rem; /* 52px site gutter */
     }
   }
 

@@ -1,0 +1,160 @@
+/*
+ * FrameReveal — the image opens from a small rounded frame in the centre,
+ * keeps growing without stopping, and widens to fill its box while the
+ * photo slowly zooms out. Pure CSS (clip-path + transform), no JS animation
+ * library, so it runs the same on phones, tablets and desktops.
+ *
+ * Plays once the image has loaded (or after a short fallback), so slow
+ * connections never show an empty frame opening.
+ */
+
+/*
+ * The frame fills the outer box (sized and positioned by Tailwind classes on the component).
+ * The outer box never gets a position from here: Tailwind v4 utilities live in a cascade layer,
+ * so anything set in this unlayered file would override them.
+ */
+.frame {
+  --frame-dur: 2.2s;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Hidden until ready: a closed frame in the centre. */
+  -webkit-clip-path: inset(50% 50% 50% 50% round 16px);
+  clip-path: inset(50% 50% 50% 50% round 16px);
+  /* Own compositing layer: smooth on iOS Safari / low-end Android. */
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.16);
+}
+
+.ready {
+  animation: frameOpen var(--frame-dur) linear both;
+  will-change: clip-path;
+}
+.ready .media {
+  animation: frameZoom var(--frame-dur) linear both;
+  will-change: transform;
+}
+
+/* After the animation: drop will-change and the clip so the image behaves normally. */
+.done {
+  -webkit-clip-path: none;
+  clip-path: none;
+  animation: none;
+  will-change: auto;
+}
+.done .media {
+  transform: none;
+  animation: none;
+  will-change: auto;
+}
+
+/* Visitors who turn off animations see the image straight away. */
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .ready {
+    -webkit-clip-path: none;
+    clip-path: none;
+    animation: none;
+  }
+  .media,
+  .ready .media {
+    transform: none;
+    animation: none;
+  }
+}
+
+@keyframes frameOpen {
+  0.0% { -webkit-clip-path: inset(50.00% 50.00% 50.00% 50.00% round 16.0px); clip-path: inset(50.00% 50.00% 50.00% 50.00% round 16.0px); }
+  2.5% { -webkit-clip-path: inset(49.97% 49.98% 49.97% 49.98% round 16.0px); clip-path: inset(49.97% 49.98% 49.97% 49.98% round 16.0px); }
+  5.0% { -webkit-clip-path: inset(49.81% 49.84% 49.81% 49.84% round 16.0px); clip-path: inset(49.81% 49.84% 49.81% 49.84% round 16.0px); }
+  7.5% { -webkit-clip-path: inset(49.41% 49.49% 49.41% 49.49% round 16.0px); clip-path: inset(49.41% 49.49% 49.41% 49.49% round 16.0px); }
+  10.0% { -webkit-clip-path: inset(48.69% 48.86% 48.69% 48.86% round 16.0px); clip-path: inset(48.69% 48.86% 48.69% 48.86% round 16.0px); }
+  12.5% { -webkit-clip-path: inset(47.61% 47.94% 47.61% 47.94% round 16.0px); clip-path: inset(47.61% 47.94% 47.61% 47.94% round 16.0px); }
+  15.0% { -webkit-clip-path: inset(46.17% 46.69% 46.17% 46.69% round 16.0px); clip-path: inset(46.17% 46.69% 46.17% 46.69% round 16.0px); }
+  17.5% { -webkit-clip-path: inset(44.37% 45.13% 44.37% 45.13% round 16.0px); clip-path: inset(44.37% 45.13% 44.37% 45.13% round 16.0px); }
+  20.0% { -webkit-clip-path: inset(42.23% 43.28% 42.23% 43.28% round 16.0px); clip-path: inset(42.23% 43.28% 42.23% 43.28% round 16.0px); }
+  22.5% { -webkit-clip-path: inset(39.82% 41.19% 39.82% 41.19% round 16.0px); clip-path: inset(39.82% 41.19% 39.82% 41.19% round 16.0px); }
+  25.0% { -webkit-clip-path: inset(37.18% 38.91% 37.18% 38.91% round 16.0px); clip-path: inset(37.18% 38.91% 37.18% 38.91% round 16.0px); }
+  27.5% { -webkit-clip-path: inset(34.38% 36.49% 34.38% 36.49% round 16.0px); clip-path: inset(34.38% 36.49% 34.38% 36.49% round 16.0px); }
+  30.0% { -webkit-clip-path: inset(31.50% 34.00% 31.50% 34.00% round 16.0px); clip-path: inset(31.50% 34.00% 31.50% 34.00% round 16.0px); }
+  32.5% { -webkit-clip-path: inset(28.62% 31.51% 28.62% 31.51% round 16.0px); clip-path: inset(28.62% 31.51% 28.62% 31.51% round 16.0px); }
+  35.0% { -webkit-clip-path: inset(25.82% 29.09% 25.82% 29.09% round 16.0px); clip-path: inset(25.82% 29.09% 25.82% 29.09% round 16.0px); }
+  37.5% { -webkit-clip-path: inset(23.18% 26.81% 23.18% 26.81% round 16.0px); clip-path: inset(23.18% 26.81% 23.18% 26.81% round 16.0px); }
+  40.0% { -webkit-clip-path: inset(20.77% 24.72% 20.77% 24.72% round 16.0px); clip-path: inset(20.77% 24.72% 20.77% 24.72% round 16.0px); }
+  42.5% { -webkit-clip-path: inset(18.63% 22.87% 18.63% 22.87% round 16.0px); clip-path: inset(18.63% 22.87% 18.63% 22.87% round 16.0px); }
+  45.0% { -webkit-clip-path: inset(16.81% 21.29% 16.81% 21.29% round 16.0px); clip-path: inset(16.81% 21.29% 16.81% 21.29% round 16.0px); }
+  47.5% { -webkit-clip-path: inset(15.27% 19.92% 15.27% 19.92% round 15.9px); clip-path: inset(15.27% 19.92% 15.27% 19.92% round 15.9px); }
+  50.0% { -webkit-clip-path: inset(14.01% 18.73% 14.01% 18.73% round 15.7px); clip-path: inset(14.01% 18.73% 14.01% 18.73% round 15.7px); }
+  52.5% { -webkit-clip-path: inset(12.99% 17.69% 12.99% 17.69% round 15.3px); clip-path: inset(12.99% 17.69% 12.99% 17.69% round 15.3px); }
+  55.0% { -webkit-clip-path: inset(12.16% 16.74% 12.16% 16.74% round 14.7px); clip-path: inset(12.16% 16.74% 12.16% 16.74% round 14.7px); }
+  57.5% { -webkit-clip-path: inset(11.43% 15.81% 11.43% 15.81% round 14.0px); clip-path: inset(11.43% 15.81% 11.43% 15.81% round 14.0px); }
+  60.0% { -webkit-clip-path: inset(10.70% 14.81% 10.70% 14.81% round 13.2px); clip-path: inset(10.70% 14.81% 10.70% 14.81% round 13.2px); }
+  62.5% { -webkit-clip-path: inset(9.87% 13.67% 9.87% 13.67% round 12.2px); clip-path: inset(9.87% 13.67% 9.87% 13.67% round 12.2px); }
+  65.0% { -webkit-clip-path: inset(8.95% 12.39% 8.95% 12.39% round 11.0px); clip-path: inset(8.95% 12.39% 8.95% 12.39% round 11.0px); }
+  67.5% { -webkit-clip-path: inset(7.96% 11.02% 7.96% 11.02% round 9.8px); clip-path: inset(7.96% 11.02% 7.96% 11.02% round 9.8px); }
+  70.0% { -webkit-clip-path: inset(6.92% 9.58% 6.92% 9.58% round 8.5px); clip-path: inset(6.92% 9.58% 6.92% 9.58% round 8.5px); }
+  72.5% { -webkit-clip-path: inset(5.87% 8.13% 5.87% 8.13% round 7.2px); clip-path: inset(5.87% 8.13% 5.87% 8.13% round 7.2px); }
+  75.0% { -webkit-clip-path: inset(4.84% 6.70% 4.84% 6.70% round 6.0px); clip-path: inset(4.84% 6.70% 4.84% 6.70% round 6.0px); }
+  77.5% { -webkit-clip-path: inset(3.86% 5.34% 3.86% 5.34% round 4.7px); clip-path: inset(3.86% 5.34% 3.86% 5.34% round 4.7px); }
+  80.0% { -webkit-clip-path: inset(2.95% 4.09% 2.95% 4.09% round 3.6px); clip-path: inset(2.95% 4.09% 2.95% 4.09% round 3.6px); }
+  82.5% { -webkit-clip-path: inset(2.15% 2.98% 2.15% 2.98% round 2.6px); clip-path: inset(2.15% 2.98% 2.15% 2.98% round 2.6px); }
+  85.0% { -webkit-clip-path: inset(1.47% 2.03% 1.47% 2.03% round 1.8px); clip-path: inset(1.47% 2.03% 1.47% 2.03% round 1.8px); }
+  87.5% { -webkit-clip-path: inset(0.92% 1.27% 0.92% 1.27% round 1.1px); clip-path: inset(0.92% 1.27% 0.92% 1.27% round 1.1px); }
+  90.0% { -webkit-clip-path: inset(0.51% 0.70% 0.51% 0.70% round 0.6px); clip-path: inset(0.51% 0.70% 0.51% 0.70% round 0.6px); }
+  92.5% { -webkit-clip-path: inset(0.23% 0.32% 0.23% 0.32% round 0.3px); clip-path: inset(0.23% 0.32% 0.23% 0.32% round 0.3px); }
+  95.0% { -webkit-clip-path: inset(0.07% 0.10% 0.07% 0.10% round 0.1px); clip-path: inset(0.07% 0.10% 0.07% 0.10% round 0.1px); }
+  97.5% { -webkit-clip-path: inset(0.01% 0.01% 0.01% 0.01% round 0.0px); clip-path: inset(0.01% 0.01% 0.01% 0.01% round 0.0px); }
+  100.0% { -webkit-clip-path: inset(0.00% 0.00% 0.00% 0.00% round 0.0px); clip-path: inset(0.00% 0.00% 0.00% 0.00% round 0.0px); }
+}
+
+@keyframes frameZoom {
+  0.0% { transform: scale(1.1600); }
+  2.5% { transform: scale(1.1590); }
+  5.0% { transform: scale(1.1580); }
+  7.5% { transform: scale(1.1570); }
+  10.0% { transform: scale(1.1560); }
+  12.5% { transform: scale(1.1550); }
+  15.0% { transform: scale(1.1540); }
+  17.5% { transform: scale(1.1530); }
+  20.0% { transform: scale(1.1520); }
+  22.5% { transform: scale(1.1510); }
+  25.0% { transform: scale(1.1500); }
+  27.5% { transform: scale(1.1490); }
+  30.0% { transform: scale(1.1480); }
+  32.5% { transform: scale(1.1470); }
+  35.0% { transform: scale(1.1460); }
+  37.5% { transform: scale(1.1450); }
+  40.0% { transform: scale(1.1440); }
+  42.5% { transform: scale(1.1430); }
+  45.0% { transform: scale(1.1418); }
+  47.5% { transform: scale(1.1401); }
+  50.0% { transform: scale(1.1375); }
+  52.5% { transform: scale(1.1337); }
+  55.0% { transform: scale(1.1286); }
+  57.5% { transform: scale(1.1223); }
+  60.0% { transform: scale(1.1148); }
+  62.5% { transform: scale(1.1061); }
+  65.0% { transform: scale(1.0966); }
+  67.5% { transform: scale(1.0864); }
+  70.0% { transform: scale(1.0759); }
+  72.5% { transform: scale(1.0652); }
+  75.0% { transform: scale(1.0547); }
+  77.5% { transform: scale(1.0446); }
+  80.0% { transform: scale(1.0353); }
+  82.5% { transform: scale(1.0268); }
+  85.0% { transform: scale(1.0195); }
+  87.5% { transform: scale(1.0135); }
+  90.0% { transform: scale(1.0087); }
+  92.5% { transform: scale(1.0051); }
+  95.0% { transform: scale(1.0027); }
+  97.5% { transform: scale(1.0011); }
+  100.0% { transform: scale(1.0000); }
+}

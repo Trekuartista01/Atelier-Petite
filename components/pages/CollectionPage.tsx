@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { sq } from "@/content/sq";
 import { getCollectionBySlug, getCollections, getProducts } from "@/lib/data";
+import { FrameReveal } from "@/components/ui/FrameReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -39,9 +39,10 @@ export async function CollectionPage({ slug }: { slug: string }) {
             )}
           </p>
         </Reveal>
-        <Reveal immediate delay={0.15} className="relative order-1 aspect-[4/5] overflow-hidden lg:order-2 lg:aspect-auto lg:h-[min(76svh,44rem)]">
-          <Image src={collection.coverImage} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-        </Reveal>
+        {/* Opens from a small frame in the centre, like the collections on the homepage */}
+        <div className="relative order-1 aspect-[4/5] lg:order-2 lg:aspect-auto lg:h-[min(76svh,44rem)]">
+          <FrameReveal src={collection.coverImage} immediate priority sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0" />
+        </div>
       </section>
 
       <section aria-labelledby="collection-products" className="rise-on-view container-site pb-20 lg:pb-28">

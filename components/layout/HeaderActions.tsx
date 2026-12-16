@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PiHandbagLight, PiHeartLight, PiUserLight } from "react-icons/pi";
+import { FiHeart, FiShoppingBag, FiUser } from "react-icons/fi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -11,14 +11,14 @@ import { useWishlistStore } from "@/store/wishlist";
 export const iconButton =
   "relative inline-flex h-10 w-10 items-center justify-center text-brand-burgundy transition-opacity duration-300 hover:opacity-60 lg:h-11 lg:w-11";
 
-function CountBadge({ count }: { count: number }) {
+function CountBadge({ count, inline = false }: { count: number; inline?: boolean }) {
   if (count <= 0) return null;
   return (
     <span
       aria-hidden
       // Re-mounts when the count changes, so the badge bounces each time something is added.
       key={count}
-      className="pop absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-burgundy px-1 font-sans text-[0.75rem] leading-none text-brand-cream lg:top-1.5 lg:right-1"
+      className={`pop absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-burgundy px-1 font-sans text-[0.75rem] leading-none text-brand-cream ${inline ? "lg:static lg:h-[1.125rem] lg:min-w-[1.125rem]" : "lg:top-1.5 lg:right-1"}`}
     >
       {count > 99 ? "99+" : count}
     </span>
@@ -28,7 +28,7 @@ function CountBadge({ count }: { count: number }) {
 export function AccountLink({ className = "" }: { className?: string }) {
   return (
     <Link href={routes.account} className={`${iconButton} ${className}`} aria-label={sq.header.account}>
-      <PiUserLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+      <FiUser className="h-5 w-5" strokeWidth={1.75} aria-hidden />
     </Link>
   );
 }
@@ -49,7 +49,7 @@ export function WishlistLink({ className = "" }: { className?: string }) {
         className={`${iconButton} ${className}`}
         aria-label={shown ? `${sq.header.wishlist} (${shown})` : sq.header.wishlist}
       >
-        <PiHeartLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+        <FiHeart className="h-5 w-5" strokeWidth={1.75} aria-hidden />
         <CountBadge count={shown} />
       </button>
     );
@@ -60,13 +60,13 @@ export function WishlistLink({ className = "" }: { className?: string }) {
       className={`${iconButton} ${className}`}
       aria-label={shown ? `${sq.header.wishlist} (${shown})` : sq.header.wishlist}
     >
-      <PiHeartLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+      <FiHeart className="h-5 w-5" strokeWidth={1.75} aria-hidden />
       <CountBadge count={shown} />
     </Link>
   );
 }
 
-/** Cart icon with item count; opens the cart drawer. */
+/** Cart icon with item count (beside the bag on desktop); opens the cart drawer. */
 export function CartButton({ className = "" }: { className?: string }) {
   const hydrated = useHydrated();
   const count = useCartStore(selectCartCount);
@@ -77,11 +77,11 @@ export function CartButton({ className = "" }: { className?: string }) {
       type="button"
       onClick={openCart}
       aria-haspopup="dialog"
-      className={`${iconButton} ${className}`}
+      className={`${iconButton} lg:w-auto lg:min-w-11 lg:gap-1.5 lg:px-3 ${className}`}
       aria-label={shown ? `${sq.header.cart}: ${sq.header.cartCount(shown)}` : sq.header.cart}
     >
-      <PiHandbagLight className="h-[1.4rem] w-[1.4rem]" aria-hidden />
-      <CountBadge count={shown} />
+      <FiShoppingBag className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden />
+      <CountBadge count={shown} inline />
     </button>
   );
 }

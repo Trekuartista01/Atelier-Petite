@@ -6,15 +6,7 @@ export interface NavLink {
   href: string;
 }
 
-/** Main navigation (header, desktop). Order from the design. */
-export const mainNav: NavLink[] = [
-  { label: sq.nav.home, href: routes.home },
-  { label: sq.nav.collections, href: routes.collections },
-  { label: sq.nav.shop, href: routes.shop },
-  { label: sq.nav.about, href: routes.about },
-];
-
-/** Mobile menu: main nav + Kontakt. */
+/** Menu behind the header's two-line button (all screen sizes). */
 export const mobileNav: NavLink[] = [
   { label: sq.nav.home, href: routes.home },
   { label: sq.nav.collections, href: routes.collections },
@@ -25,9 +17,10 @@ export const mobileNav: NavLink[] = [
 
 export const footerNav = {
   shop: [
-    { label: sq.footer.shopLinks.girls, href: routes.shop },
-    { label: sq.footer.shopLinks.newCollection, href: routes.collection("the-winter-edit") },
-    { label: sq.footer.shopLinks.everyday, href: routes.collection("petite-collection") },
+    { label: sq.nav.home, href: routes.home },
+    { label: sq.nav.collections, href: routes.collections },
+    { label: sq.nav.shop, href: routes.shop },
+    { label: sq.nav.about, href: routes.about },
   ],
   help: [
     { label: sq.footer.helpLinks.shipping, href: routes.shipping },
@@ -42,7 +35,6 @@ export const footerNav = {
   legal: [
     { label: sq.footer.legal.terms, href: routes.terms },
     { label: sq.footer.legal.privacy, href: routes.privacy },
-    { label: sq.footer.legal.cookies, href: routes.cookies },
   ],
 } satisfies Record<string, NavLink[]>;
 

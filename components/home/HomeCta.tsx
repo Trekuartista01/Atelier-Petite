@@ -13,14 +13,14 @@ const t = sq.homeCta;
  */
 export function HomeCta() {
   return (
-    <section aria-labelledby="home-cta-title" className="relative bg-brand-pink pt-[5.75rem] pb-[6.5rem] text-center">
+    <section aria-labelledby="home-cta-title" className="relative bg-brand-pink pt-[5.5rem] pb-[6.2rem] text-center">
       <span aria-hidden className="scallop-up absolute inset-x-0 bottom-full [--scallop-color:var(--color-brand-pink)]" />
       <span aria-hidden className="scallop-up absolute inset-x-0 bottom-0 [--scallop-color:var(--color-brand-burgundy)]" />
 
       <div className="container-site">
-        <Reveal className="border border-brand-rose px-6 pt-11 pb-20 lg:pb-[5.5rem]">
+        <Reveal className="border border-brand-rose px-6 pt-11 pb-20 lg:pb-[5.6rem]">
           <Bow className="mx-auto h-[3.75rem] w-auto fill-brand-burgundy" />
-          <p className="mt-12 text-[1.25rem] text-brand-mauve">{t.eyebrow}</p>
+          <p className="mt-11 text-[1.25rem] text-brand-mauve">{t.eyebrow}</p>
           <RevealText as="h2" id="home-cta-title" text={t.title} className="mt-7 text-[2.5rem] leading-[1.15] lg:text-[2.875rem]" />
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href={routes.shop}>{t.primary}</ButtonLink>

@@ -57,7 +57,7 @@ export function RevealText({
         {/* The padding / negative margin pair gives descenders and italic overhangs room inside the mask without moving the layout. */}
         <span className="-mx-[0.08em] -mt-[0.06em] -mb-[0.18em] inline-block overflow-hidden px-[0.08em] pt-[0.06em] pb-[0.18em] align-top">
           <motion.span
-            className="inline-block will-change-transform motion-reduce:transform-none! motion-reduce:opacity-100!"
+            className="inline-block motion-reduce:transform-none! motion-reduce:opacity-100!"
             initial={{ y: "110%", opacity: 0 }}
             animate={inView ? { y: "0%", opacity: 1 } : undefined}
             transition={{ duration: 0.9, ease, delay: delay + (offset + i) * step }}

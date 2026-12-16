@@ -3,6 +3,7 @@ import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { Bow } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { OpenUp } from "@/components/ui/OpenUp";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 
@@ -39,9 +40,9 @@ export function AboutPage() {
       {/* Story: photo left, text right */}
       <section aria-labelledby="about-story" className={`${screen} container-site py-16 lg:py-20`}>
         <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
-          <Reveal className="relative aspect-[3/4] max-h-[calc(100svh-var(--header-h)-6rem)] w-full overflow-hidden">
+          <OpenUp className="relative aspect-[3/4] max-h-[calc(100svh-var(--header-h)-6rem)] w-full">
             <Image src={t.story.image} alt={t.story.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-          </Reveal>
+          </OpenUp>
           <Reveal delay={0.1} className="lg:max-w-[34rem]">
             <p className="eyebrow text-brand-mauve">{t.story.eyebrow}</p>
             <RevealText as="h2" id="about-story" text={t.story.title} className="mt-4 text-[2rem] leading-tight lg:text-[3rem]" />
@@ -82,21 +83,18 @@ export function AboutPage() {
             <span aria-hidden className="mt-8 block h-px w-8 bg-brand-rose" />
             <RevealText text={t.accent} lang="fr" delay={0.4} stagger={0.08} className="mt-6 text-[1.625rem] text-brand-mauve italic" />
           </Reveal>
-          <Reveal
-            delay={0.1}
-            className="relative order-first aspect-[4/5] max-h-[calc(100svh-var(--header-h)-6rem)] w-full overflow-hidden md:order-last md:justify-self-center lg:max-w-[32rem]"
-          >
+          <OpenUp className="relative order-first aspect-[4/5] max-h-[calc(100svh-var(--header-h)-6rem)] w-full md:order-last md:justify-self-center lg:max-w-[32rem]">
             <Image src={t.identity.image} alt={t.identity.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-          </Reveal>
+          </OpenUp>
         </div>
       </section>
 
-      {/* CTA: rose band with scalloped edges (cream page above, burgundy footer below), framed box. Smaller than a screen. */}
-      <section aria-labelledby="about-cta" className="relative bg-brand-rose py-16 lg:py-20">
+      {/* CTA: pink band, same colours as HomeCta, with scalloped edges (cream page above, burgundy footer below), framed box. Smaller than a screen. */}
+      <section aria-labelledby="about-cta" className="relative bg-brand-pink py-16 lg:py-20">
         <span aria-hidden className="scallop-down absolute inset-x-0 top-0 [--scallop-color:var(--color-brand-cream)]" />
         <span aria-hidden className="scallop-up absolute inset-x-0 bottom-0 [--scallop-color:var(--color-brand-burgundy)]" />
         <div className="container-site w-full">
-          <Reveal className="mx-auto flex max-w-[60rem] flex-col items-center justify-center border border-brand-burgundy/35 px-6 py-12 text-center lg:py-14">
+          <Reveal className="mx-auto flex max-w-[60rem] flex-col items-center justify-center border border-brand-rose px-6 py-12 text-center lg:py-14">
             <Bow className="h-9 w-auto fill-brand-burgundy lg:h-10" />
             <RevealText text={t.cta.body} delay={0.1} className="mt-6 text-[1rem] text-brand-mauve" />
             <RevealText as="h2" id="about-cta" text={t.cta.title} delay={0.2} className="mt-3 text-[1.875rem] leading-tight lg:text-[2.375rem]" />

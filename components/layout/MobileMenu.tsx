@@ -33,7 +33,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label={sq.header.menu}
-          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-brand-cream xl:hidden"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-brand-cream"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -50,7 +50,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               <PiXLight className="h-6 w-6" aria-hidden />
             </button>
             <Link href={routes.home} onNavigate={onClose} aria-label={sq.header.homeLink}>
-              <LogoHorizontal className="h-[1.6rem] w-auto" bowClassName="fill-brand-rose" textClassName="fill-brand-burgundy" title={sq.site.name} />
+              <LogoHorizontal className="h-[1.6rem] w-auto sm:h-8 lg:h-10 wide:h-[2.75rem]" bowClassName="fill-brand-rose" textClassName="fill-brand-burgundy" title={sq.site.name} />
             </Link>
             <span />
           </div>
@@ -68,7 +68,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                     href={link.href}
                     onNavigate={onClose}
                     aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                    className="block py-2 text-[2.125rem] leading-tight aria-[current=page]:italic aria-[current=page]:text-brand-mauve"
+                    className="block py-2 text-[2.5rem] leading-tight lg:text-[2.875rem] aria-[current=page]:italic aria-[current=page]:text-brand-mauve"
                   >
                     {link.label}
                   </Link>
@@ -82,8 +82,8 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.45 }}
             >
-              <Link href={routes.account} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
-                <PiUserLight className="h-5 w-5" aria-hidden />
+              <Link href={routes.account} onNavigate={onClose} className="label flex items-center gap-3.5 py-2.5 text-[1.0625rem]">
+                <PiUserLight className="h-6 w-6" aria-hidden />
                 {sq.header.account}
               </Link>
               <MobileWishlistItem onClose={onClose} />
@@ -116,13 +116,13 @@ function MobileWishlistItem({ onClose }: { onClose: () => void }) {
   const openDrawer = useWishlistStore((s) => s.openDrawer);
   const content = (
     <>
-      <PiHeartLight className="h-5 w-5" aria-hidden />
+      <PiHeartLight className="h-6 w-6" aria-hidden />
       {sq.header.wishlist}
     </>
   );
   if (signedIn) {
     return (
-      <Link href={routes.wishlist} onNavigate={onClose} className="label flex items-center gap-3 py-2.5">
+      <Link href={routes.wishlist} onNavigate={onClose} className="label flex items-center gap-3.5 py-2.5 text-[1.0625rem]">
         {content}
       </Link>
     );
@@ -134,7 +134,7 @@ function MobileWishlistItem({ onClose }: { onClose: () => void }) {
         onClose();
         openDrawer();
       }}
-      className="label flex items-center gap-3 py-2.5"
+      className="label flex items-center gap-3.5 py-2.5 text-[1.0625rem]"
     >
       {content}
     </button>

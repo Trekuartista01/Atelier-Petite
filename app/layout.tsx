@@ -16,6 +16,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { ShopChrome } from "@/components/layout/ShopChrome";
 import { ScrollToTopOnNavigation } from "@/components/layout/ScrollToTopOnNavigation";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ShopSettingsProvider } from "@/components/providers/ShopSettingsProvider";
 import { getShopSettings } from "@/lib/data/settings";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-brand-cream text-brand-burgundy">
         <MotionProvider>
           <ScrollToTopOnNavigation />
+          <SmoothScroll />
           <ShopSettingsProvider>
             <a
               href="#main"

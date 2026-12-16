@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
-import { PiListLight, PiMagnifyingGlassLight } from "react-icons/pi";
+import { FiSearch } from "react-icons/fi";
 import { sq } from "@/content/sq";
 import { routes } from "@/lib/routes";
 import { LogoHorizontal } from "@/components/brand/Logo";
 import { AccountLink, CartButton, WishlistLink, iconButton } from "./HeaderActions";
 import { MobileMenu } from "./MobileMenu";
 import { SearchPanel } from "./SearchPanel";
-import { isActive, mainNav } from "./navigation";
 
 /**
  * Header bar. `pathname` is null in the Suspense fallback (unknown during prerender).
@@ -44,20 +43,20 @@ export function HeaderBar({ pathname }: { pathname: string | null }) {
   return (
     <header
       // Negative margin on the homepage lets the Banner slide under the sticky header.
-      className={`sticky top-0 z-50 ${overBanner ? "-mb-[var(--header-h)]" : ""}`}
+      className={`sticky top-0 z-50 ${overBanner ? "-mb-[calc(var(--header-h)+1px)]" : ""}`}
     >
       <div
         // While transparent, a soft cream fade (::before) keeps the logo and links legible over the video.
-        className={`relative border-b transition-[background-color,border-color] duration-500 ease-[var(--ease-soft)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[160%] before:bg-gradient-to-b before:from-brand-cream/85 before:via-brand-cream/45 before:to-transparent before:transition-opacity before:duration-500 ${transparent ? "before:opacity-100" : "before:opacity-0"} ${
+        className={`relative border-b transition-[background-color,border-color] duration-500 ease-[var(--ease-soft)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[160%] before:bg-gradient-to-b before:from-brand-cream/85 before:via-brand-cream/45 before:to-transparent before:transition-opacity before:duration-500 lg:before:hidden ${transparent ? "before:opacity-100" : "before:opacity-0"} ${
           transparent
             ? "border-transparent bg-transparent"
             : "border-brand-burgundy/15 bg-brand-cream"
         }`}
       >
         <div className="container-site relative grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-          {/* Left: menu + search (mobile) / main nav (desktop) */}
+          {/* Left: menu (and search on small screens) */}
           <div className="flex items-center justify-self-start">
-            <div className="-ml-2.5 flex items-center xl:hidden">
+            <div className="-ml-2.5 flex items-center lg:-ml-2">
               <button
                 type="button"
                 className={iconButton}
@@ -66,38 +65,22 @@ export function HeaderBar({ pathname }: { pathname: string | null }) {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
               >
-                <PiListLight className="h-6 w-6" aria-hidden />
+                <span aria-hidden className="flex w-7 flex-col gap-1.5">
+                  <span className="h-px bg-brand-mauve" />
+                  <span className="h-px bg-brand-mauve" />
+                </span>
               </button>
               <button
                 type="button"
-                className={iconButton}
+                className={`${iconButton} lg:hidden`}
                 onClick={() => setSearchOpen((o) => !o)}
                 aria-label={sq.header.search}
                 aria-expanded={searchOpen}
                 aria-controls="site-search"
               >
-                <PiMagnifyingGlassLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+                <FiSearch className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </button>
             </div>
-
-            <nav aria-label={sq.header.mainNav} className="hidden xl:block">
-              <ul className="flex items-center gap-7 wide:gap-9">
-                {mainNav.map((link) => {
-                  const active = isActive(pathname, link.href);
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        aria-current={active ? "page" : undefined}
-                        className={`label link-underline text-[0.875rem] whitespace-nowrap ${active ? "font-semibold" : ""}`}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
           </div>
 
           {/* Center: logo */}
@@ -111,16 +94,16 @@ export function HeaderBar({ pathname }: { pathname: string | null }) {
           </Link>
 
           {/* Right: actions */}
-          <div className="-mr-2.5 flex items-center justify-self-end lg:mr-[-0.6rem] lg:gap-1">
+          <div className="-mr-2.5 flex items-center justify-self-end lg:mr-[-0.75rem]">
             <button
               type="button"
-              className={`${iconButton} max-xl:hidden`}
+              className={`${iconButton} max-lg:hidden`}
               onClick={() => setSearchOpen((o) => !o)}
               aria-label={sq.header.search}
               aria-expanded={searchOpen}
               aria-controls="site-search"
             >
-              <PiMagnifyingGlassLight className="h-[1.35rem] w-[1.35rem]" aria-hidden />
+              <FiSearch className="h-5 w-5" strokeWidth={1.75} aria-hidden />
             </button>
             <AccountLink className="max-sm:hidden" />
             {/* Very small phones (<360px): wishlist lives in the menu only */}

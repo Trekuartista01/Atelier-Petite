@@ -19,7 +19,9 @@ const HERO_POSTER = "/images/hero-twirl-poster.jpg";
 export function Banner({ banner }: { banner: BannerData }) {
   return (
     <section aria-labelledby="banner-title" className="relative bg-brand-cream">
-      <div data-hero className="relative h-[calc(68svh+var(--header-h))] min-h-[30rem] w-full overflow-hidden lg:h-[calc(100svh-2.5rem)] lg:max-h-[60rem] lg:min-h-[44rem]">
+      <div data-hero className="relative h-[calc(68svh+var(--header-h))] min-h-[30rem] w-full overflow-hidden lg:h-[min(50.83vw,100svh-2.5rem)] lg:min-h-[36rem]">
+        {/* Desktop: the 16:9 frame sits 14.65% to the right (design v4), so the girl stands clear of the copy; the wash below covers its edge. */}
+        <div className="absolute inset-y-0 left-0 w-full lg:left-[14.65%]">
         <Image
           src={HERO_POSTER}
           alt={banner.imageAlt}
@@ -27,17 +29,17 @@ export function Banner({ banner }: { banner: BannerData }) {
           priority
           quality={85}
           sizes="100vw"
-          // Mobile: centre on the skirt. Desktop: anchored left, which keeps the girl as far right of the copy as the frame allows.
-          className="object-cover object-[60%_center] lg:object-left"
+          className="object-cover object-[60%_center] lg:object-center"
         />
-        <HeroVideo src={HERO_VIDEO} mobileSrc={HERO_VIDEO_MOBILE} className="absolute inset-0 h-full w-full object-cover object-[60%_center] lg:object-left" />
-        {/* Soft cream wash on the left for legibility of the copy (desktop) */}
+        <HeroVideo src={HERO_VIDEO} mobileSrc={HERO_VIDEO_MOBILE} className="absolute inset-0 h-full w-full object-cover object-[60%_center] lg:object-center" />
+        </div>
+        {/* Cream on the left, fading into the photo (desktop) */}
         <div
           aria-hidden
-          className="absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-brand-cream/70 via-brand-cream/25 to-transparent lg:block"
+          className="absolute inset-y-0 left-0 hidden w-[82%] bg-[linear-gradient(to_right,var(--color-brand-cream)_32%,transparent)] lg:block xl:w-[62%]"
         />
 
-        <div className="absolute inset-0 hidden items-center pt-[var(--header-h)] lg:flex">
+        <div className="absolute inset-0 hidden items-center pt-[calc(var(--header-h)-1.25rem)] lg:flex">
           <BannerCopy banner={banner} headingId="banner-title" />
         </div>
       </div>
@@ -67,7 +69,7 @@ function BannerCopy({ banner, headingId }: { banner: BannerData; headingId: stri
         </Reveal>
         {banner.body && (
           <Reveal immediate delay={0.25}>
-            <RevealText text={banner.body} delay={0.3} className="mt-5 max-w-[26rem] text-[1.25rem] leading-[1.75] lg:mt-7 lg:text-[1.25rem]" />
+            <RevealText text={banner.body} delay={0.3} className="mt-5 max-w-[26rem] text-[1.25rem] leading-[1.75] lg:mt-7" />
           </Reveal>
         )}
         <Reveal immediate delay={0.4}>

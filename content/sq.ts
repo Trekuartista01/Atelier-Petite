@@ -67,9 +67,7 @@ export const sq = {
   /* ---------------------------------------------------------------- */
   announcement: {
     delivery: "Dërgesa në gjithë Kosovën",
-    freeShipping: (amount: string) => `Dërgesë falas për porositë mbi ${amount}`,
-    payment: "Pagesë me kartelë ose para në dorë",
-    paymentCod: "Pagesë me para në dorë",
+    freeShipping: (amount: string) => `Transport falas për porositë mbi ${amount}`,
   },
 
   nav: {
@@ -104,11 +102,6 @@ export const sq = {
     helpHeading: "Ndihmë",
     brandHeading: "Atelier Petite",
     // TODO(client): the design footer lists "Djem" (boys) and "Dhurata"/"Paketimi ynë" pages that are not in scope. Confirm.
-    shopLinks: {
-      girls: "Modelet",
-      newCollection: "Koleksioni i ri",
-      everyday: "Për çdo ditë",
-    },
     helpLinks: {
       shipping: "Dërgesa",
       exchanges: "Ndërrimet",
@@ -194,23 +187,16 @@ export const sq = {
     banner: {
     },
     welcome: {
-      eyebrow: "Mirë se vini",
-      titleStart: "Veshje fëmijësh, të zgjedhura me kujdes për",
+      titleStart: "Veshje për fëmijë, të zgjedhura me kujdes për",
       titleAccent: "momentet që mbahen mend.",
-      values: ["Elegancë", "Cilësi", "Përzgjedhje e kujdesshme", "Momente të veçanta"],
+      cta: "Rreth nesh",
     },
     // The homepage feature keeps its own title; the collection itself is named "Festive Collection".
-    featured: { name: "The Festive", nameAccent: "Edit" },
-    categories: {
-      eyebrow: "Kategoritë",
-      title: "Bli sipas kategorisë",
-      seeAll: "Shiko të gjitha",
-      cards: [
-        { title: "Modelet", subtitle: "2–10 vjeç", href: "/modelet", image: "/images/cat-modelet-blush-tutu.jpg", alt: "Vajzë me kardigan rozë të thurur, fund tyli dhe çizme dimri" },
-        { title: "Koleksioni i ri", subtitle: "Dimër 2026", href: "/koleksionet/the-winter-edit", image: "/images/cat-xmas-red-tweed.jpg", alt: "Vajzë me fustan tweed të kuq me fjongo kadifeje" },
-        { title: "Për çdo ditë", subtitle: "Basic Vintage Collection", href: "/koleksionet/petite-collection", image: "/images/everyday-pink-cardigan.jpg", alt: "Kardigan rozë i thurur me kopsa perlash, fjongo krem dhe etiketën Atelier Petite" },
-      ],
-    },
+    featured: { name: "The Festive", nameAccent: "Edit", seeMore: "Shiko më shumë" },
+    collections: [
+      { name: "Festive", nameAccent: "Collection", season: "Dimër 2026", href: "/koleksionet/the-winter-edit", image: "/images/about-girls-dancing.jpg", imageClassName: "object-[50%_68%]", alt: "Dy vajza që vallëzojnë me trikotazh dhe funde tyli" },
+      { name: "Basic Vintage", nameAccent: "Collection", season: "Dimër 2026", href: "/koleksionet/petite-collection", image: "/images/basic-vintage-kick-wide.webp", imageClassName: "object-center", alt: "Vajzë me triko bordo dhe fund tyli që hedh këmbën me gëzim" },
+    ],
     details: {
       eyebrow: "Cilësia & mjeshtëria",
       title: "Bukuria qëndron te",
@@ -219,7 +205,7 @@ export const sq = {
       // TODO(client): detail-gold-button.jpg and detail-green-tulle.jpg are low-res crops from the design mockup; replace with the original photos.
       items: [
         { title: "Tweed me fjongo kadifeje", body: "Tweed i butë i zbukuruar me fjongo kadifeje që i japin veshjes një prekje elegante.", image: "/images/detail-red-tweed.jpg", alt: "Tweed i kuq me fjongo kadifeje" },
-        { title: "Triko me volan delikate", body: "Triko i butë me volane të holla dhe një lule të vogël, i këndshëm në lëkurë.", image: "/images/detail-ruffle-knit.jpg", alt: "Triko rozë me volan dhe lule të punuara me grep" },
+        { title: "Triko me volan delikate", body: "Triko i butë me volane të holla dhe lule të vogla, i këndshëm në lëkurë.", image: "/images/detail-ruffle-knit.jpg", alt: "Triko rozë me volan dhe lule të punuara me grep" },
         { title: "Kopsa të arta", body: "Kopsa të bukura mbi material, një detaj i vogël që i jep karakter veshjes.", image: "/images/detail-gold-button.jpg", alt: "Kopsë e artë mbi triko të kuqe" },
         { title: "Kadife dhe tyl me shkëlqim", body: "Kadife e gjelbër e thellë me tyl që shkëlqen lehtë, e përkryer për ditët e festave.", image: "/images/detail-green-tulle.jpg", alt: "Fustan kadifeje i gjelbër me fund tyli me shkëlqim" },
       ],

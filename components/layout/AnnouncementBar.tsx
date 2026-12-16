@@ -10,11 +10,6 @@ export async function AnnouncementBar() {
         {shopSettings.freeShippingThreshold != null && shopSettings.shippingFee > 0
           ? sq.announcement.freeShipping(formatPriceShort(shopSettings.freeShippingThreshold))
           : sq.announcement.delivery}
-        {/* The second half only fits on one line from tablet width up. */}
-        <span className="hidden sm:inline">
-          <span aria-hidden className="mx-3">·</span>
-          {shopSettings.cardPaymentsEnabled ? sq.announcement.payment : sq.announcement.paymentCod}
-        </span>
       </p>
     </div>
   );
