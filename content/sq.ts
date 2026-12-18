@@ -474,7 +474,7 @@ export const sq = {
       eyebrow: "Porosia u krye",
       title: "Faleminderit",
       body: "Porosia juaj u pranua. Do t’ju dërgojmë një email konfirmimi së shpejti.",
-      bodyWithEmail: (email: string) => `Porosia juaj u pranua. Konfirmimin do ta dërgojmë në ${email}.`,
+      bodyWithEmail: (email: string) => `Porosia juaj u pranua. Konfirmimi do të dërgohet në ${email}.`,
       cod: "Do ta paguani gjatë pranimit të porosisë",
       codAmount: (total: string) => `Shuma për t’u paguar korrierit: ${total}, në para të gatshme.`,
       paymentMethod: "Mënyra e pagesës",
