@@ -64,6 +64,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Serve photos as they are, straight from Supabase Storage and /public. Vercel's Hobby image quota ran out
+    // (402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED, 21 Dec 2026), which left newer product photos blank.
+    // Remove this line after an upgrade to Vercel Pro to get resized photos again.
+    unoptimized: true,
     qualities: [75, 85],
     // Product, collection and banner photos uploaded in the admin (Supabase Storage, public bucket).
     remotePatterns: supabaseUrl ? [new URL(`${supabaseUrl}/storage/v1/object/public/**`)] : [],
