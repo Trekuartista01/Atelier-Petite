@@ -2,7 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { CATALOGUE_TAG, fetchProducts } from "./source";
 import { effectivePrice } from "@/lib/format";
 import { normalizeSearch } from "@/lib/search";
-import type { Product, ProductFilters, SizeLabel } from "@/types/shop";
+import { CHART_SIZES, isCurrentSize } from "@/lib/product";
+import { SIZE_LABELS, type Product, type ProductFilters, type SizeLabel } from "@/types/shop";
 
 /*
  * Catalogue reads from the shared Supabase project (tables: see ./source.ts).
@@ -84,13 +85,17 @@ export async function getRelatedProducts(productId: string, limit = 4): Promise<
 export async function getProductFilterOptions(): Promise<{
   /** Published products in the whole catalogue (0 = nothing in the shop yet). */
   count: number;
+  /** Sizes at least one published product has, in order. */
+  sizes: readonly SizeLabel[];
   minPrice: number;
   maxPrice: number;
 }> {
   const published = (await catalogue()).filter((p) => p.isPublished);
   const prices = published.map(effectivePrice);
+  const offered = new Set(published.flatMap((p) => p.variants.filter(isCurrentSize).map((v) => v.sizeLabel)));
   return {
     count: published.length,
+    sizes: offered.size ? SIZE_LABELS.filter((s) => offered.has(s)) : CHART_SIZES,
     minPrice: prices.length ? Math.min(...prices) : 0,
     maxPrice: prices.length ? Math.max(...prices) : 0,
   };

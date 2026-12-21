@@ -9,24 +9,46 @@
 /** ISO-8601 timestamp string (what Supabase returns for timestamptz). */
 export type ISODateString = string;
 
-/** Age buckets used to group sizes. The shop is for girls from 12 months to 10 years. */
-export type AgeGroup = "12-18m" | "2-4v" | "5-7v" | "8-10v";
+/** Age buckets used to group sizes. The shop is for girls from 12 months to 12 years. */
+export type AgeGroup = "12-18m" | "2-4v" | "5-7v" | "8-10v" | "11-12v";
 
-/** Every size the shop sells, in catalogue order. A product only has some of them. */
+/**
+ * Every size a variant can have, in catalogue order: the supplier's chart plus the older single-year sizes.
+ * Products move to the chart by hand in Zana's admin, so both kinds can exist at once.
+ * Labels use an en dash (–) and must match the `size_label` domain in Supabase exactly.
+ */
 export const SIZE_LABELS = [
   "12–18 muaj",
   "2 vjeç",
   "3 vjeç",
+  "3–4 vjeç",
   "4 vjeç",
+  "4–5 vjeç",
   "5 vjeç",
   "6 vjeç",
+  "6–7 vjeç",
   "7 vjeç",
   "8 vjeç",
+  "8–9 vjeç",
   "9 vjeç",
+  "9–10 vjeç",
   "10 vjeç",
+  "11–12 vjeç",
 ] as const;
 
 export type SizeLabel = (typeof SIZE_LABELS)[number];
+
+/** The supplier's size chart (18 Dec 2026): height in cm per size, in order. New products use only these. */
+export const SIZE_CHART_CM = {
+  "12–18 muaj": 80,
+  "2 vjeç": 90,
+  "3–4 vjeç": 100,
+  "4–5 vjeç": 110,
+  "6–7 vjeç": 120,
+  "8–9 vjeç": 130,
+  "9–10 vjeç": 140,
+  "11–12 vjeç": 150,
+} as const satisfies Partial<Record<SizeLabel, number>>;
 
 export interface Variant {
   id: string;

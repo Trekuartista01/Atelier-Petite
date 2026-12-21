@@ -11,10 +11,10 @@ import { useShopSettings } from "@/components/providers/ShopSettings";
 import { pixelPayload, trackPixel } from "@/lib/analytics/meta-pixel";
 import { routes } from "@/lib/routes";
 import { effectivePrice, formatPrice, formatPriceShort } from "@/lib/format";
-import { variantStockState, type StockState } from "@/lib/product";
+import { sizeCm, sizesToShow, variantStockState, type StockState } from "@/lib/product";
 import { selectLineQuantity, useCartStore } from "@/store/cart";
 import { useHydrated } from "@/hooks/useHydrated";
-import { SIZE_LABELS, type Product } from "@/types/shop";
+import type { Product } from "@/types/shop";
 import { Accordion } from "@/components/ui/Accordion";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Price } from "./Price";
@@ -91,7 +91,11 @@ export function ProductPurchase({ product }: { product: Product }) {
         <div className="flex items-center justify-between gap-4">
           <legend className="label float-left text-[0.8125rem] font-semibold">
             {sq.product.size}
-            {variant && <span className="ml-2 font-normal tracking-normal normal-case">{variant.sizeLabel}</span>}
+            {variant && (
+              <span className="ml-2 font-normal tracking-normal normal-case">
+                {[variant.sizeLabel, sizeCm(variant.sizeLabel) && `${sizeCm(variant.sizeLabel)} cm`].filter(Boolean).join(" · ")}
+              </span>
+            )}
           </legend>
           <button
             type="button"
@@ -104,8 +108,8 @@ export function ProductPurchase({ product }: { product: Product }) {
           </button>
         </div>
         <div className="clear-both mt-4 flex flex-wrap gap-2">
-          {/* Every size the shop sells is listed; one the product doesn't have, or has none left of, is crossed out in red and can't be picked. */}
-          {SIZE_LABELS.map((size) => {
+          {/* The whole size chart is listed (see sizesToShow); one the product doesn't have, or has none left of, is crossed out in red and can't be picked. */}
+          {sizesToShow(product).map((size) => {
             const v = product.variants.find((x) => x.sizeLabel === size);
             const state: StockState = v ? variantStockState(v) : "out";
             const out = state === "out";

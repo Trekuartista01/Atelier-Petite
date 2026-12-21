@@ -2,7 +2,7 @@ import { sq } from "@/content/sq";
 
 const t = sq.sizeGuideTable;
 
-/** Size chart from 12 months to 10 years (age → tops size). Used in the PDP drawer and on /udhezuesi-i-madhesive. */
+/** Size chart from 12 months to 12 years (age → tops size). Used in the PDP drawer and on /udhezuesi-i-madhesive. */
 export function SizeGuideTable({ highlight }: { highlight?: string }) {
   return (
     <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">

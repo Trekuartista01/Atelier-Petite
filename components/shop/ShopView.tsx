@@ -16,6 +16,7 @@ import {
 import type { Category, Product } from "@/types/shop";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Drawer } from "@/components/ui/Drawer";
+import { SIZE_LABELS } from "@/types/shop";
 import { FilterPanel, type FilterOptions } from "./FilterPanel";
 import { SortMenu } from "./SortMenu";
 
@@ -43,7 +44,7 @@ export function ShopView({ products, catalogueEmpty, state, categories, options 
   };
 
   const activeCount = activeFilterCount(optimistic);
-  const sizeLabel = new Map<string, string>(options.sizes.map((s) => [sizeToSlug(s), s]));
+  const sizeLabel = new Map<string, string>(SIZE_LABELS.map((s) => [sizeToSlug(s), s]));
   const collectionLabel = new Map(options.collections.map((c) => [c.slug, [c.name, c.nameAccent].filter(Boolean).join(" ")]));
 
   const pills = [
