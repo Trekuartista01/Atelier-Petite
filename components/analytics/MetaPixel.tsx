@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useCookieConsent } from "@/hooks/useCookieConsent";
-import { META_PIXEL_ID, trackPixel } from "@/lib/analytics/meta-pixel";
+import { META_PIXEL_ID, setPixelState } from "@/lib/analytics/meta-pixel";
 
 /** Meta's base snippet, as a function (no inline <script> string). */
 function loadPixel(id: string) {
@@ -18,6 +18,7 @@ function loadPixel(id: string) {
   fbq.version = "2.0";
   fbq.push = fbq;
   window.fbq = fbq;
+  window._fbq ??= fbq; // as in Meta's snippet; without it fbevents.js reports a second pixel
   const script = document.createElement("script");
   script.async = true;
   script.src = "https://connect.facebook.net/en_US/fbevents.js";
@@ -47,8 +48,13 @@ export function MetaPixel() {
   }, [allowed]);
 
   useEffect(() => {
-    if (allowed) trackPixel("PageView");
+    if (allowed) window.fbq?.("track", "PageView");
   }, [allowed, pathname]);
+
+  // After PageView: send (or discard) what the page tracked before the pixel was ready.
+  useEffect(() => {
+    setPixelState(allowed ? "on" : consent ? "off" : "waiting");
+  }, [allowed, consent]);
 
   return null;
 }

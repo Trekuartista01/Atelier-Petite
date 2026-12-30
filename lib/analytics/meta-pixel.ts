@@ -1,8 +1,9 @@
 /*
  * Meta (Facebook/Instagram) Pixel helpers. The pixel script is only loaded by <MetaPixel/>
- * after the shopper accepts MARKETING cookies; until then every call here is a silent no-op.
+ * after the shopper accepts MARKETING cookies. Until they choose, events are held in memory and nothing is
+ * sent; accepting sends the ones from the page they are on, refusing discards them all.
  *
- * TODO(client): Meta Pixel ID → NEXT_PUBLIC_META_PIXEL_ID.
+ * The Pixel ID is set in Vercel (Production) as NEXT_PUBLIC_META_PIXEL_ID.
  * Milestone 2: mirror Purchase server-side with the Conversions API, using the same eventID
  * (the order number) so Meta de-duplicates browser + server events.
  */
@@ -14,6 +15,7 @@ type Fbq = ((...args: unknown[]) => void) & { callMethod?: unknown; queue?: unkn
 declare global {
   interface Window {
     fbq?: Fbq;
+    _fbq?: Fbq;
   }
 }
 
@@ -42,9 +44,29 @@ export function pixelPayload(items: PixelItem[], extra: Record<string, unknown> 
   };
 }
 
-/** Sends an event if the pixel is loaded (i.e. consent given and an ID configured). */
+/** "waiting": no cookie choice known yet. "on": consent given and pixel loaded. "off": refused, withdrawn or admin. */
+type PixelState = "waiting" | "on" | "off";
+
+let state: PixelState = "waiting";
+let held: { path: string; send: () => void }[] = [];
+
+/** Set by <MetaPixel/>. Anything but "waiting" settles the held events, so call it after PageView is sent. */
+export function setPixelState(next: PixelState) {
+  state = next;
+  if (next === "waiting") return;
+  const events = held;
+  held = [];
+  // Only the page the shopper is on: pages seen before they agreed are never reported.
+  if (next === "on") events.filter((e) => e.path === window.location.pathname).forEach((e) => e.send());
+}
+
+/** Sends an event to the pixel, or holds it until the shopper has made a cookie choice. */
 export function trackPixel(event: PixelEvent, params?: Record<string, unknown>, eventId?: string) {
-  if (typeof window === "undefined" || !window.fbq) return;
-  if (eventId) window.fbq("track", event, params ?? {}, { eventID: eventId });
-  else window.fbq("track", event, params ?? {});
+  if (typeof window === "undefined" || !META_PIXEL_ID || state === "off") return;
+  const send = () => {
+    if (eventId) window.fbq?.("track", event, params ?? {}, { eventID: eventId });
+    else window.fbq?.("track", event, params ?? {});
+  };
+  if (state === "on") send();
+  else held.push({ path: window.location.pathname, send });
 }

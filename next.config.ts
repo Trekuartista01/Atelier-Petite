@@ -29,13 +29,14 @@ const shared = [
   directive("img-src", "'self'", "data:", "blob:", supabaseUrl, META),
   "font-src 'self'",
   directive("connect-src", "'self'", supabaseUrl, supabaseWs, TURNSTILE, META),
-  `frame-src ${TURNSTILE} ${GOOGLE_MAPS}`,
+  // The Meta Pixel sends larger events as a form posted into a hidden iframe: needs frame-src + form-action.
+  `frame-src ${TURNSTILE} ${GOOGLE_MAPS} ${META}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  `form-action 'self' ${META}`,
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ];
 const scriptHosts = `${TURNSTILE} ${META_SCRIPT}`;
